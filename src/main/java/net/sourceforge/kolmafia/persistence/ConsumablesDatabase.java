@@ -897,6 +897,15 @@ public class ConsumablesDatabase {
   }
 
   public static double getAverageAdventures(Consumable consumable) {
+    return getAverageAdventures(
+        consumable,
+        Preferences.getBoolean("showGainsPerUnit"),
+        KoLConstants.activeEffects.contains(ConsumablesDatabase.ODE),
+        Preferences.getBoolean("milkOfMagnesiumActive"));
+  }
+
+  public static double getAverageAdventures(
+      Consumable consumable, boolean perUnit, boolean ode, boolean milk) {
     if (consumable == null) {
       return 0.0;
     }
@@ -907,13 +916,11 @@ public class ConsumablesDatabase {
 
     String name = consumable.name;
 
-    boolean perUnit = Preferences.getBoolean("showGainsPerUnit");
     Double range = null;
 
     var adventuresBoosted = areAdventuresBoosted(consumable);
 
     if (consumable.getRawFullness() != null) {
-      boolean milk = Preferences.getBoolean("milkOfMagnesiumActive");
       boolean lunch =
           KoLConstants.activeEffects.contains(ConsumablesDatabase.GLORIOUS_LUNCH)
               || ConsumablesDatabase.BARREL_OF_LAUGHS.getCount(KoLConstants.activeEffects) >= 5;
@@ -933,14 +940,13 @@ public class ConsumablesDatabase {
         range += 5;
       }
     } else if (consumable.getRawInebriety() != null) {
-      boolean odeEffect = KoLConstants.activeEffects.contains(ConsumablesDatabase.ODE);
       boolean rowdyDrinker =
           KoLCharacter.hasSkill(SkillPool.ROWDY_DRINKER)
               || ConsumablesDatabase.BEER_BARREL_POLKA.getCount(KoLConstants.activeEffects) >= 5;
       range =
           ConsumablesDatabase.getAdventureMap(
                   perUnit,
-                  adventuresBoosted && odeEffect,
+                  adventuresBoosted && ode,
                   adventuresBoosted && rowdyDrinker,
                   false,
                   false)

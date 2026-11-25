@@ -104,6 +104,7 @@ import net.sourceforge.kolmafia.persistence.CandyDatabase;
 import net.sourceforge.kolmafia.persistence.CandyDatabase.Candy;
 import net.sourceforge.kolmafia.persistence.CoinmastersDatabase;
 import net.sourceforge.kolmafia.persistence.ConcoctionDatabase;
+import net.sourceforge.kolmafia.persistence.ConsumablesDatabase;
 import net.sourceforge.kolmafia.persistence.CupOf13sDatabase;
 import net.sourceforge.kolmafia.persistence.EffectDatabase;
 import net.sourceforge.kolmafia.persistence.EquipmentDatabase;
@@ -1890,6 +1891,16 @@ public abstract class RuntimeLibrary {
 
     params = List.of();
     functions.add(new LibraryFunction("fullness_limit", DataTypes.INT_TYPE, params));
+
+    params = List.of(namedParam("consumable", DataTypes.ITEM_TYPE));
+    functions.add(new LibraryFunction("expected_adventures", DataTypes.FLOAT_TYPE, params));
+
+    params =
+        List.of(
+            namedParam("consumable", DataTypes.ITEM_TYPE),
+            namedParam("ode", DataTypes.BOOLEAN_TYPE),
+            namedParam("milk", DataTypes.BOOLEAN_TYPE));
+    functions.add(new LibraryFunction("expected_adventures", DataTypes.FLOAT_TYPE, params));
 
     params = List.of();
     functions.add(new LibraryFunction("my_inebriety", DataTypes.INT_TYPE, params));
@@ -10406,6 +10417,25 @@ public abstract class RuntimeLibrary {
     }
 
     return value;
+  }
+
+  public static Value expected_adventures(ScriptRuntime controller, final Value item) {
+    return expectedAdventures(
+        item,
+        KoLConstants.activeEffects.contains(ConsumablesDatabase.ODE),
+        Preferences.getBoolean("milkOfMagnesiumActive"));
+  }
+
+  public static Value expected_adventures(
+      ScriptRuntime controller, final Value item, final Value ode, final Value milk) {
+    return expectedAdventures(item, ode.intValue() == 1, milk.intValue() == 1);
+  }
+
+  private static Value expectedAdventures(final Value item, final boolean ode, final boolean milk) {
+    String name = ItemDatabase.getItemName((int) item.intValue());
+    return new Value(
+        ConsumablesDatabase.getAverageAdventures(
+            ConsumablesDatabase.getConsumableByName(name), false, ode, milk));
   }
 
   public static Value expected_damage(ScriptRuntime controller) {

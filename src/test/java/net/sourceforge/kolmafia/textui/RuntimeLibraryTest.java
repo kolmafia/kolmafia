@@ -324,6 +324,63 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
   }
 
   @Nested
+  class ExpectedAdventures {
+    // tasty tart: 1 fullness, 5-6 adventures. bottle of gin: 3 drunkenness, 3 adventures.
+    @ParameterizedTest
+    @CsvSource({
+      "tasty tart, false, false, 5.5",
+      "tasty tart, false, true, 10.5",
+      "tasty tart, true, false, 5.5",
+      "bottle of gin, false, false, 3.0",
+      "bottle of gin, true, false, 6.0",
+      "bottle of gin, false, true, 3.0",
+    })
+    void givesTheAdventuresWithOrWithoutOdeAndMilk(
+        final String item, final boolean ode, final boolean milk, final String adventures) {
+      String output =
+          execute("expected_adventures($item[" + item + "], " + ode + ", " + milk + ")");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: " + adventures));
+    }
+
+    @Test
+    void usesOdeToBoozeWhenItIsActive() {
+      try (var cleanups = withEffect(EffectPool.ODE)) {
+        String output = execute("expected_adventures($item[bottle of gin])");
+
+        assertThat(output, containsString("Returned: 6.0"));
+      }
+    }
+
+    @Test
+    void usesMilkOfMagnesiumWhenItIsActive() {
+      try (var cleanups = withProperty("milkOfMagnesiumActive", true)) {
+        String output = execute("expected_adventures($item[tasty tart])");
+
+        assertThat(output, containsString("Returned: 10.5"));
+      }
+    }
+
+    @Test
+    void givesTheWholeItemsAdventuresWhenTheGainsAreShownPerUnit() {
+      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+        String output = execute("expected_adventures($item[bottle of gin])");
+
+        assertThat(output, containsString("Returned: 3.0"));
+      }
+    }
+
+    @Test
+    void givesNoAdventuresForAnItemThatIsNotConsumed() {
+      String output = execute("expected_adventures($item[seal-clubbing club])");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: 0.0"));
+    }
+  }
+
+  @Nested
   class ExpectedCmc {
     @BeforeEach
     public void beforeEach() {
