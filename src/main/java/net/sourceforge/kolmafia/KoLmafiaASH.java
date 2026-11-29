@@ -24,8 +24,6 @@ public abstract class KoLmafiaASH {
   private static final HashMap<String, File> relayScriptMap = new HashMap<>();
 
   private static final HashMap<File, Long> TIMESTAMPS = new HashMap<>();
-  // Soft, so the JVM drops parsed scripts before it runs out of memory; one that imports autoscend
-  // holds over 100 MB. A dropped script is parsed again the next time it runs.
   private static final HashMap<File, SoftReference<ScriptRuntime>> INTERPRETERS = new HashMap<>();
 
   public static final AshRuntime NAMESPACE_INTERPRETER = new NamespaceInterpreter();
@@ -208,10 +206,12 @@ public abstract class KoLmafiaASH {
     }
 
     ScriptRuntime interpreter = null;
+    boolean dropped = false;
     if (!createInterpreter) {
       SoftReference<ScriptRuntime> cached = KoLmafiaASH.INTERPRETERS.get(toExecute);
       interpreter = cached == null ? null : cached.get();
-      createInterpreter = interpreter == null;
+      dropped = interpreter == null;
+      createInterpreter = dropped;
     }
 
     if (!createInterpreter) {
@@ -230,6 +230,12 @@ public abstract class KoLmafiaASH {
     }
 
     if (createInterpreter) {
+      if (dropped) {
+        RequestLogger.printLine(
+            "KoLmafia is low on memory, so it parses "
+                + toExecute.getName()
+                + " again. Scripts run slower until KoLmafia is given more memory (java -Xmx).");
+      }
       KoLmafiaASH.TIMESTAMPS.remove(toExecute);
       if (toExecute.getName().endsWith(".js")) {
         interpreter = new JavascriptRuntime(toExecute);

@@ -1,11 +1,13 @@
 package net.sourceforge.kolmafia;
 
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.sameInstance;
 
 import internal.helpers.Cleanups;
+import internal.helpers.RequestLoggerOutput;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -36,8 +38,11 @@ class KoLmafiaASHTest {
       var first = KoLmafiaASH.getInterpreter(SCRIPT);
 
       KoLmafiaASH.clearCachedInterpretersForTesting();
+      RequestLoggerOutput.startStream();
       var second = KoLmafiaASH.getInterpreter(SCRIPT);
+      var output = RequestLoggerOutput.stopStream();
 
+      assertThat(output, containsString("low on memory, so it parses KoLmafiaASHTest.ash again"));
       assertThat(second, notNullValue());
       assertThat(second, not(sameInstance(first)));
       assertThat(KoLmafiaASH.getInterpreter(SCRIPT), sameInstance(second));
