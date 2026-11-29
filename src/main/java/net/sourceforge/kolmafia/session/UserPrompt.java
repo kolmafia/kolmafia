@@ -101,6 +101,7 @@ public final class UserPrompt<R> {
   public final long id;
   public final Request<R> request;
   private final CompletableFuture<R> answer = new CompletableFuture<>();
+  private boolean closed = false;
 
   private UserPrompt(final long id, final Request<R> request) {
     this.id = id;
@@ -130,7 +131,7 @@ public final class UserPrompt<R> {
       while (current != null) {
         try {
           LOCK.wait();
-        } catch (InterruptedException e) {
+        } catch (InterruptedException _) {
           Thread.currentThread().interrupt();
           throw new CancellationException("Interrupted while waiting to prompt");
         }
@@ -161,15 +162,19 @@ public final class UserPrompt<R> {
   }
 
   public boolean complete(final R value) {
-    if (!this.answer.complete(value)) {
-      return false;
-    }
     synchronized (LOCK) {
+      if (this.closed) {
+        return false;
+      }
+      this.closed = true;
       if (current == this) {
         current = null;
       }
       LOCK.notifyAll();
     }
+    // Closed first so that whoever waits for the answer finds the prompt gone; answered outside
+    // the lock so that callbacks do not run holding it
+    this.answer.complete(value);
     RelayServer.promptChanged();
     return true;
   }
