@@ -1316,10 +1316,17 @@ public abstract class KoLCharacter {
       case BATMAN -> BatManager.setCombatSkills();
     }
 
+    LimitMode previous = KoLCharacter.limitMode;
     KoLCharacter.limitMode = limitmode;
+
+    if (previous != limitmode) {
+      Modifiers.availableSkillsChanged();
+    }
 
     if (resetAfter) {
       KoLmafia.resetAfterLimitmode();
+    } else if (previous != limitmode) {
+      KoLCharacter.recalculateAdjustments();
     }
   }
 
@@ -4956,7 +4963,7 @@ public abstract class KoLCharacter {
   public static AdventureResult findWand() {
     return Arrays.stream(KoLCharacter.WANDS)
         .filter(KoLConstants.inventory::contains)
-        .peek((w) -> Preferences.setInteger("lastZapperWand", KoLCharacter.getAscensions()))
+        .peek(_ -> Preferences.setInteger("lastZapperWand", KoLCharacter.getAscensions()))
         .findAny()
         .orElse(null);
   }
