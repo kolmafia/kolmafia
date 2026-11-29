@@ -324,7 +324,7 @@ public class MaximizerRegressionTest {
               KoLConstants.inventory.addAll(originalInventory);
               EquipmentManager.updateEquipmentLists();
             });
-    try (var cleanups =
+    try (var _ =
         new Cleanups(
             withFamiliar(familiarId),
             withStats(1000, 1000, 1000),

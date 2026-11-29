@@ -92,7 +92,7 @@ public class GitManager extends ScriptManager {
     if (branch != null) {
       git.setBranch(branch).setBranchesToClone(List.of("refs/heads/" + branch));
     }
-    try (var ignored = git.call()) {
+    try (var _ = git.call()) {
       invalidateProjectsSyncPaths();
       sync(projectPath);
     } catch (InvalidRemoteException e) {

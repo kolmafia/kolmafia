@@ -372,7 +372,7 @@ class MaximizerExpressionTest {
 
   @Test
   void outfitWithoutNameUsesCurrentOutfit() {
-    try (var cleanups =
+    try (var _ =
         new Cleanups(withOutfit(OutfitPool.WAR_FRAT_OUTFIT), withAdjustmentsRecalculated())) {
       String currentOutfit = KoLCharacter.currentStringModifier(StringModifier.OUTFIT);
       var expression = new MaximizerExpression();
@@ -385,7 +385,7 @@ class MaximizerExpressionTest {
 
   @Test
   void positiveFamiliarSwitchTakesPriorityOverNegativeSwitch() {
-    try (var cleanups =
+    try (var _ =
         new Cleanups(
             withFamiliarInTerrarium(FamiliarPool.LEFT_HAND),
             withFamiliarInTerrarium(FamiliarPool.TRICK_TOT))) {
@@ -400,7 +400,7 @@ class MaximizerExpressionTest {
 
   @Test
   void negativeFamiliarSwitchIsUsedWhenPositiveSwitchIsUnavailable() {
-    try (var cleanups = withFamiliarInTerrarium(FamiliarPool.TRICK_TOT)) {
+    try (var _ = withFamiliarInTerrarium(FamiliarPool.TRICK_TOT)) {
       var expression = new MaximizerExpression();
 
       expression.parse("switch Left-Hand Man, -switch Trick-or-Treating Tot");
@@ -474,7 +474,7 @@ class MaximizerExpressionTest {
     "DISCO_BANDIT, work boots"
   })
   void plumberFallsBackToAvailableTool(AscensionClass ascensionClass, String itemName) {
-    try (var cleanups =
+    try (var _ =
         new Cleanups(
             withClass(ascensionClass),
             withPath(Path.PATH_OF_THE_PLUMBER),
@@ -492,8 +492,7 @@ class MaximizerExpressionTest {
       value = AscensionClass.class,
       names = {"SEAL_CLUBBER", "PASTAMANCER", "DISCO_BANDIT"})
   void plumberFallsBackToWorkBootsWhenNoToolsAreAvailable(AscensionClass ascensionClass) {
-    try (var cleanups =
-        new Cleanups(withClass(ascensionClass), withPath(Path.PATH_OF_THE_PLUMBER))) {
+    try (var _ = new Cleanups(withClass(ascensionClass), withPath(Path.PATH_OF_THE_PLUMBER))) {
       var expression = new MaximizerExpression();
 
       expression.parse("plumber");
@@ -514,7 +513,7 @@ class MaximizerExpressionTest {
         "+equip 17-alarm Saucepan, 2mus | 17-alarm Saucepan"
       })
   void parsesItemOperandContainingDigits(String syntax, String itemName) {
-    try (var cleanups = withEquippableItem(itemName)) {
+    try (var _ = withEquippableItem(itemName)) {
       var expression = new MaximizerExpression();
 
       expression.parse(syntax);

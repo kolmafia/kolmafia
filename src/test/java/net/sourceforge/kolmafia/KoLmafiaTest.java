@@ -375,7 +375,7 @@ public class KoLmafiaTest {
     void showsHTMLInADescriptionWindowWhenWindowsAreOpen() {
       var ui = new RecordingUserInterface(true);
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         KoLmafia.showHTML("desc_item.php?whichitem=617818041", "<b>seal tooth</b>");
 
         assertThat(ui.shown, contains("desc_item.php?whichitem=617818041 <b>seal tooth</b>"));
@@ -386,7 +386,7 @@ public class KoLmafiaTest {
     void leavesHTMLToTheCommandLineWithoutWindows() {
       var ui = new RecordingUserInterface(false);
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         KoLmafia.showHTML("desc_item.php?whichitem=617818041", "<b>seal tooth</b>");
 
         assertThat(ui.shown, empty());

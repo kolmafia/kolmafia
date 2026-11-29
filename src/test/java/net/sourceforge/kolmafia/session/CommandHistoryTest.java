@@ -19,21 +19,21 @@ public class CommandHistoryTest {
 
   @Test
   public void getEmptyHistory() {
-    try (var cleanups = withProperty("commandBufferGCLI", "")) {
+    try (var _ = withProperty("commandBufferGCLI", "")) {
       assertThat(CommandHistory.get(), is(empty()));
     }
   }
 
   @Test
   public void getHistory() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo a#echo b")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo a#echo b")) {
       assertThat(CommandHistory.get(), contains("echo a", "echo b"));
     }
   }
 
   @Test
   public void addCommand() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo a")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo a")) {
       CommandHistory.add("echo b");
       assertThat(Preferences.getString("commandBufferGCLI"), is("echo b#echo a"));
     }
@@ -41,7 +41,7 @@ public class CommandHistoryTest {
 
   @Test
   public void removesDuplicates() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo b#echo a#echo c#echo a")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo b#echo a#echo c#echo a")) {
       CommandHistory.add("echo a");
       assertThat(CommandHistory.get(), contains("echo a", "echo b", "echo c"));
     }
@@ -49,7 +49,7 @@ public class CommandHistoryTest {
 
   @Test
   public void duplicateKeepsOldest() {
-    try (var cleanups = withProperty("commandBufferGCLI", FULL)) {
+    try (var _ = withProperty("commandBufferGCLI", FULL)) {
       CommandHistory.add("echo 5");
 
       var history = CommandHistory.get();
@@ -61,7 +61,7 @@ public class CommandHistoryTest {
 
   @Test
   public void trimsCommand() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo b#echo a")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo b#echo a")) {
       CommandHistory.add("  echo a ");
       assertThat(CommandHistory.get(), contains("echo a", "echo b"));
     }
@@ -69,7 +69,7 @@ public class CommandHistoryTest {
 
   @Test
   public void skipsBlank() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo a")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo a")) {
       CommandHistory.add("   ");
       assertThat(Preferences.getString("commandBufferGCLI"), is("echo a"));
     }
@@ -77,7 +77,7 @@ public class CommandHistoryTest {
 
   @Test
   public void dropsOldest() {
-    try (var cleanups = withProperty("commandBufferGCLI", FULL)) {
+    try (var _ = withProperty("commandBufferGCLI", FULL)) {
       CommandHistory.add("echo new");
 
       var history = CommandHistory.get();
@@ -114,7 +114,7 @@ public class CommandHistoryTest {
 
   @Test
   public void encodesDelimiter() {
-    try (var cleanups = withProperty("commandBufferGCLI", "echo a")) {
+    try (var _ = withProperty("commandBufferGCLI", "echo a")) {
       CommandHistory.add("echo 50% #1");
 
       assertThat(Preferences.getString("commandBufferGCLI"), is("echo 50%25 %231#echo a"));

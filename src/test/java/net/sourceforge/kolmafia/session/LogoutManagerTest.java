@@ -28,7 +28,7 @@ class LogoutManagerTest {
   void closesSessionWindowsWhenSomeoneIsLoggedIn() {
     var ui = new WindowCloser();
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       KoLCharacter.reset("LogoutManagerTest");
       LogoutManager.prepare();
 
@@ -40,7 +40,7 @@ class LogoutManagerTest {
   void leavesWindowsAloneWhenNobodyIsLoggedIn() {
     var ui = new WindowCloser();
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       KoLCharacter.reset("");
       LogoutManager.prepare();
 

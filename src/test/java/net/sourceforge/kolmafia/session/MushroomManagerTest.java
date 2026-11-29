@@ -45,7 +45,7 @@ class MushroomManagerTest {
     for (String[] day : original) Arrays.fill(day, "__");
     for (String[] day : planning) Arrays.fill(day, "kb");
 
-    try (var cleanups = new Cleanups(withPlotsFolder(), withShouldNotOpenBrowser())) {
+    try (var _ = new Cleanups(withPlotsFolder(), withShouldNotOpenBrowser())) {
       MushroomManager.saveLayout("MushroomManagerTest", original, planning);
 
       String layout =
@@ -65,7 +65,7 @@ class MushroomManagerTest {
     for (String[] day : planning) Arrays.fill(day, "__");
     Arrays.fill(planning[0], "kb");
 
-    try (var cleanups = new Cleanups(withPlotsFolder(), withShouldNotOpenBrowser())) {
+    try (var _ = new Cleanups(withPlotsFolder(), withShouldNotOpenBrowser())) {
       MushroomManager.saveLayout("MushroomManagerTest", original, planning);
 
       String layout =

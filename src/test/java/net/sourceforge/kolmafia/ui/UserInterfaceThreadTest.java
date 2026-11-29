@@ -55,7 +55,7 @@ class UserInterfaceThreadTest {
   void keepsRunningAfterATaskFails() throws Exception {
     var ran = new AtomicBoolean(false);
 
-    try (var cleanups = withDebugLogRemoved()) {
+    try (var _ = withDebugLogRemoved()) {
       DEFAULTS.invokeLater(
           () -> {
             throw new IllegalStateException("expected by the test");
