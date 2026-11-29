@@ -238,7 +238,6 @@ public class Parser {
     return this.imports;
   }
 
-  /** Running a parsed script needs only its parse tree, not the source text and tokens. */
   public void discardTokens() {
     for (Parser parser : this.imports.values()) {
       parser.currentLine = null;

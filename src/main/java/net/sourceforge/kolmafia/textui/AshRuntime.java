@@ -137,6 +137,7 @@ public class AshRuntime extends AbstractRuntime {
     try {
       this.parser = new Parser(scriptFile, stream, null);
       this.scope = parser.parse();
+      // save memory by clearing source text and tokens
       this.parser.discardTokens();
     } catch (InterruptedException _) {
       // Unlikely, but just in case.
