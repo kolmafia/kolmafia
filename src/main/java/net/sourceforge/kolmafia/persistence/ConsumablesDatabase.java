@@ -525,10 +525,9 @@ public class ConsumablesDatabase {
         | (gainEffect4 ? 1 : 0);
   }
 
-  private static String extractStatRange(
-      String range, double statFactor, int statUnit, int statBonus) {
+  private static double averageStats(String range, double statFactor, int statUnit, int statBonus) {
     if (range == null) {
-      return null;
+      return 0.0;
     }
 
     range = range.trim();
@@ -543,13 +542,12 @@ public class ConsumablesDatabase {
 
     if (dashIndex == -1) {
       double num = (isNegative ? 0 - start : start) + statBonus;
-      return KoLConstants.SINGLE_PRECISION_FORMAT.format(statFactor * num / statUnit);
+      return statFactor * num / statUnit;
     }
 
     int end = StringUtilities.parseInt(range.substring(dashIndex + 1));
     double num = (start + end) / (isNegative ? -2.0 : 2.0) + statBonus;
-    return KoLConstants.SINGLE_PRECISION_FORMAT.format(
-        (isNegative ? 1 : statFactor) * num / statUnit);
+    return (isNegative ? 1 : statFactor) * num / statUnit;
   }
 
   public static void registerConsumable(
@@ -897,15 +895,10 @@ public class ConsumablesDatabase {
   }
 
   public static double getAverageAdventures(Consumable consumable) {
-    return getAverageAdventures(
-        consumable,
-        Preferences.getBoolean("showGainsPerUnit"),
-        KoLConstants.activeEffects.contains(ConsumablesDatabase.ODE),
-        Preferences.getBoolean("milkOfMagnesiumActive"));
+    return getAverageAdventures(consumable, Preferences.getBoolean("showGainsPerUnit"));
   }
 
-  public static double getAverageAdventures(
-      Consumable consumable, boolean perUnit, boolean ode, boolean milk) {
+  public static double getAverageAdventures(Consumable consumable, boolean perUnit) {
     if (consumable == null) {
       return 0.0;
     }
@@ -921,6 +914,7 @@ public class ConsumablesDatabase {
     var adventuresBoosted = areAdventuresBoosted(consumable);
 
     if (consumable.getRawFullness() != null) {
+      boolean milk = Preferences.getBoolean("milkOfMagnesiumActive");
       boolean lunch =
           KoLConstants.activeEffects.contains(ConsumablesDatabase.GLORIOUS_LUNCH)
               || ConsumablesDatabase.BARREL_OF_LAUGHS.getCount(KoLConstants.activeEffects) >= 5;
@@ -940,13 +934,14 @@ public class ConsumablesDatabase {
         range += 5;
       }
     } else if (consumable.getRawInebriety() != null) {
+      boolean odeEffect = KoLConstants.activeEffects.contains(ConsumablesDatabase.ODE);
       boolean rowdyDrinker =
           KoLCharacter.hasSkill(SkillPool.ROWDY_DRINKER)
               || ConsumablesDatabase.BEER_BARREL_POLKA.getCount(KoLConstants.activeEffects) >= 5;
       range =
           ConsumablesDatabase.getAdventureMap(
                   perUnit,
-                  adventuresBoosted && ode,
+                  adventuresBoosted && odeEffect,
                   adventuresBoosted && rowdyDrinker,
                   false,
                   false)
@@ -964,8 +959,8 @@ public class ConsumablesDatabase {
     return range;
   }
 
-  private static int getStatUnit(Consumable consumable) {
-    if (!Preferences.getBoolean("showGainsPerUnit")) {
+  private static int getStatUnit(Consumable consumable, boolean perUnit) {
+    if (!perUnit) {
       return 1;
     }
     int unit =
@@ -992,8 +987,14 @@ public class ConsumablesDatabase {
   }
 
   public static final String getStatRange(final int stat, final Consumable consumable) {
+    return KoLConstants.SINGLE_PRECISION_FORMAT.format(
+        getAverageStats(stat, consumable, Preferences.getBoolean("showGainsPerUnit")));
+  }
+
+  public static double getAverageStats(
+      final int stat, final Consumable consumable, final boolean perUnit) {
     if (consumable == null) {
-      return "+0.0";
+      return 0.0;
     }
 
     String statRange = consumable.statRangeStrings[stat];
@@ -1006,10 +1007,9 @@ public class ConsumablesDatabase {
         };
     double statFactor = (KoLCharacter.currentNumericModifier(modifier) + 100.0) / 100.0;
     statFactor *= ConsumablesDatabase.conditionalStatMultiplier(consumable);
-    int statUnit = ConsumablesDatabase.getStatUnit(consumable);
+    int statUnit = ConsumablesDatabase.getStatUnit(consumable, perUnit);
     int statBonus = ConsumablesDatabase.conditionalExtraStats(consumable);
-    String range = ConsumablesDatabase.extractStatRange(statRange, statFactor, statUnit, statBonus);
-    return range == null ? "+0.0" : range;
+    return ConsumablesDatabase.averageStats(statRange, statFactor, statUnit, statBonus);
   }
 
   public static final String getBaseMuscleByName(final String name) {

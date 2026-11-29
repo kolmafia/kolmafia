@@ -326,22 +326,12 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
   @Nested
   class ExpectedAdventures {
     // tasty tart: 1 fullness, 5-6 adventures. bottle of gin: 3 drunkenness, 3 adventures.
-    @ParameterizedTest
-    @CsvSource({
-      "tasty tart, false, false, 5.5",
-      "tasty tart, false, true, 10.5",
-      "tasty tart, true, false, 5.5",
-      "bottle of gin, false, false, 3.0",
-      "bottle of gin, true, false, 6.0",
-      "bottle of gin, false, true, 3.0",
-    })
-    void givesTheAdventuresWithOrWithoutOdeAndMilk(
-        final String item, final boolean ode, final boolean milk, final String adventures) {
-      String output =
-          execute("expected_adventures($item[" + item + "], " + ode + ", " + milk + ")");
+    @Test
+    void givesTheAverageAdventures() {
+      String output = execute("expected_adventures($item[tasty tart])");
 
       assertContinueState();
-      assertThat(output, containsString("Returned: " + adventures));
+      assertThat(output, containsString("Returned: 5.5"));
     }
 
     @Test
@@ -374,6 +364,48 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
     @Test
     void givesNoAdventuresForAnItemThatIsNotConsumed() {
       String output = execute("expected_adventures($item[seal-clubbing club])");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: 0.0"));
+    }
+  }
+
+  @Nested
+  class ExpectedStatGains {
+    // mushroom pizza: 3 fullness, 15-18 mysticality.
+    @Test
+    void givesTheAverageStatGains() {
+      String output =
+          execute(
+              "print(expected_muscle_gain($item[mushroom pizza])); "
+                  + "print(expected_mysticality_gain($item[mushroom pizza])); "
+                  + "print(expected_moxie_gain($item[mushroom pizza]));");
+
+      assertContinueState();
+      assertThat(output, containsString("0.0\n16.5\n0.0"));
+    }
+
+    @Test
+    void usesWhatChangesTheStatGains() {
+      try (var cleanups = withSkill("Pizza Lover")) {
+        String output = execute("expected_mysticality_gain($item[mushroom pizza])");
+
+        assertThat(output, containsString("Returned: 33.0"));
+      }
+    }
+
+    @Test
+    void givesTheWholeItemsStatGainsWhenTheGainsAreShownPerUnit() {
+      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+        String output = execute("expected_mysticality_gain($item[mushroom pizza])");
+
+        assertThat(output, containsString("Returned: 16.5"));
+      }
+    }
+
+    @Test
+    void givesNoStatsForAnItemThatIsNotConsumed() {
+      String output = execute("expected_muscle_gain($item[seal-clubbing club])");
 
       assertContinueState();
       assertThat(output, containsString("Returned: 0.0"));
