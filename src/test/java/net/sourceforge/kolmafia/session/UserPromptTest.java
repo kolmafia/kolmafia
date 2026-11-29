@@ -14,6 +14,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import net.sourceforge.kolmafia.ui.UserInterface;
 import net.sourceforge.kolmafia.ui.UserInterfaceManager;
 import org.junit.jupiter.api.AfterEach;
@@ -81,6 +82,17 @@ class UserPromptTest {
 
     assertThat(prompt.join(), is(false));
     assertThat(UserPrompt.current(), nullValue());
+  }
+
+  @Test
+  void promptIsClosedBeforeItIsAnswered() {
+    var prompt = UserPrompt.open(new UserPrompt.Confirm("sure?"));
+    var currentWhenAnswered = new AtomicReference<UserPrompt<?>>(prompt);
+    prompt.onAnswer(() -> currentWhenAnswered.set(UserPrompt.current()));
+
+    prompt.complete(true);
+
+    assertThat(currentWhenAnswered.get(), nullValue());
   }
 
   @Test
