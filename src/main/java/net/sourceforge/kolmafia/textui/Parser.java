@@ -238,6 +238,13 @@ public class Parser {
     return this.imports;
   }
 
+  public void discardTokens() {
+    for (Parser parser : this.imports.values()) {
+      parser.currentLine = null;
+      parser.currentToken = null;
+    }
+  }
+
   public List<AshDiagnostic> getDiagnostics() {
     return this.diagnostics;
   }
@@ -5430,6 +5437,10 @@ public class Parser {
   }
 
   private Location makeLocation(final Range range) {
+    // A token would keep every line and token of its file alive for as long as the parse tree is
+    if (range instanceof Line.Token) {
+      return new Location(this.getStringUri(), new Range(range.getStart(), range.getEnd()));
+    }
     return new Location(this.getStringUri(), range);
   }
 
