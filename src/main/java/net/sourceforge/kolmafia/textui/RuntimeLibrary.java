@@ -104,6 +104,8 @@ import net.sourceforge.kolmafia.persistence.CandyDatabase;
 import net.sourceforge.kolmafia.persistence.CandyDatabase.Candy;
 import net.sourceforge.kolmafia.persistence.CoinmastersDatabase;
 import net.sourceforge.kolmafia.persistence.ConcoctionDatabase;
+import net.sourceforge.kolmafia.persistence.Consumable;
+import net.sourceforge.kolmafia.persistence.ConsumablesDatabase;
 import net.sourceforge.kolmafia.persistence.CupOf13sDatabase;
 import net.sourceforge.kolmafia.persistence.EffectDatabase;
 import net.sourceforge.kolmafia.persistence.EquipmentDatabase;
@@ -1890,6 +1892,12 @@ public abstract class RuntimeLibrary {
 
     params = List.of();
     functions.add(new LibraryFunction("fullness_limit", DataTypes.INT_TYPE, params));
+
+    params = List.of(namedParam("consumable", DataTypes.ITEM_TYPE));
+    functions.add(new LibraryFunction("expected_adventures", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_muscle_gain", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_mysticality_gain", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_moxie_gain", DataTypes.FLOAT_TYPE, params));
 
     params = List.of();
     functions.add(new LibraryFunction("my_inebriety", DataTypes.INT_TYPE, params));
@@ -4712,7 +4720,7 @@ public abstract class RuntimeLibrary {
     Object[] result;
     try {
       result = doc.evaluateXPath(xpath.toString());
-    } catch (XPatherException e) {
+    } catch (XPatherException _) {
       throw controller.runtimeException("invalid xpath expression");
     }
 
@@ -4889,7 +4897,7 @@ public abstract class RuntimeLibrary {
         arg = val.intValue();
       }
       return new Value(String.format(fmt.toString(), arg));
-    } catch (IllegalFormatException e) {
+    } catch (IllegalFormatException _) {
       throw controller.runtimeException("Invalid format pattern");
     }
   }
@@ -4904,7 +4912,7 @@ public abstract class RuntimeLibrary {
       String string = value.toString();
       try {
         return new Value(StringUtilities.parseLongInternal1(string, true));
-      } catch (NumberFormatException e) {
+      } catch (NumberFormatException _) {
       }
 
       // Try again with lax parsing
@@ -4915,7 +4923,7 @@ public abstract class RuntimeLibrary {
                 "The string \"" + string + "\" is not an integer; returning " + retval);
         RequestLogger.printLine(ex.getMessage());
         return new Value(retval);
-      } catch (NumberFormatException e) {
+      } catch (NumberFormatException _) {
         // Even with lax parsing, we failed.
         Exception ex =
             controller.runtimeException(
@@ -4937,7 +4945,7 @@ public abstract class RuntimeLibrary {
       String string = value.toString();
       try {
         return new Value(StringUtilities.parseDouble(string));
-      } catch (NumberFormatException e) {
+      } catch (NumberFormatException _) {
         Exception ex =
             controller.runtimeException(
                 "The string \"" + string + "\" is not a float; returning 0.0");
@@ -9079,7 +9087,7 @@ public abstract class RuntimeLibrary {
     if (!(patternValue.content instanceof Pattern)) {
       try {
         patternValue.content = Pattern.compile(pattern, Pattern.DOTALL);
-      } catch (PatternSyntaxException e) {
+      } catch (PatternSyntaxException _) {
         throw controller.runtimeException("Invalid pattern syntax");
       }
     }
@@ -9097,7 +9105,7 @@ public abstract class RuntimeLibrary {
     Matcher m = (Matcher) matcher.rawValue();
     try {
       return new Value(m.start());
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
     }
   }
@@ -9107,9 +9115,9 @@ public abstract class RuntimeLibrary {
     int index = (int) group.intValue();
     try {
       return new Value(m.start(index));
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
-    } catch (IndexOutOfBoundsException e) {
+    } catch (IndexOutOfBoundsException _) {
       throw controller.runtimeException(
           "Group " + index + " requested, but pattern only has " + m.groupCount() + " groups");
     }
@@ -9119,7 +9127,7 @@ public abstract class RuntimeLibrary {
     Matcher m = (Matcher) matcher.rawValue();
     try {
       return new Value(m.end());
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
     }
   }
@@ -9129,9 +9137,9 @@ public abstract class RuntimeLibrary {
     int index = (int) group.intValue();
     try {
       return new Value(m.end(index));
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
-    } catch (IndexOutOfBoundsException e) {
+    } catch (IndexOutOfBoundsException _) {
       throw controller.runtimeException(
           "Group " + index + " requested, but pattern only has " + m.groupCount() + " groups");
     }
@@ -9141,7 +9149,7 @@ public abstract class RuntimeLibrary {
     Matcher m = (Matcher) matcher.rawValue();
     try {
       return new Value(m.group());
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
     }
   }
@@ -9155,7 +9163,7 @@ public abstract class RuntimeLibrary {
 
         try {
           return new Value(m.group(index));
-        } catch (IndexOutOfBoundsException e) {
+        } catch (IndexOutOfBoundsException _) {
           throw controller.runtimeException(
               "Group " + index + " requested, but pattern only has " + m.groupCount() + " groups");
         }
@@ -9164,12 +9172,12 @@ public abstract class RuntimeLibrary {
 
         try {
           return new Value(m.group(name));
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException _) {
           throw controller.runtimeException(
               "Group " + name + " requested, but that group name was not found");
         }
       }
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException _) {
       throw controller.runtimeException("No match attempted or previous match failed");
     }
   }
@@ -9258,7 +9266,7 @@ public abstract class RuntimeLibrary {
         if (regex.content == null) {
           regex.content = p;
         }
-      } catch (PatternSyntaxException e) {
+      } catch (PatternSyntaxException _) {
         throw controller.runtimeException("Invalid pattern syntax");
       }
     }
@@ -9302,7 +9310,7 @@ public abstract class RuntimeLibrary {
         if (regex.content == null) {
           regex.content = p;
         }
-      } catch (PatternSyntaxException e) {
+      } catch (PatternSyntaxException _) {
         throw controller.runtimeException("Invalid pattern syntax");
       }
     }
@@ -10173,7 +10181,7 @@ public abstract class RuntimeLibrary {
         line++;
         result.aset(new Value(line), new Value(data), interpreter);
       }
-    } catch (Exception e) {
+    } catch (Exception _) {
       return result;
     }
 
@@ -10406,6 +10414,29 @@ public abstract class RuntimeLibrary {
     }
 
     return value;
+  }
+
+  public static Value expected_adventures(ScriptRuntime controller, final Value item) {
+    return new Value(ConsumablesDatabase.getAverageAdventures(consumable(item), false));
+  }
+
+  public static Value expected_muscle_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MUSCLE, consumable(item), false));
+  }
+
+  public static Value expected_mysticality_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MYSTICALITY, consumable(item), false));
+  }
+
+  public static Value expected_moxie_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MOXIE, consumable(item), false));
+  }
+
+  private static Consumable consumable(final Value item) {
+    return ConsumablesDatabase.getConsumableByName(ItemDatabase.getItemName((int) item.intValue()));
   }
 
   public static Value expected_damage(ScriptRuntime controller) {
@@ -10950,7 +10981,7 @@ public abstract class RuntimeLibrary {
       if (!SVNWCUtil.isWorkingCopyRoot(projectFile)) {
         return getRecInit(interpreter);
       }
-    } catch (SVNException e1) {
+    } catch (SVNException _) {
       return getRecInit(interpreter);
     }
     RecordType type = RuntimeLibrary.svnInfoRec;
