@@ -1278,8 +1278,7 @@ public class AreaCombatDataTest {
       var cleanups =
           new Cleanups(
               withProperty("legendaryAcornFungalReplicaLocation", "Guano Junction"),
-              withProperty("legendaryAcornFungalReplicaMonster", "perpendicular bat"),
-              withProperty("legendaryAcornFungalReplicaMonsterCount", 33));
+              withProperty("legendaryAcornFungalReplicaMonster", "perpendicular bat"));
 
       try (cleanups) {
         zone.getMonsterData(true);

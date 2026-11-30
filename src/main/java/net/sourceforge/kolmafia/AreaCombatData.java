@@ -133,7 +133,7 @@ public class AreaCombatData {
           // hold hands
           copies += 1;
         }
-        if (Preferences.getInteger("legendaryAcornFungalReplicaMonsterCount") > 0
+        if (Preferences.getInteger("_legendaryAcornFungalReplicas") < 33
             && Preferences.getString("legendaryAcornFungalReplicaLocation").equals(this.zone)
             && Preferences.getString("legendaryAcornFungalReplicaMonster").equals(monsterName)) {
           // legendary acorndion fungal replicas

@@ -1129,7 +1129,6 @@ user	ledCandleMode		roa
 user	legacyPoints	0
 user	legendaryAcornFungalReplicaLocation		roa
 user	legendaryAcornFungalReplicaMonster		roa
-user	legendaryAcornFungalReplicaMonsterCount	0	roa
 user	legendaryAcornsPlanted		roa
 user	legendaryNoodlesAmygdala	0	roa
 user	legendaryNoodlesSkin	0	roa

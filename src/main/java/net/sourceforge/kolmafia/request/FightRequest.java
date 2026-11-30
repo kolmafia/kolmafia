@@ -2313,7 +2313,6 @@ public class FightRequest extends GenericRequest {
         Preferences.decrement("holdHandsMonsterCount", 1, 0);
       } else if (EncounterManager.isFungalReplicaMonster(FightRequest.currentEncounter)) {
         Preferences.increment("_legendaryAcornFungalReplicas");
-        Preferences.decrement("legendaryAcornFungalReplicaMonsterCount", 1, 0);
       } else if (EncounterManager.isSaberForceMonster()) {
         // This is earlier in the chain than the things above, but since
         // there's no message it's easiest to check it after
@@ -9105,7 +9104,6 @@ public class FightRequest extends GenericRequest {
         if (zoneEffect == AcornZoneEffect.SNIFF) {
           Preferences.setString(
               "legendaryAcornFungalReplicaMonster", MonsterStatusTracker.getLastMonsterName());
-          Preferences.setInteger("legendaryAcornFungalReplicaMonsterCount", 33);
           if (lastLocation != null) {
             Preferences.setString(
                 "legendaryAcornFungalReplicaLocation", lastLocation.getAdventureName());
