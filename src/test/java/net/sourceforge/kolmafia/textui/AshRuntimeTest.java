@@ -5,8 +5,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayOutputStream;
+import java.io.File;
 import java.io.PrintStream;
 import java.util.List;
+import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.textui.parsetree.Function;
 import net.sourceforge.kolmafia.textui.parsetree.Type;
@@ -19,6 +21,16 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 public class AshRuntimeTest {
+  @Test
+  void parsedScriptKeepsNoTokens() {
+    AshRuntime runtime = new AshRuntime();
+
+    assertTrue(
+        runtime.validate(
+            new File(KoLConstants.SCRIPT_LOCATION, "self_importing_script.ash"), null));
+    assertTrue(runtime.getParser().getTokens().isEmpty());
+  }
+
   @Nested
   class RequestUserParams {
     AshRuntime runtime = new AshRuntime();
