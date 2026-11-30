@@ -336,7 +336,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesOdeToBoozeWhenItIsActive() {
-      try (var cleanups = withEffect(EffectPool.ODE)) {
+      try (var _ = withEffect(EffectPool.ODE)) {
         String output = execute("expected_adventures($item[bottle of gin])");
 
         assertThat(output, containsString("Returned: 6.0"));
@@ -345,7 +345,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesMilkOfMagnesiumWhenItIsActive() {
-      try (var cleanups = withProperty("milkOfMagnesiumActive", true)) {
+      try (var _ = withProperty("milkOfMagnesiumActive", true)) {
         String output = execute("expected_adventures($item[tasty tart])");
 
         assertThat(output, containsString("Returned: 10.5"));
@@ -354,7 +354,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void givesTheWholeItemsAdventuresWhenTheGainsAreShownPerUnit() {
-      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+      try (var _ = withProperty("showGainsPerUnit", true)) {
         String output = execute("expected_adventures($item[bottle of gin])");
 
         assertThat(output, containsString("Returned: 3.0"));
@@ -387,7 +387,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesWhatChangesTheStatGains() {
-      try (var cleanups = withSkill("Pizza Lover")) {
+      try (var _ = withSkill("Pizza Lover")) {
         String output = execute("expected_mysticality_gain($item[mushroom pizza])");
 
         assertThat(output, containsString("Returned: 33.0"));
@@ -396,7 +396,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void givesTheWholeItemsStatGainsWhenTheGainsAreShownPerUnit() {
-      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+      try (var _ = withProperty("showGainsPerUnit", true)) {
         String output = execute("expected_mysticality_gain($item[mushroom pizza])");
 
         assertThat(output, containsString("Returned: 16.5"));
