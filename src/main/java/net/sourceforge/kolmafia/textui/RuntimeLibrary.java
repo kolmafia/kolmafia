@@ -104,6 +104,8 @@ import net.sourceforge.kolmafia.persistence.CandyDatabase;
 import net.sourceforge.kolmafia.persistence.CandyDatabase.Candy;
 import net.sourceforge.kolmafia.persistence.CoinmastersDatabase;
 import net.sourceforge.kolmafia.persistence.ConcoctionDatabase;
+import net.sourceforge.kolmafia.persistence.Consumable;
+import net.sourceforge.kolmafia.persistence.ConsumablesDatabase;
 import net.sourceforge.kolmafia.persistence.CupOf13sDatabase;
 import net.sourceforge.kolmafia.persistence.EffectDatabase;
 import net.sourceforge.kolmafia.persistence.EquipmentDatabase;
@@ -1890,6 +1892,12 @@ public abstract class RuntimeLibrary {
 
     params = List.of();
     functions.add(new LibraryFunction("fullness_limit", DataTypes.INT_TYPE, params));
+
+    params = List.of(namedParam("consumable", DataTypes.ITEM_TYPE));
+    functions.add(new LibraryFunction("expected_adventures", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_muscle_gain", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_mysticality_gain", DataTypes.FLOAT_TYPE, params));
+    functions.add(new LibraryFunction("expected_moxie_gain", DataTypes.FLOAT_TYPE, params));
 
     params = List.of();
     functions.add(new LibraryFunction("my_inebriety", DataTypes.INT_TYPE, params));
@@ -10406,6 +10414,29 @@ public abstract class RuntimeLibrary {
     }
 
     return value;
+  }
+
+  public static Value expected_adventures(ScriptRuntime controller, final Value item) {
+    return new Value(ConsumablesDatabase.getAverageAdventures(consumable(item), false));
+  }
+
+  public static Value expected_muscle_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MUSCLE, consumable(item), false));
+  }
+
+  public static Value expected_mysticality_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MYSTICALITY, consumable(item), false));
+  }
+
+  public static Value expected_moxie_gain(ScriptRuntime controller, final Value item) {
+    return new Value(
+        ConsumablesDatabase.getAverageStats(Consumable.MOXIE, consumable(item), false));
+  }
+
+  private static Consumable consumable(final Value item) {
+    return ConsumablesDatabase.getConsumableByName(ItemDatabase.getItemName((int) item.intValue()));
   }
 
   public static Value expected_damage(ScriptRuntime controller) {
