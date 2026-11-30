@@ -123,6 +123,20 @@ public class ParserTest {
     assertEquals(expectedRange, actualRange);
   }
 
+  @Test
+  public void locationsDoNotHoldTokens() throws InterruptedException {
+    final InputStream stream =
+        new ByteArrayInputStream("int x = 1;\nx;\nprint(x);\n".getBytes(StandardCharsets.UTF_8));
+    final Parser parser = new Parser(null, stream, null);
+
+    parser
+        .parse()
+        .getCommands()
+        .forEachRemaining(
+            command ->
+                assertThat(command.getLocation().getRange(), not(instanceOf(Line.Token.class))));
+  }
+
   // Parser.makeChild() tests
 
   private static final byte[] makeChildBytes =

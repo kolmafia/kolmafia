@@ -607,9 +607,9 @@ user	daycareInstructors	0	roa
 user	daycareLastScavenge	0
 user	daycareOpen	false
 user	daycareToddlers	0	roa
-user	dbNemesisSkill1	0
-user	dbNemesisSkill2	0
-user	dbNemesisSkill3	0
+user	dbNemesisSkill1	0	roa
+user	dbNemesisSkill2	0	roa
+user	dbNemesisSkill3	0	roa
 user	deepDishOfLegendEaten	false	roa
 user	defaultFlowerLossMessage
 user	defaultFlowerWinMessage
@@ -1498,12 +1498,12 @@ user	questS01OldGuy	unstarted
 user	questS02Monkees	unstarted
 user	rageGlandVented	false	ld
 user	rainDohMonster		roa
-user	raveCombo1
-user	raveCombo2
-user	raveCombo3
-user	raveCombo4
-user	raveCombo5
-user	raveCombo6
+user	raveCombo1		roa
+user	raveCombo2		roa
+user	raveCombo3		roa
+user	raveCombo4		roa
+user	raveCombo5		roa
+user	raveCombo6		roa
 user	readManualHardcore	true
 user	readManualSoftcore	true
 user	reagentSummons	0	ld
@@ -1828,11 +1828,11 @@ user	visitLoungeHardcore	true
 user	visitLoungeSoftcore	true
 user	visitRumpusHardcore	true
 user	visitRumpusSoftcore	true
-user	volcanoMaze1
-user	volcanoMaze2
-user	volcanoMaze3
-user	volcanoMaze4
-user	volcanoMaze5
+user	volcanoMaze1		roa
+user	volcanoMaze2		roa
+user	volcanoMaze3		roa
+user	volcanoMaze4		roa
+user	volcanoMaze5		roa
 user	voteAlways	false
 user	walfordBucketItem
 user	walfordBucketProgress	0

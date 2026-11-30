@@ -113,10 +113,10 @@ public class FindBar extends JPanel {
               @Override
               public void changedUpdate(DocumentEvent e) {}
             });
-    this.field.addActionListener(e -> this.next());
+    this.field.addActionListener(_ -> this.next());
     JComponentUtilities.addHotKey(
-        this.field, KeyEvent.VK_ENTER, InputEvent.SHIFT_DOWN_MASK, e -> this.previous());
-    JComponentUtilities.addHotKey(this.field, KeyEvent.VK_ESCAPE, e -> this.close());
+        this.field, KeyEvent.VK_ENTER, InputEvent.SHIFT_DOWN_MASK, _ -> this.previous());
+    JComponentUtilities.addHotKey(this.field, KeyEvent.VK_ESCAPE, _ -> this.close());
 
     this.setVisible(false);
   }
@@ -126,7 +126,7 @@ public class FindBar extends JPanel {
     button.putClientProperty(FlatClientProperties.STYLE_CLASS, "inTextField");
     button.setToolTipText(tooltip);
     button.setFocusable(false);
-    button.addActionListener(e -> action.run());
+    button.addActionListener(_ -> action.run());
     return button;
   }
 
@@ -135,7 +135,7 @@ public class FindBar extends JPanel {
         root,
         KeyEvent.VK_F,
         Toolkit.getDefaultToolkit().getMenuShortcutKeyMaskEx(),
-        e -> this.open());
+        _ -> this.open());
   }
 
   public void open() {
@@ -144,7 +144,7 @@ public class FindBar extends JPanel {
       this.pane.getDocument().addDocumentListener(this.outputListener);
       try {
         this.highlight = this.pane.getHighlighter().addHighlight(0, 0, this.painter);
-      } catch (BadLocationException e) {
+      } catch (BadLocationException _) {
       }
     }
 
@@ -224,7 +224,7 @@ public class FindBar extends JPanel {
     var text = new Segment();
     try {
       this.pane.getDocument().getText(start, end - start, text);
-    } catch (BadLocationException e) {
+    } catch (BadLocationException _) {
       return found;
     }
 
@@ -300,7 +300,7 @@ public class FindBar extends JPanel {
       } else {
         scroll.run();
       }
-    } catch (BadLocationException e) {
+    } catch (BadLocationException _) {
     }
   }
 
