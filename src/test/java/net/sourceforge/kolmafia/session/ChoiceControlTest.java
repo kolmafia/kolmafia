@@ -1139,7 +1139,7 @@ class ChoiceControlTest {
     @Test
     void handlesSuccess() {
       var responseText = html("request/test_choice_bw_apron_success.html");
-      try (var cleanups =
+      try (var _ =
           new Cleanups(
               withProperty("bwApronMealsEaten", 1),
               withItem(ItemPool.BLACK_AND_WHITE_APRON_MEAL_KIT),
@@ -1152,7 +1152,7 @@ class ChoiceControlTest {
     @Test
     void handlesFull() {
       var responseText = html("request/test_choice_bw_apron_full.html");
-      try (var cleanups =
+      try (var _ =
           new Cleanups(
               withProperty("bwApronMealsEaten", 1),
               withItem(ItemPool.BLACK_AND_WHITE_APRON_MEAL_KIT),
@@ -1168,7 +1168,7 @@ class ChoiceControlTest {
     @Test
     void tracksChattedBodyguard() {
       var responseText = html("request/test_choice_bodyguard_chat_success.html");
-      try (var cleanups =
+      try (var _ =
           new Cleanups(
               withPath(Path.AVANT_GUARD),
               withFamiliar(FamiliarPool.BURLY_BODYGUARD),

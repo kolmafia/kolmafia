@@ -848,7 +848,7 @@ class LimitModeTest {
 
     @Test
     void edKeepsHisOrgansAfterLearningASkillInTheUnderworld() {
-      try (var cleanups = new Cleanups(withEdsOrgans(), withLimitMode(LimitMode.NONE))) {
+      try (var _ = new Cleanups(withEdsOrgans(), withLimitMode(LimitMode.NONE))) {
         KoLCharacter.setLimitMode(LimitMode.ED);
         ResponseTextParser.learnSkill("Upgraded Spine");
         KoLCharacter.recalculateAdjustments();
@@ -865,7 +865,7 @@ class LimitModeTest {
 
     @Test
     void edKeepsHisOrgansAfterATripToTheUnderworld() {
-      try (var cleanups = new Cleanups(withEdsOrgans(), withLimitMode(LimitMode.NONE))) {
+      try (var _ = new Cleanups(withEdsOrgans(), withLimitMode(LimitMode.NONE))) {
         KoLCharacter.setLimitMode(LimitMode.ED);
         KoLCharacter.setLimitMode(LimitMode.NONE);
 

@@ -3854,7 +3854,7 @@ public class RelayRequest extends PasswordHashRequest {
   }
 
   private void handleChat() {
-    try (var scope = ChatRequest.relayScope(this.cookies)) {
+    try (var _ = ChatRequest.relayScope(this.cookies)) {
       String path = this.getPath();
       // A POST moves the query string into the form fields, so "j" can live in either.
       boolean tabbedChat = "1".equals(this.getFormField("j"));

@@ -58,7 +58,7 @@ class CommandQueueManagerTest {
 
   @Test
   void runsQueuedCommandsInOrder() throws Exception {
-    try (var cleanups = withProperty(PROPERTY, "")) {
+    try (var _ = withProperty(PROPERTY, "")) {
       CommandQueueManager.executeCommand("set " + PROPERTY + " = first");
       CommandQueueManager.executeCommand("set " + PROPERTY + " = second");
 
@@ -71,7 +71,7 @@ class CommandQueueManagerTest {
 
   @Test
   void dropsQueuedCommandsWhenACommandAborts() throws Exception {
-    try (var cleanups = withProperty(PROPERTY, "")) {
+    try (var _ = withProperty(PROPERTY, "")) {
       // set takes the rest of its line, so it gets a command of its own. The second command is
       // still running when the third is queued; then it aborts.
       CommandQueueManager.executeCommand("set " + PROPERTY + " = started");

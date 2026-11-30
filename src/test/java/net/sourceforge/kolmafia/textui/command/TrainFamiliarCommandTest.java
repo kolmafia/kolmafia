@@ -44,7 +44,7 @@ public class TrainFamiliarCommandTest extends AbstractCommandTestBase {
   void needsAFamiliarOut() {
     var builder = new FakeHttpClientBuilder();
 
-    try (var cleanups = new Cleanups(withHttpClientBuilder(builder))) {
+    try (var _ = new Cleanups(withHttpClientBuilder(builder))) {
       String output = execute("base 20");
 
       assertErrorState();
@@ -58,7 +58,7 @@ public class TrainFamiliarCommandTest extends AbstractCommandTestBase {
   void acceptsBothSpellingsOfBuffed(final String type) {
     var builder = new FakeHttpClientBuilder();
 
-    try (var cleanups = new Cleanups(withHttpClientBuilder(builder))) {
+    try (var _ = new Cleanups(withHttpClientBuilder(builder))) {
       String output = execute(type + " 20");
 
       assertThat(output, not(containsString("Unknown training type")));

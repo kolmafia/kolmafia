@@ -181,7 +181,7 @@ public class ModifierDatabaseTest {
 
     @Test
     void levelBasedShieldsHaveDamageReductionEqualToLevel() {
-      try (var cleanups = withLevel(13)) {
+      try (var _ = withLevel(13)) {
         assertThat(
             ModifierDatabase.getNumericModifier(
                 ModifierType.ITEM, ItemPool.PILGRIM_SHIELD, DoubleModifier.DAMAGE_REDUCTION),
@@ -213,7 +213,7 @@ public class ModifierDatabaseTest {
 
     @Test
     void grantsTodaysThreeEffects() {
-      try (var cleanups = withGlobalDay(8619)) {
+      try (var _ = withGlobalDay(8619)) {
         assertThat(
             effects(), contains("10 Piratey Flavor", "20 Make Meat FA$T!", "30 Thaumodynamic"));
       }
@@ -221,7 +221,7 @@ public class ModifierDatabaseTest {
 
     @Test
     void changesFromDayToDay() {
-      try (var cleanups = withGlobalDay(8654)) {
+      try (var _ = withGlobalDay(8654)) {
         assertThat(
             effects(), contains("10 Cold as Ice", "20 Space Tripping", "30 Dwarven Hardiness"));
       }
@@ -232,11 +232,11 @@ public class ModifierDatabaseTest {
   void doesNotMutatePreviouslyReturnedModifiers() {
     List<String> first;
     Modifiers mods;
-    try (var cleanups = withGlobalDay(8619)) {
+    try (var _ = withGlobalDay(8619)) {
       mods = ModifierDatabase.getItemModifiers(ItemPool.YAM_BATTERY);
       first = mods.getStrings(StringModifier.EFFECT);
     }
-    try (var cleanups = withGlobalDay(8654)) {
+    try (var _ = withGlobalDay(8654)) {
       ModifierDatabase.getItemModifiers(ItemPool.YAM_BATTERY);
       assertThat(mods.getStrings(StringModifier.EFFECT), equalTo(first));
     }
@@ -257,7 +257,7 @@ public class ModifierDatabaseTest {
     @ParameterizedTest
     @CsvSource({"THRONE", "BJORN"})
     void grimstoneGolemStopsDroppingItemsAfterDailyDrop(ModifierType type) {
-      try (var cleanups = withProperty("_grimstoneMaskDropsCrown", 1)) {
+      try (var _ = withProperty("_grimstoneMaskDropsCrown", 1)) {
         var mods = ModifierDatabase.getModifiers(type, "Grimstone Golem");
         assertThat(mods.getBoolean(BooleanModifier.DROPS_ITEMS), is(false));
       }
@@ -265,8 +265,7 @@ public class ModifierDatabaseTest {
 
     @Test
     void bjornOverrideIsSeenByBjornLookup() {
-      try (var cleanups =
-          withOverrideModifiers(ModifierType.BJORN, "Grimstone Golem", "Item Drop: +50")) {
+      try (var _ = withOverrideModifiers(ModifierType.BJORN, "Grimstone Golem", "Item Drop: +50")) {
         var mods = ModifierDatabase.getModifiers(ModifierType.BJORN, "Grimstone Golem");
         assertThat(mods.getDouble(DoubleModifier.ITEMDROP), is(50.0));
       }

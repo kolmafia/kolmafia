@@ -107,7 +107,7 @@ public class AutoSellRequest extends TransferItemRequest {
     }
 
     // Checkpoint restores previous outfit if selling shorts equipped
-    try (Checkpoint checkpoint = new Checkpoint()) {
+    try (Checkpoint _ = new Checkpoint()) {
       AutoSellRequest.equipSellingShorts(this.attachments);
       super.run();
     }

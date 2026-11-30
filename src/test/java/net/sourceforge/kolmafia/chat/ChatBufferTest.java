@@ -189,7 +189,7 @@ public class ChatBufferTest {
 
     @Test
     void trimsAtTheConfiguredLength() throws Exception {
-      try (var ignored = withProperty("outputBufferLength", 200000)) {
+      try (var _ = withProperty("outputBufferLength", 200000)) {
         var buffer = new ChatBuffer("test");
         for (int i = 0; i < 150; i++) {
           buffer.append(line(i));
@@ -202,7 +202,7 @@ public class ChatBufferTest {
 
     @Test
     void trimsBelowTheDefaultWhenConfiguredLower() throws Exception {
-      try (var ignored = withProperty("outputBufferLength", 20000)) {
+      try (var _ = withProperty("outputBufferLength", 20000)) {
         var buffer = new ChatBuffer("test");
         for (int i = 0; i < 3000; i++) {
           buffer.append("line " + i + "<br>");
