@@ -4,7 +4,9 @@ import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.Map;
 import net.sourceforge.kolmafia.KoLAdventure;
+import net.sourceforge.kolmafia.MonsterData;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
+import net.sourceforge.kolmafia.persistence.MonsterDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import org.jsoup.Jsoup;
 
@@ -77,6 +79,9 @@ public class LegendaryAcorndionManager {
   }
 
   public static void parseLegendaryAcorndionZoneEffects(final String desc) {
+    Preferences.setString("legendaryAcornFungalReplicaLocation", "");
+    Preferences.setString("legendaryAcornFungalReplicaMonster", "");
+
     if (!desc.contains("Current Zone Effects")) {
       Preferences.setString("legendaryAcornsPlanted", "");
       return;
@@ -95,6 +100,15 @@ public class LegendaryAcorndionManager {
         for (AcornZoneEffect acornZoneEffect : AcornZoneEffect.values()) {
           if (effHtml.contains(acornZoneEffect.descText)) {
             sb.append(acornZoneEffect.name()).append(',');
+            if (acornZoneEffect == AcornZoneEffect.SNIFF) {
+              String monsterName = locEffect.text().replace(acornZoneEffect.descText, "").trim();
+              MonsterData monster = MonsterDatabase.findMonster(monsterName, false, false);
+              if (monster != null) {
+                Preferences.setString("legendaryAcornFungalReplicaLocation", locationName);
+                Preferences.setString("legendaryAcornFungalReplicaMonster", monster.getName());
+                // can't set the count because it isn't in the description
+              }
+            }
             break;
           }
         }

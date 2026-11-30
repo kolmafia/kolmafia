@@ -2311,6 +2311,9 @@ public class FightRequest extends GenericRequest {
         Preferences.decrement("rwbMonsterCount", 1, 0);
       } else if (EncounterManager.isHoldHandsMonster(responseText)) {
         Preferences.decrement("holdHandsMonsterCount", 1, 0);
+      } else if (EncounterManager.isFungalReplicaMonster(FightRequest.currentEncounter)) {
+        Preferences.increment("_legendaryAcornFungalReplicas");
+        Preferences.decrement("legendaryAcornFungalReplicaMonsterCount", 1, 0);
       } else if (EncounterManager.isSaberForceMonster()) {
         // This is earlier in the chain than the things above, but since
         // there's no message it's easiest to check it after
@@ -2336,10 +2339,6 @@ public class FightRequest extends GenericRequest {
         EncounterManager.ignoreSpecialMonsters();
       } else if (LocketManager.isLocketFight(responseText)) {
         LocketManager.parseFight(monster);
-      }
-
-      if (FightRequest.currentEncounter.contains("fungal replica of")) {
-        Preferences.increment("_legendaryAcornFungalReplicas");
       }
 
       // Increment Turtle Blessing counter
@@ -9097,10 +9096,21 @@ public class FightRequest extends GenericRequest {
     }
 
     Preferences.increment("_legendaryAcornsUsed", 1, 12);
+    KoLAdventure lastLocation = KoLAdventure.lastVisitedLocation();
     for (AcornZoneEffect zoneEffect : AcornZoneEffect.forSkill(skillId)) {
       if (text.contains(zoneEffect.fightText)) {
-        LegendaryAcorndionManager.plantAcorn(KoLAdventure.lastVisitedLocation(), zoneEffect);
+        LegendaryAcorndionManager.plantAcorn(lastLocation, zoneEffect);
         logText("Legendary acorn planted: " + zoneEffect.fightText);
+
+        if (zoneEffect == AcornZoneEffect.SNIFF) {
+          Preferences.setString(
+              "legendaryAcornFungalReplicaMonster", MonsterStatusTracker.getLastMonsterName());
+          Preferences.setInteger("legendaryAcornFungalReplicaMonsterCount", 33);
+          if (lastLocation != null) {
+            Preferences.setString(
+                "legendaryAcornFungalReplicaLocation", lastLocation.getAdventureName());
+          }
+        }
 
         // Parse current zone effects directly from the acorndion
         DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);

@@ -4933,6 +4933,29 @@ public class FightRequestTest {
     }
 
     @Test
+    void decrementsFungalReplicaCount() {
+      var builder = new FakeHttpClientBuilder();
+      var client = builder.client;
+      var cleanups =
+          new Cleanups(
+              withHttpClientBuilder(builder),
+              withFight(0),
+              withProperty("legendaryAcornFungalReplicaLocation", "Guano Junction"),
+              withProperty("legendaryAcornFungalReplicaMonster", "briefcase bat"),
+              withProperty("legendaryAcornFungalReplicaMonsterCount", 33));
+
+      try (cleanups) {
+        client.addResponse(
+            302, Map.of("location", List.of("fight.php?ireallymeanit=1737306988")), "");
+        client.addResponse(200, html("request/test_fight_acorndion_fungalreplica.html"));
+        GenericRequest request = new GenericRequest("adventure.php?snarfblat=31");
+        request.run();
+
+        assertThat("legendaryAcornFungalReplicaMonsterCount", isSetTo(32));
+      }
+    }
+
+    @Test
     void handlesAcordionCombatSkill() {
       RequestLoggerOutput.startStream();
       var cleanups =

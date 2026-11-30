@@ -1265,4 +1265,27 @@ public class AreaCombatDataTest {
       }
     }
   }
+
+  @Nested
+  class LegendaryAcorndionFungalReplica {
+    @Test
+    public void fungalReplicaAddsThreeCopies() {
+      var zone = AdventureDatabase.getAreaCombatData("Guano Junction");
+      var perpendicularBat = MonsterDatabase.findMonster("perpendicular bat");
+      zone.getMonsterData(true);
+      int baseWeighting = zone.getWeighting(perpendicularBat);
+
+      var cleanups =
+          new Cleanups(
+              withProperty("legendaryAcornFungalReplicaLocation", "Guano Junction"),
+              withProperty("legendaryAcornFungalReplicaMonster", "perpendicular bat"),
+              withProperty("legendaryAcornFungalReplicaMonsterCount", 33));
+
+      try (cleanups) {
+        zone.getMonsterData(true);
+
+        assertThat(zone.getWeighting(perpendicularBat), equalTo(baseWeighting * 4));
+      }
+    }
+  }
 }

@@ -12,6 +12,7 @@ import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.persistence.DebugDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -40,6 +41,21 @@ public class LegendaryAcorndionManagerTest {
       DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
       assertThat("_legendaryAcornsUsed", isSetTo(acornsUsed));
       assertThat("legendaryAcornsPlanted", isSetTo(acornsPlanted));
+    }
+  }
+
+  @Test
+  void canParseFungalReplicaFromDescription() {
+    var cleanups =
+        new Cleanups(
+            withProperty("legendaryAcornFungalReplicaLocation"),
+            withProperty("legendaryAcornFungalReplicaMonster"),
+            withNextResponse(200, html("request/test_desc_item_acorndion_2.html")));
+
+    try (cleanups) {
+      DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
+      assertThat("legendaryAcornFungalReplicaLocation", isSetTo("Guano Junction"));
+      assertThat("legendaryAcornFungalReplicaMonster", isSetTo("perpendicular bat"));
     }
   }
 }
