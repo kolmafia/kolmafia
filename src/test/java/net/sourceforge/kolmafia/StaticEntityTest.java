@@ -39,7 +39,7 @@ class StaticEntityTest {
     void showsItemDescriptions() {
       var ui = new RecordingUserInterface();
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         StaticEntity.showGameDescription(ItemPool.get(ItemPool.SEAL_TOOTH));
 
         assertThat(
@@ -53,7 +53,7 @@ class StaticEntityTest {
     void showsEffectDescriptions() {
       var ui = new RecordingUserInterface();
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         StaticEntity.showGameDescription(EffectPool.get(EffectPool.LEASH_OF_LINGUINI));
 
         assertThat(
@@ -68,7 +68,7 @@ class StaticEntityTest {
     void showsSkillDescriptions() {
       var ui = new RecordingUserInterface();
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         StaticEntity.showGameDescription(UseSkillRequest.getInstance(SkillPool.LEASH_OF_LINGUINI));
 
         assertThat(
@@ -81,7 +81,7 @@ class StaticEntityTest {
     void showsPlayerProfiles() {
       var ui = new RecordingUserInterface();
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         StaticEntity.showGameDescription("Easyfax (#2504737)");
 
         assertThat(ui.shown, contains("profile #2504737"));
@@ -92,7 +92,7 @@ class StaticEntityTest {
     void ignoresStringsWithoutAPlayer() {
       var ui = new RecordingUserInterface();
 
-      try (var cleanups = withUserInterface(ui)) {
+      try (var _ = withUserInterface(ui)) {
         StaticEntity.showGameDescription("just some text");
 
         assertThat(ui.shown, empty());

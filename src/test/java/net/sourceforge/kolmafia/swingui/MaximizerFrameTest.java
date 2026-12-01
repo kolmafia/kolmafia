@@ -329,7 +329,7 @@ public class MaximizerFrameTest {
   @ValueSource(ints = {12, 24})
   void longHistoryDoesNotExpandFrameOnThemeRefresh(int fontSize) throws Exception {
     KoLCharacter.reset("MaximizerLayoutTest");
-    try (var cleanups = new Cleanups(withProperty("maximizerMRUSize", 0))) {
+    try (var _ = new Cleanups(withProperty("maximizerMRUSize", 0))) {
       SwingUtilities.invokeAndWait(
           () -> {
             var expression = MaximizerFrame.expressionSelect;

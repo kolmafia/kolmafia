@@ -239,12 +239,7 @@ public abstract class VioletFogManager {
       choice[3] = i < VioletFogManager.FIRST_GOAL_LOCATION ? -1 : 0;
     }
 
-    int lastVioletFogAscension = Preferences.getInteger("lastVioletFogMap");
-    if (lastVioletFogAscension != KoLCharacter.getAscensions()) {
-      Preferences.setInteger("lastVioletFogMap", KoLCharacter.getAscensions());
-      Preferences.setString("violetFogLayout", "");
-    }
-
+    Preferences.setInteger("lastVioletFogMap", KoLCharacter.getAscensions());
     String layout = Preferences.getString("violetFogLayout");
     if (layout.equals("")) {
       return;

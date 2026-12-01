@@ -122,7 +122,7 @@ public class ChatPollerTest {
 
   @Test
   public void itShouldSkipOwnActionAlreadyShownWhenSent() {
-    try (var cleanups = withUserId(TESTUSERID)) {
+    try (var _ = withUserId(TESTUSERID)) {
       // submitnewchat.php's reply to "/me goes to bed" in clan
       ChatPoller.addSentEntry(
           "<font color=green>[clan]</font> " + NAME_THEN_BOLD + " goes to bed</i><br>", true);
@@ -132,7 +132,7 @@ public class ChatPollerTest {
 
   @Test
   public void itShouldSkipOwnLineAlreadyShownWhenSentWithAWordBreak() {
-    try (var cleanups = withUserId(TESTUSERID)) {
+    try (var _ = withUserId(TESTUSERID)) {
       ChatPoller.addSentEntry(sent("see https://example.com/ LongWord"), true);
       assertTrue(pollOwn(poll("see https://example.com/LongWord", 0)).isEmpty());
     }
@@ -140,7 +140,7 @@ public class ChatPollerTest {
 
   @Test
   public void itShouldShowOwnLineThatDiffersFromTheSentOneInASpace() {
-    try (var cleanups = withUserId(TESTUSERID)) {
+    try (var _ = withUserId(TESTUSERID)) {
       ChatPoller.addSentEntry(sent("test 1"), true);
       List<ChatMessage> messages = pollOwn(poll("test1", 0));
       assertEquals(1, messages.size());

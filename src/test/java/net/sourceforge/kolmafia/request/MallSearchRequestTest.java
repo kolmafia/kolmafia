@@ -44,7 +44,7 @@ public class MallSearchRequestTest {
 
   @Test
   public void canRegisterMallSearchRequests() {
-    try (var cleanups = mockRequestLogger()) {
+    try (var _ = mockRequestLogger()) {
 
       String url;
       boolean result;

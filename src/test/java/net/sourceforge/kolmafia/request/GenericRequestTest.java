@@ -551,7 +551,7 @@ public class GenericRequestTest {
     @Test
     public void restoresReplacedWordsInFights() {
       var builder = new FakeHttpClientBuilder();
-      try (var cleanups = new Cleanups(withHttpClientBuilder(builder), withFight(0))) {
+      try (var _ = new Cleanups(withHttpClientBuilder(builder), withFight(0))) {
         builder.client.addResponse(200, html("request/test_fight_salad_words.html"));
 
         var request = new GenericRequest("fight.php");
@@ -569,7 +569,7 @@ public class GenericRequestTest {
     @Test
     public void restoresReplacedWordsInNoncombats() {
       var builder = new FakeHttpClientBuilder();
-      try (var cleanups = new Cleanups(withHttpClientBuilder(builder))) {
+      try (var _ = new Cleanups(withHttpClientBuilder(builder))) {
         builder.client.addResponse(
             200,
             "<html><body><b>Some Noncombat</b><blockquote><i title=\"You\">Salad</i> <i title=\"don&#039;t\">salad</i> find anything.</blockquote></body></html>");

@@ -31,7 +31,7 @@ public class TCRSCommandTest extends AbstractCommandTestBase {
 
   @Test
   void parsesDataOutsideTCRS() {
-    try (var cleanups = withPath(Path.NONE)) {
+    try (var _ = withPath(Path.NONE)) {
       String output = execute("test Seal Clubber, Opossum");
 
       assertContinueState();
@@ -44,7 +44,7 @@ public class TCRSCommandTest extends AbstractCommandTestBase {
 
   @Test
   void rejectsInvalidSigns() {
-    try (var cleanups = withPath(Path.NONE)) {
+    try (var _ = withPath(Path.NONE)) {
       String output = execute("test Seal Clubber, Badger");
 
       assertErrorState();
@@ -55,7 +55,7 @@ public class TCRSCommandTest extends AbstractCommandTestBase {
 
   @Test
   void restoresRealModifiers() {
-    try (var cleanups = withPath(Path.NONE)) {
+    try (var _ = withPath(Path.NONE)) {
       execute("test Seal Clubber, Opossum");
       execute("test reset");
 

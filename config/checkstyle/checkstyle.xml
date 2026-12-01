@@ -42,6 +42,7 @@
     <module name="UnnecessarySemicolonInTryWithResources"/>
     <module name="UnusedCatchParameterShouldBeUnnamed"/>
     <module name="UnusedLambdaParameterShouldBeUnnamed"/>
+    <module name="UnusedTryResourceShouldBeUnnamed"/>
     <module name="ImportControl">
       <property name="file" value="${config_loc}/import-control.xml"/>
       <property name="path" value="^.*[\\/]src[\\/]main[\\/]java[\\/]net[\\/]sourceforge[\\/]kolmafia[\\/].*$"/>

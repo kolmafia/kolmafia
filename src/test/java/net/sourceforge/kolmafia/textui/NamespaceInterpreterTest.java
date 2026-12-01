@@ -37,7 +37,7 @@ class NamespaceInterpreterTest {
       Files.writeString(last, "int value_z() { return 1; }\n");
       String namespace =
           first.toAbsolutePath() + "," + parent.toAbsolutePath() + "," + last.toAbsolutePath();
-      try (var cleanups = new Cleanups(withProperty("commandLineNamespace", namespace))) {
+      try (var _ = new Cleanups(withProperty("commandLineNamespace", namespace))) {
         var interpreter = new NamespaceInterpreter();
         String function = "value_" + changed;
         assertThat(interpreter.execute(function, null).intValue(), is(1L));

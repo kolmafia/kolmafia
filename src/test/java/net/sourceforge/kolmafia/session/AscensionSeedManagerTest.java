@@ -378,7 +378,7 @@ public class AscensionSeedManagerTest {
       @Test
       void recordedOptionsNarrowToSeed() {
         var seed = 1062694;
-        try (var cleanups = withStores("0:" + String.join(",", optionsFor(seed)), "")) {
+        try (var _ = withStores("0:" + String.join(",", optionsFor(seed)), "")) {
           List<Integer> matches = AscensionSeedManager.INSTANCE.possibleAscensionSeeds();
           assertThat(matches, hasItem(seed));
         }
@@ -386,7 +386,7 @@ public class AscensionSeedManagerTest {
 
       @Test
       void matchesOnlyTheSeedWithTheRecordedOptions() {
-        try (var cleanups = withStores("0:FCW,PB,RCCW,LCW,KCW,PR", "")) {
+        try (var _ = withStores("0:FCW,PB,RCCW,LCW,KCW,PR", "")) {
           var criterion = new AscensionSeedManager.IntriguingPuzzleBox();
           List<Integer> seeds = AscensionSeedManager.INSTANCE.possibleAscensionSeeds();
           assertThat(seeds.size(), is(1));
@@ -405,7 +405,7 @@ public class AscensionSeedManagerTest {
 
       @Test
       void outcomesNarrowToSeedFromFirstPage() {
-        try (var cleanups =
+        try (var _ =
             withStores(
                 "0:FCW,PB,RCCW,LCW,KCW,PR|1:FCW,TCW,TCCW,PT,FCCW,PR|2:BCW,PB,PF,RCW,BCCW,KCW",
                 "0,1:click|0,3:buzz|1,1:click")) {

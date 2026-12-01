@@ -36,7 +36,7 @@ public class WindowOpenCommandTest extends AbstractCommandTestBase {
   void startsChatWithoutAWindow() {
     this.command = "chat";
 
-    try (var cleanups = withWindowsRecorded()) {
+    try (var _ = withWindowsRecorded()) {
       String output = execute("");
 
       assertThat(output, containsString("Initializing chat interface..."));
@@ -48,7 +48,7 @@ public class WindowOpenCommandTest extends AbstractCommandTestBase {
   void opensTheOptionsWindow() {
     this.command = "options";
 
-    try (var cleanups = withWindowsRecorded()) {
+    try (var _ = withWindowsRecorded()) {
       execute("");
 
       assertThat(windows, contains("OptionsFrame"));

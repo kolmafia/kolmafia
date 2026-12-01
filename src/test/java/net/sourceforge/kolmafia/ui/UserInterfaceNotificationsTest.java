@@ -37,7 +37,7 @@ class UserInterfaceNotificationsTest {
     KoLCharacter.setAvailableMeat(0);
     KoLCharacter.setStorageMeat(0);
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       KoLCharacter.setAvailableMeat(100);
       KoLCharacter.setAvailableMeat(100);
       KoLCharacter.setStorageMeat(50);
@@ -54,7 +54,7 @@ class UserInterfaceNotificationsTest {
     var ui = new RecordingUserInterface();
     KoLCharacter.setMindControlLevel(0);
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       KoLCharacter.setMindControlLevel(0);
       assertThat(ui.notified, empty());
 

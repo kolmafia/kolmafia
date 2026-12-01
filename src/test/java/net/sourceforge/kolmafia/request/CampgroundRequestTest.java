@@ -98,7 +98,7 @@ public class CampgroundRequestTest {
               return null;
             });
 
-    try (var cleanups =
+    try (var _ =
         new Cleanups(
             withProperty("libramSummons", 0),
             withMP(1000, 1000, 1000),

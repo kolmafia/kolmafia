@@ -44,7 +44,7 @@ class LoginRequestTest {
     var firstResult = new AtomicBoolean();
     var secondResult = new AtomicBoolean();
 
-    try (var cleanups = new Cleanups(withHttpClientBuilder(builder), withTimedOutSession())) {
+    try (var _ = new Cleanups(withHttpClientBuilder(builder), withTimedOutSession())) {
       var first =
           new Thread(
               () -> {
@@ -89,7 +89,7 @@ class LoginRequestTest {
   void logsInAgainWhenTheSessionTimesOutAfterAnEarlierLogin() {
     var builder = new FakeHttpClientBuilder();
 
-    try (var cleanups = new Cleanups(withHttpClientBuilder(builder), withTimedOutSession());
+    try (var _ = new Cleanups(withHttpClientBuilder(builder), withTimedOutSession());
         var threads = Mockito.mockStatic(RequestThread.class)) {
       LoginRequest.setLoggedIn();
 
