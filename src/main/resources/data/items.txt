@@ -12417,10 +12417,10 @@
 12388
 12389
 12390
-12391	unopened legendary acorndion	417283956	acorndionbox.gif	usable	t	0
+12391	unopened legendary acorndion	417283956	acorndionbox.gif	usable	t	0	unopened legendary acorndion
 12392	legendary acorndion	860192473	acorndion.gif	weapon		0
 12393	cotton candy corpsedriver	372225631	borrbooze2.gif	drink	t,d	15
-12394	corpsesicle on the beach	223210964	borrbooze3.gif	drink	t,d	15
+12394	corpsesicle on the beach	223210964	borrbooze3.gif	drink	t,d	15	corpsesicles on the beach
 12395	candy corn corpsetini	571270954	borrbooze1.gif	drink	t,d	15
 12396	boxed Hell's Bell Choir	895724578	hellsbellsbox.gif	usable	t	0
 12397	Hell's Bell Choir	855123299	hellsbells.gif	usable		0
@@ -12431,10 +12431,10 @@
 12402	Manhabbadon	630249578	helldrink1.gif	drink	t,d	6
 12403	Vesperebus	877871302	helldrink2.gif	drink	t,d	6
 12404	Hellish gimp mask	772473817	cenogimpmask.gif	hat	t,d	66
-12405	Hellish harness	364703296	helharness.gif	shirt	t,d	66
-12406	Hellish chaps	199479658	hellchaps.gif	pants	t,d	66
-12407	Hellish face-knife	121599980	hellknife.gif	accessory	t,d	6
-12408	Hellish pocketwatch	818674179	hellwatch.gif	accessory	t,d	6
+12405	Hellish harness	364703296	helharness.gif	shirt	t,d	66	Hellish harnesses
+12406	Hellish chaps	199479658	hellchaps.gif	pants	t,d	66	pairs of Hellish chaps
+12407	Hellish face-knife	121599980	hellknife.gif	accessory	t,d	6	Hellish face-knives
+12408	Hellish pocketwatch	818674179	hellwatch.gif	accessory	t,d	6	Hellish pocketwatches
 12409	Hellish poppet	704445227	hellpoppet.gif	accessory	t,d	6
 12410	Hellish swizzle stick	206445564	hellswizzle.gif	accessory	t,d	6
 12411	Hellish bib	856942640	hellbib.gif	accessory	t,d	6
