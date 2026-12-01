@@ -9101,15 +9101,6 @@ public class FightRequest extends GenericRequest {
         LegendaryAcorndionManager.plantAcorn(lastLocation, zoneEffect);
         logText("Legendary acorn planted: " + zoneEffect.fightText);
 
-        if (zoneEffect == AcornZoneEffect.SNIFF) {
-          Preferences.setString(
-              "legendaryAcornFungalReplicaMonster", MonsterStatusTracker.getLastMonsterName());
-          if (lastLocation != null) {
-            Preferences.setString(
-                "legendaryAcornFungalReplicaLocation", lastLocation.getAdventureName());
-          }
-        }
-
         // Parse current zone effects directly from the acorndion
         DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
         return;

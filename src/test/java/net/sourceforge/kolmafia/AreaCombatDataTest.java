@@ -1268,22 +1268,44 @@ public class AreaCombatDataTest {
 
   @Nested
   class LegendaryAcorndionFungalReplica {
-    @Test
-    public void fungalReplicaAddsThreeCopies() {
-      var zone = AdventureDatabase.getAreaCombatData("Guano Junction");
-      var perpendicularBat = MonsterDatabase.findMonster("perpendicular bat");
+    @ParameterizedTest
+    @CsvSource(
+        delimiter = ';',
+        value = {
+          "Guano Junction;perpendicular bat;31:47",
+          "The Haunted Boiler Room;monstrous boiler;399:1556",
+        })
+    public void fungalReplicaAddsThreeCopies(String zoneName, String monsterName, String replicas) {
+      var zone = AdventureDatabase.getAreaCombatData(zoneName);
+      var monster = MonsterDatabase.findMonster(monsterName);
       zone.getMonsterData(true);
-      int baseWeighting = zone.getWeighting(perpendicularBat);
+      int baseWeighting = zone.getWeighting(monster);
 
-      var cleanups =
-          new Cleanups(
-              withProperty("legendaryAcornFungalReplicaLocation", "Guano Junction"),
-              withProperty("legendaryAcornFungalReplicaMonster", "perpendicular bat"));
+      var cleanups = new Cleanups(withProperty("legendaryAcornFungalReplicas", replicas));
 
       try (cleanups) {
         zone.getMonsterData(true);
 
-        assertThat(zone.getWeighting(perpendicularBat), equalTo(baseWeighting * 4));
+        assertThat(zone.getWeighting(monster), equalTo(baseWeighting * 4));
+      }
+    }
+
+    @Test
+    public void fungalReplicasStopAfter33Encounters() {
+      var zone = AdventureDatabase.getAreaCombatData("Guano Junction");
+      var monster = MonsterDatabase.findMonster("perpendicular bat");
+      zone.getMonsterData(true);
+      int baseWeighting = zone.getWeighting(monster);
+
+      var cleanups =
+          new Cleanups(
+              withProperty("legendaryAcornFungalReplicas", "31:47"),
+              withProperty("_legendaryAcornFungalReplicas", 33));
+
+      try (cleanups) {
+        zone.getMonsterData(true);
+
+        assertThat(zone.getWeighting(monster), equalTo(baseWeighting));
       }
     }
   }

@@ -44,18 +44,53 @@ public class LegendaryAcorndionManagerTest {
     }
   }
 
-  @Test
-  void canParseFungalReplicaFromDescription() {
+  @ParameterizedTest
+  @CsvSource(
+      delimiter = ';',
+      value = {
+        "acorndion_2;31:47",
+        "acorndion_3;399:1556|401:714",
+      })
+  void canParseFungalReplicasFromDescription(String testFile, String replicas) {
     var cleanups =
         new Cleanups(
-            withProperty("legendaryAcornFungalReplicaLocation"),
-            withProperty("legendaryAcornFungalReplicaMonster"),
-            withNextResponse(200, html("request/test_desc_item_acorndion_2.html")));
+            withProperty("legendaryAcornFungalReplicas"),
+            withNextResponse(200, html("request/test_desc_item_" + testFile + ".html")));
 
     try (cleanups) {
       DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
-      assertThat("legendaryAcornFungalReplicaLocation", isSetTo("Guano Junction"));
-      assertThat("legendaryAcornFungalReplicaMonster", isSetTo("perpendicular bat"));
+      assertThat("legendaryAcornFungalReplicas", isSetTo(replicas));
+    }
+  }
+
+  @Test
+  void clearsFungalReplicasWhenDescriptionHasNoSniff() {
+    var cleanups =
+        new Cleanups(
+            withProperty("legendaryAcornFungalReplicas", "31:47"),
+            withNextResponse(200, html("request/test_desc_item_acorndion_1.html")));
+
+    try (cleanups) {
+      DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
+      assertThat("legendaryAcornFungalReplicas", isSetTo(""));
+    }
+  }
+
+  @Test
+  void canParseEmptyAcorndionDescription() {
+    var cleanups =
+        new Cleanups(
+            withProperty("_legendaryAcornsUsed", 12),
+            withProperty("legendaryAcornsPlanted", "Guano Junction:SNIFF"),
+            withProperty("legendaryAcornFungalReplicas", "31:47"),
+            withNextResponse(200, html("request/test_desc_item_acorndion_empty.html")));
+
+    try (cleanups) {
+      DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
+
+      assertThat("_legendaryAcornsUsed", isSetTo(0));
+      assertThat("legendaryAcornsPlanted", isSetTo(""));
+      assertThat("legendaryAcornFungalReplicas", isSetTo(""));
     }
   }
 }

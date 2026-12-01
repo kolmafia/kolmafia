@@ -108,6 +108,10 @@ public class AreaCombatData {
     boolean rwbRelevant =
         Preferences.getString("rwbLocation").equals(this.zone)
             && Preferences.getInteger("rwbMonsterCount") > 0;
+    var currentAdventure = AdventureDatabase.getAdventureByName(this.zone);
+    var fungalReplicas = Preferences.getStringMap("legendaryAcornFungalReplicas");
+    String fungalReplicaMonsterId =
+        currentAdventure == null ? null : fungalReplicas.get(currentAdventure.getAdventureId());
 
     for (MonsterData monster : monsters) {
       // Weighting has two low bits which represent odd or even ascension restriction
@@ -134,8 +138,8 @@ public class AreaCombatData {
           copies += 1;
         }
         if (Preferences.getInteger("_legendaryAcornFungalReplicas") < 33
-            && Preferences.getString("legendaryAcornFungalReplicaLocation").equals(this.zone)
-            && Preferences.getString("legendaryAcornFungalReplicaMonster").equals(monsterName)) {
+            && fungalReplicaMonsterId != null
+            && fungalReplicaMonsterId.equals(Integer.toString(monster.getId()))) {
           // legendary acorndion fungal replicas
           copies += 3;
         }

@@ -6,6 +6,7 @@ import java.util.Map;
 import net.sourceforge.kolmafia.KoLAdventure;
 import net.sourceforge.kolmafia.MonsterData;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
+import net.sourceforge.kolmafia.persistence.AdventureDatabase;
 import net.sourceforge.kolmafia.persistence.MonsterDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import org.jsoup.Jsoup;
@@ -79,43 +80,40 @@ public class LegendaryAcorndionManager {
   }
 
   public static void parseLegendaryAcorndionZoneEffects(final String desc) {
-    Preferences.setString("legendaryAcornFungalReplicaLocation", "");
-    Preferences.setString("legendaryAcornFungalReplicaMonster", "");
-
-    if (!desc.contains("Current Zone Effects")) {
-      Preferences.setString("legendaryAcornsPlanted", "");
-      return;
-    }
-
     Map<String, String> acornZones = new HashMap<>();
-    var parsed = Jsoup.parse(desc);
-    var locations = parsed.select("li:has(ul)");
-    for (var location : locations) {
-      String locationName = location.select("b").text();
+    Map<String, String> fungalReplicas = new HashMap<>();
 
-      StringBuilder sb = new StringBuilder();
-      var locEffects = location.select("font[color=blue]");
-      for (var locEffect : locEffects) {
-        String effHtml = locEffect.html();
-        for (AcornZoneEffect acornZoneEffect : AcornZoneEffect.values()) {
-          if (effHtml.contains(acornZoneEffect.descText)) {
-            sb.append(acornZoneEffect.name()).append(',');
-            if (acornZoneEffect == AcornZoneEffect.SNIFF) {
-              String monsterName = locEffect.text().replace(acornZoneEffect.descText, "").trim();
-              MonsterData monster = MonsterDatabase.findMonster(monsterName, false, false);
-              if (monster != null) {
-                Preferences.setString("legendaryAcornFungalReplicaLocation", locationName);
-                Preferences.setString("legendaryAcornFungalReplicaMonster", monster.getName());
-                // can't set the count because it isn't in the description
+    if (desc.contains("Current Zone Effects")) {
+      var parsed = Jsoup.parse(desc);
+      var locations = parsed.select("li:has(ul)");
+      for (var location : locations) {
+        String locationName = location.select("b").text();
+        var adventure = AdventureDatabase.getAdventureByName(locationName);
+
+        StringBuilder sb = new StringBuilder();
+        var locEffects = location.select("font[color=blue]");
+        for (var locEffect : locEffects) {
+          String effHtml = locEffect.html();
+          for (AcornZoneEffect acornZoneEffect : AcornZoneEffect.values()) {
+            if (effHtml.contains(acornZoneEffect.descText)) {
+              sb.append(acornZoneEffect.name()).append(',');
+              if (acornZoneEffect == AcornZoneEffect.SNIFF && adventure != null) {
+                String monsterName = locEffect.text().replace(acornZoneEffect.descText, "").trim();
+                MonsterData monster = MonsterDatabase.findMonster(monsterName, false, false);
+                if (monster != null) {
+                  fungalReplicas.put(adventure.getAdventureId(), Integer.toString(monster.getId()));
+                }
               }
+              break;
             }
-            break;
           }
         }
+        sb.setLength(sb.length() - 1);
+        acornZones.put(locationName, sb.toString());
       }
-      sb.setLength(sb.length() - 1);
-      acornZones.put(locationName, sb.toString());
     }
+
     Preferences.setStringMap("legendaryAcornsPlanted", acornZones);
+    Preferences.setStringMap("legendaryAcornFungalReplicas", fungalReplicas);
   }
 }
