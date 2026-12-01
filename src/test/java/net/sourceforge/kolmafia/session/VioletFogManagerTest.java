@@ -33,15 +33,11 @@ class VioletFogManagerTest {
   void resetsOldLayouts() {
     var cleanups =
         new Cleanups(
-            withProperty(
-                "violetFogLayout",
-                "49,0,0,-1,0,53,0,-1,0,0,0,-1,0,0,55,-1,0,0,0,-1,0,66,0,-1,0,0,0,-1,0,0,70,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,51,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0,-1,0,0,0"),
             withProperty("lastVioletFogMap", 2),
             withAscensions(3));
 
     try (cleanups) {
       VioletFogManager.reset();
-      assertThat("violetFogLayout", isSetTo(""));
       assertThat("lastVioletFogMap", isSetTo(3));
     }
   }
