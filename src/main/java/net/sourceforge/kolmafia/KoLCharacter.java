@@ -533,19 +533,21 @@ public abstract class KoLCharacter {
   }
 
   static final void resetPerAscensionData() {
-    // This is called after we have read the Charsheet and know how
-    // many ascensions the character has completed.
+    // This is called after we have read the Charsheet and know how many ascensions the character
+    // has completed.
 
     // Update all data which changes each ascension
-
     VioletFogManager.reset();
-    KoLCharacter.ensureUpdatedAscensionCounters();
+    KoLCharacter.ensureUpdatedBeesHateYouCounter();
     KoLCharacter.ensureUpdatedDwarfFactory();
-    KoLCharacter.ensureUpdatedGuyMadeOfBees();
-    KoLCharacter.ensureUpdatedPirateInsults();
     KoLCharacter.ensureUpdatedPotionEffects();
-    KoLCharacter.ensureUpdatedSkatePark();
-    KoLCharacter.ensureUpdatedCellar();
+
+    // The following represent processes that have since been replaced by roa-tagged preferences.
+    // The last-updated preferences are kept updated for backward compatibility purposes.
+    Preferences.setInteger("lastGuyMadeOfBeesReset", KoLCharacter.getAscensions());
+    Preferences.setInteger("lastPirateInsultReset", KoLCharacter.getAscensions());
+    Preferences.setInteger("lastSkateParkReset", KoLCharacter.getAscensions());
+    Preferences.setInteger("lastCellarReset", KoLCharacter.getAscensions());
   }
 
   public static final void setFullness(final int fullness) {
@@ -6143,46 +6145,11 @@ public abstract class KoLCharacter {
     int lastAscension = Preferences.getInteger("lastDwarfFactoryReset");
     if (lastAscension < KoLCharacter.getAscensions()) {
       Preferences.setInteger("lastDwarfFactoryReset", KoLCharacter.getAscensions());
-      Preferences.setString("lastDwarfDiceRolls", "");
-      Preferences.setString("lastDwarfDigitRunes", "-------");
-      Preferences.setString("lastDwarfEquipmentRunes", "");
-      Preferences.setString("lastDwarfHopper1", "");
-      Preferences.setString("lastDwarfHopper2", "");
-      Preferences.setString("lastDwarfHopper3", "");
-      Preferences.setString("lastDwarfHopper4", "");
-      Preferences.setString("lastDwarfFactoryItem118", "");
-      Preferences.setString("lastDwarfFactoryItem119", "");
-      Preferences.setString("lastDwarfFactoryItem120", "");
-      Preferences.setString("lastDwarfFactoryItem360", "");
-      Preferences.setString("lastDwarfFactoryItem361", "");
-      Preferences.setString("lastDwarfFactoryItem362", "");
-      Preferences.setString("lastDwarfFactoryItem363", "");
-      Preferences.setString("lastDwarfFactoryItem364", "");
-      Preferences.setString("lastDwarfFactoryItem365", "");
-      Preferences.setString("lastDwarfFactoryItem910", "");
-      Preferences.setString("lastDwarfFactoryItem3199", "");
-      Preferences.setString("lastDwarfOfficeItem3208", "");
-      Preferences.setString("lastDwarfOfficeItem3209", "");
-      Preferences.setString("lastDwarfOfficeItem3210", "");
-      Preferences.setString("lastDwarfOfficeItem3211", "");
-      Preferences.setString("lastDwarfOfficeItem3212", "");
-      Preferences.setString("lastDwarfOfficeItem3213", "");
-      Preferences.setString("lastDwarfOfficeItem3214", "");
-      Preferences.setString("lastDwarfOreRunes", "");
       DwarfFactoryRequest.reset();
     }
   }
 
-  public static final void ensureUpdatedGuyMadeOfBees() {
-    int lastAscension = Preferences.getInteger("lastGuyMadeOfBeesReset");
-    if (lastAscension < KoLCharacter.getAscensions()) {
-      Preferences.setInteger("lastGuyMadeOfBeesReset", KoLCharacter.getAscensions());
-      Preferences.setInteger("guyMadeOfBeesCount", 0);
-      Preferences.setBoolean("guyMadeOfBeesDefeated", false);
-    }
-  }
-
-  public static final void ensureUpdatedAscensionCounters() {
+  public static final void ensureUpdatedBeesHateYouCounter() {
     int lastAscension = Preferences.getInteger("beeCounter");
     if (lastAscension < KoLCharacter.getAscensions()) {
       Preferences.setInteger("beeCounter", 0);
@@ -6190,16 +6157,7 @@ public abstract class KoLCharacter {
   }
 
   public static final void ensureUpdatedPotionEffects() {
-    int lastAscension = Preferences.getInteger("lastBangPotionReset");
-    if (lastAscension < KoLCharacter.getAscensions()) {
-      Preferences.setInteger("lastBangPotionReset", KoLCharacter.getAscensions());
-      for (int i = 819; i <= 827; ++i) {
-        Preferences.setString("lastBangPotion" + i, "");
-      }
-      for (int i = ItemPool.VIAL_OF_RED_SLIME; i <= ItemPool.VIAL_OF_PURPLE_SLIME; ++i) {
-        Preferences.setString("lastSlimeVial" + i, "");
-      }
-    }
+    Preferences.setInteger("lastBangPotionReset", KoLCharacter.getAscensions());
 
     for (int i = 819; i <= 827; ++i) {
       String testProperty = Preferences.getString("lastBangPotion" + i);
@@ -6225,37 +6183,6 @@ public abstract class KoLCharacter {
         testName = "vial of slime: " + testProperty;
         ItemDatabase.registerItemAlias(i, testName, null);
       }
-    }
-  }
-
-  private static void ensureUpdatedSkatePark() {
-    int lastAscension = Preferences.getInteger("lastSkateParkReset");
-    if (lastAscension < KoLCharacter.getAscensions()) {
-      Preferences.setString("skateParkStatus", "war");
-      Preferences.setInteger("lastSkateParkReset", KoLCharacter.getAscensions());
-    }
-  }
-
-  public static final void ensureUpdatedPirateInsults() {
-    int lastAscension = Preferences.getInteger("lastPirateInsultReset");
-    if (lastAscension < KoLCharacter.getAscensions()) {
-      Preferences.setInteger("lastPirateInsultReset", KoLCharacter.getAscensions());
-      Preferences.setBoolean("lastPirateInsult1", false);
-      Preferences.setBoolean("lastPirateInsult2", false);
-      Preferences.setBoolean("lastPirateInsult3", false);
-      Preferences.setBoolean("lastPirateInsult4", false);
-      Preferences.setBoolean("lastPirateInsult5", false);
-      Preferences.setBoolean("lastPirateInsult6", false);
-      Preferences.setBoolean("lastPirateInsult7", false);
-      Preferences.setBoolean("lastPirateInsult8", false);
-    }
-  }
-
-  public static final void ensureUpdatedCellar() {
-    int lastAscension = Preferences.getInteger("lastCellarReset");
-    if (lastAscension < KoLCharacter.getAscensions()) {
-      Preferences.setInteger("lastCellarReset", KoLCharacter.getAscensions());
-      Preferences.setInteger("cellarLayout", 0);
     }
   }
 

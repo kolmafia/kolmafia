@@ -9592,7 +9592,6 @@ public abstract class ChoiceAdventures {
       case 105 -> {
         // Having a Medicine Ball
         if (decision == 3) {
-          KoLCharacter.ensureUpdatedGuyMadeOfBees();
           boolean defeated = Preferences.getBoolean("guyMadeOfBeesDefeated");
           if (defeated) {
             return new ChoiceOption("guy made of bees: defeated");

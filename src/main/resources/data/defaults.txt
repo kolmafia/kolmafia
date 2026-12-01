@@ -462,7 +462,7 @@ user	carboLoading	0	roa
 user	cargoPocketsEmptied		roa
 user	cargoPocketScraps		roa
 user	catBurglarBankHeists	0	roa
-user	cellarLayout	0
+user	cellarLayout	0	roa
 user	chaosButterflyThrown	false	roa
 user	charitableDonations	0	roa
 user	chasmBridgeProgress	0
@@ -965,15 +965,15 @@ user	lastAdventureTrail
 user	lastAnticheeseDay	-5	roa
 user	lastArcadeAscension	-1
 user	lastBadMoonReset	-1
-user	lastBangPotion819
-user	lastBangPotion820
-user	lastBangPotion821
-user	lastBangPotion822
-user	lastBangPotion823
-user	lastBangPotion824
-user	lastBangPotion825
-user	lastBangPotion826
-user	lastBangPotion827
+user	lastBangPotion819		roa
+user	lastBangPotion820		roa
+user	lastBangPotion821		roa
+user	lastBangPotion822		roa
+user	lastBangPotion823		roa
+user	lastBangPotion824		roa
+user	lastBangPotion825		roa
+user	lastBangPotion826		roa
+user	lastBangPotion827		roa
 user	lastBangPotionReset	-1
 user	lastBattlefieldReset	-1
 user	lastBeardBuff	0	roa
@@ -1003,33 +1003,33 @@ user	lastCounterDay	-1
 user	lastDesertUnlock	-1
 user	lastDispensaryOpen	-1
 user	lastDMTDuplication	-1
-user	lastDwarfDiceRolls
-user	lastDwarfDigitRunes	-------
-user	lastDwarfEquipmentRunes
-user	lastDwarfFactoryItem118
-user	lastDwarfFactoryItem119
-user	lastDwarfFactoryItem120
-user	lastDwarfFactoryItem360
-user	lastDwarfFactoryItem361
-user	lastDwarfFactoryItem362
-user	lastDwarfFactoryItem363
-user	lastDwarfFactoryItem364
-user	lastDwarfFactoryItem365
-user	lastDwarfFactoryItem910
-user	lastDwarfFactoryItem3199
-user	lastDwarfOfficeItem3208
-user	lastDwarfOfficeItem3209
-user	lastDwarfOfficeItem3210
-user	lastDwarfOfficeItem3211
-user	lastDwarfOfficeItem3212
-user	lastDwarfOfficeItem3213
-user	lastDwarfOfficeItem3214
-user	lastDwarfOreRunes
+user	lastDwarfDiceRolls		roa
+user	lastDwarfDigitRunes	-------	roa
+user	lastDwarfEquipmentRunes		roa
+user	lastDwarfFactoryItem118		roa
+user	lastDwarfFactoryItem119		roa
+user	lastDwarfFactoryItem120		roa
+user	lastDwarfFactoryItem360		roa
+user	lastDwarfFactoryItem361		roa
+user	lastDwarfFactoryItem362		roa
+user	lastDwarfFactoryItem363		roa
+user	lastDwarfFactoryItem364		roa
+user	lastDwarfFactoryItem365		roa
+user	lastDwarfFactoryItem910		roa
+user	lastDwarfFactoryItem3199		roa
+user	lastDwarfOfficeItem3208		roa
+user	lastDwarfOfficeItem3209		roa
+user	lastDwarfOfficeItem3210		roa
+user	lastDwarfOfficeItem3211		roa
+user	lastDwarfOfficeItem3212		roa
+user	lastDwarfOfficeItem3213		roa
+user	lastDwarfOfficeItem3214		roa
+user	lastDwarfOreRunes		roa
 user	lastDwarfFactoryReset	-1
-user	lastDwarfHopper1
-user	lastDwarfHopper2
-user	lastDwarfHopper3
-user	lastDwarfHopper4
+user	lastDwarfHopper1		roa
+user	lastDwarfHopper2		roa
+user	lastDwarfHopper3		roa
+user	lastDwarfHopper4		roa
 user	lastEVHelmetValue	0
 user	lastEVHelmetReset	-1
 user	lastEmptiedStorage	-1
@@ -1064,14 +1064,14 @@ user	lastPaperStrip4143
 user	lastPaperStrip4144
 user	lastPirateEphemera
 user	lastPirateEphemeraReset	-1
-user	lastPirateInsult1	false
-user	lastPirateInsult2	false
-user	lastPirateInsult3	false
-user	lastPirateInsult4	false
-user	lastPirateInsult5	false
-user	lastPirateInsult6	false
-user	lastPirateInsult7	false
-user	lastPirateInsult8	false
+user	lastPirateInsult1	false	roa
+user	lastPirateInsult2	false	roa
+user	lastPirateInsult3	false	roa
+user	lastPirateInsult4	false	roa
+user	lastPirateInsult5	false	roa
+user	lastPirateInsult6	false	roa
+user	lastPirateInsult7	false	roa
+user	lastPirateInsult8	false	roa
 user	lastPirateInsultReset	-1
 user	lastPlusSignUnlock	-1
 user	lastPorkoBoard
@@ -1086,18 +1086,18 @@ user	lastKOLHSArtClassUnlockAdventure	-1	roa
 user	lastKOLHSChemClassUnlockAdventure	-1	roa
 user	lastKOLHSShopClassUnlockAdventure	-1	roa
 user	lastSkateParkReset	-1
-user	lastSlimeVial3885
-user	lastSlimeVial3886
-user	lastSlimeVial3887
-user	lastSlimeVial3888
-user	lastSlimeVial3889
-user	lastSlimeVial3890
-user	lastSlimeVial3891
-user	lastSlimeVial3892
-user	lastSlimeVial3893
-user	lastSlimeVial3894
-user	lastSlimeVial3895
-user	lastSlimeVial3896
+user	lastSlimeVial3885		roa
+user	lastSlimeVial3886		roa
+user	lastSlimeVial3887		roa
+user	lastSlimeVial3888		roa
+user	lastSlimeVial3889		roa
+user	lastSlimeVial3890		roa
+user	lastSlimeVial3891		roa
+user	lastSlimeVial3892		roa
+user	lastSlimeVial3893		roa
+user	lastSlimeVial3894		roa
+user	lastSlimeVial3895		roa
+user	lastSlimeVial3896		roa
 user	lastSelectedFaxbot
 user	lastStillBeatingSpleen	-1
 user	lastSuccessfulFaxbot
@@ -1604,7 +1604,7 @@ user	sidequestLighthouseCompleted	none
 user	sidequestNunsCompleted	none
 user	sidequestOrchardCompleted	none
 user	singleFamiliarRun	0	roa
-user	skateParkStatus	war
+user	skateParkStatus	war	roa
 user	skeletonStoreAvailable	false	roa
 user	skillBurn3	-100
 user	skillBurn90	-100
