@@ -3149,3 +3149,9 @@
 3146	One Coin In a Fountain	brgpentacle.gif	148f4259175b361c04d1b251df5e528a	neutral	none
 3147	These Hips Don't Lie	brgflower.gif	0326c0d33d7ee14c07557a53691278b9	neutral	none	use 1 black rose hips extract
 3148	The Rose That Is Not	whiterose.gif	92a14fb0f3a020d8acd30c1230af0dc3	neutral	none	summon 15
+3149
+3150
+3151
+3152	Cocoa Sublime	coffeecup.gif	d4de0dedb0a24836a2a22f599f687047	neutral	none	use 1 sublimated cocoa
+3153	Cookie Ashes to Cookie Ashes	cookieash.gif	8fa797ee114f277f894d6c639fe6f3d1	neutral	none	use 1 cookie ashes
+3154	Peppermint Finish	candycanestain.gif	187679303621fb0499dbebf165fdc7a6	neutral	none	use 1 peppermint residue

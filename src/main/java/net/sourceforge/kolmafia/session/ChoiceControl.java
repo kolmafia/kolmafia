@@ -9125,7 +9125,6 @@ public abstract class ChoiceControl {
   }
 
   private static void checkGuyMadeOfBees(final GenericRequest request) {
-    KoLCharacter.ensureUpdatedGuyMadeOfBees();
     Preferences.increment("guyMadeOfBeesCount", 1, 5, true);
 
     String text = request.responseText;

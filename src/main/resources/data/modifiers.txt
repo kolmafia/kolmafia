@@ -194,8 +194,7 @@ Item	devilbone helmet	Monster Level: +13, Combat Rate: +5, Last Available: "2026
 Item	dice-print do-rag	Random Monster Modifiers: +1
 Item	dilapidated wizard hat	Hot Damage: +10, Hot Spell Damage: +15, Familiar Effect: "cap 31"
 Item	dinosaur skull helmet	Muscle Percent: +25, Maximum HP: +25, Last Available: "2026-03"
-# Dinsey mascot mask: Changes Your Avatar
-Item	Dinsey mascot mask	Item Drop: -50, Initiative: -100, Last Available: "2015-04", Enchantment Count: 3
+Item	Dinsey mascot mask	Item Drop: -50, Initiative: -100, Changes Your Avatar, Last Available: "2015-04"
 Item	Dinsey's brain	Stench Spell Damage: +30, Mysticality Percent: +30, Last Available: "2015-04"
 Item	Disco 'Fro Pick	Moxie: +11, Initiative: +11, Class: "Disco Bandit", Familiar Effect: "3xGhuol, cap 25"
 Item	disco mask	Moxie: +1, Familiar Effect: "atk, cap 2"
@@ -308,8 +307,7 @@ Item	hangman's hood	Muscle: +50, Weapon Damage: +50, Damage Reduction: 10
 Item	hardened slime hat	All Resistance: +3, Damage Reduction: 10, Muscle Percent: +20, Familiar Effect: "1xFairy"
 Item	Hat O' Nine Tails	Moxie Percent: +9
 Item	hat of remembering	Maximum MP: +50, MP Regen Min: 8, MP Regen Max: 12, Mana Cost: -1, Lasts Until Rollover, Last Available: "2024-09"
-# hazmat helmet: Changes Your Avatar
-Item	hazmat helmet	Damage Absorption: +50, All Resistance: +2, HP Regen Min: 40, HP Regen Max: 60, Negative Status Resist, Last Available: "2015-04", Enchantment Count: 5
+Item	hazmat helmet	Damage Absorption: +50, All Resistance: +2, HP Regen Min: 40, HP Regen Max: 60, Negative Status Resist, Changes Your Avatar, Last Available: "2015-04"
 Item	head-mounted Trainbot	Item Drop: +5, Maximum MP: +5, Moxie: +5, Last Available: "2022-12"
 Item	headlamp	Item Drop: +15, Lasts Until Rollover, Last Available: "2022-05"
 Item	heavy crown	All Attributes: +5, Familiar Damage: +5, Initiative: +15, Familiar Effect: "atk, 1xGhuol, cap 27"
@@ -3788,8 +3786,7 @@ Item	solid baconstone earring	Mysticality: +8, Maximum MP: +15, Mana Cost: -1, S
 Item	solid baconstone necklace	Mysticality: +10, Spell Damage: +15, Single Equip
 Item	solid baconstone ring	Mysticality: +12, Maximum MP: +30, MP Regen Min: 2, MP Regen Max: 4, Single Equip
 Item	solid gold pegleg	Initiative: -50, Single Equip
-# soul mask: Changes Your Avatar
-Item	soul mask	Single Equip, Enchantment Count: 1
+Item	soul mask	Changes Your Avatar, Single Equip
 # soul monocle: Reveals secrets
 Item	soul monocle	Single Equip
 Item	sour ball and chain	Initiative: -300, Sprinkle Drop: +50, Single Equip, Last Available: "2016-12"
@@ -6101,6 +6098,7 @@ Effect	Coated Arms	Weapon Damage: +15
 # Coated in Slime: It Burns!  It Burns!
 Effect	Cock of the Walk	Moxie Percent: +200
 Effect	Cockroach Scurry	Initiative: +50
+Effect	Cocoa Sublime	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Sleaze Resistance: +2, Spooky Resistance: +2
 Effect	Cocoa-Buttery	Combat Rate: [-5*event(December)]
 Effect	Cocoa-Chanel	Moxie Percent: [+100*event(December)]
 Effect	Cocoa-Crispy	Mysticality Percent: [+100*event(December)]
@@ -7502,6 +7500,7 @@ Effect	Penguinny Flavor	Cold Damage: +10, Cold Resistance: +2
 Effect	Penne Fedora	Moxie: +10
 Effect	Peppermint Bite	Muscle: +5
 Effect	Peppermint Endoskeleton	Initiative: +50, Experience: +5
+Effect	Peppermint Finish	Damage Absorption: +100
 Effect	Peppermint Rush	Initiative: +40, Muscle Percent: +10, Moxie Percent: +10, Mysticality Percent: -10, Experience: +3
 Effect	Peppermint Twisted	Initiative: +40, Meat Drop: +50, Monster Level: +10
 Effect	Perception	Moxie Experience Percent: +25
@@ -11142,6 +11141,7 @@ Item	confiscated comic book	Effect: "Superheroic", Effect Duration: 20, Last Ava
 Item	confiscated love note	Effect: "Notably Lovely", Effect Duration: 20, Last Available: "2014-08"
 Item	Connery's Elixir of Audacity	Effect: "Cock of the Walk", Effect Duration: [R]
 Item	Conspiracy&trade; mascara	Effect: "Conspiratory Eyes", Effect Duration: 50, Last Available: "2015-11"
+Item	cookie ashes	Effect: "Cookie Ashes to Cookie Ashes", Effect Duration: 50
 Item	cool cat elixir	Effect: "Cool, Catlike", Effect Duration: 20, Last Available: "2011-09"
 Item	cool hot cocoa	Effect: "Cocoa-Chanel", Effect Duration: 20, Last Available: "2020-12"
 Item	coping juice	Effect: "This is Fine", Effect Duration: 50, Last Available: "2023-11"
@@ -11694,6 +11694,7 @@ Item	pear supersucker	Effect: "Dirty Pear", Effect Duration: 30, Effect: "Sugar 
 Item	pec oil	Effect: "Oiled-Up", Effect Duration: 20
 Item	PEEZ dispenser	Effect: "Sugar Rush", Effect Duration: 5
 Item	peppermint pegleg	Effect: "Peppermint Endoskeleton", Effect Duration: 30, Last Available: "2024-12"
+Item	peppermint residue	Effect: "Peppermint Finish", Effect Duration: 50
 Item	peppermint syrup	Effect: "Candied Teeth", Effect Duration: 20, Last Available: "2019-12"
 Item	peppermint twist	Effect: "Peppermint Twisted", Effect Duration: 10, Last Available: "2011-11"
 Item	perfume of prejudice	Effect: "Eau D'enmity", Effect Duration: [R]
@@ -11940,6 +11941,7 @@ Item	stone wool	Effect: "Stone-Faced", Effect Duration: 5
 Item	strawberry supersucker	Effect: "Strawberry Alarm", Effect Duration: 30, Effect: "Sugar Rush", Effect Duration: 30, Last Available: "2011-11"
 Item	strawberry-flavored Hob-O	Effect: "Scariberi", Effect Duration: 1
 Item	STYX deodorant body spray	Effect: "Less Pervious", Effect Duration: 10
+Item	sublimated cocoa	Effect: "Cocoa Sublime", Effect Duration: 50
 Item	sugar banana	Effect: "Sweet and Yellow", Effect Duration: 10, Last Available: "2008-12"
 Item	sugar bunny	Effect: "Sweet Incentive", Effect Duration: 20, Last Available: "2014-05"
 Item	sugar cherry	Effect: "Sweet and Red", Effect Duration: 10, Last Available: "2008-12"

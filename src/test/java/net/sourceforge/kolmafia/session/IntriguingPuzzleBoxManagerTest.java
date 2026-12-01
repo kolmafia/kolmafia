@@ -38,7 +38,7 @@ public class IntriguingPuzzleBoxManagerTest {
   class RealPage {
     @Test
     void recordsOptionsForFirstStep() {
-      try (var cleanups = visitFirstPage()) {
+      try (var _ = visitFirstPage()) {
         assertThat(
             Preferences.getString("intriguingPuzzleBoxOptions"), is("0:FCW,PB,RCCW,LCW,KCW,PR"));
       }
@@ -46,7 +46,7 @@ public class IntriguingPuzzleBoxManagerTest {
 
     @Test
     void narrowsToOneSeed() {
-      try (var cleanups = visitFirstPage()) {
+      try (var _ = visitFirstPage()) {
         List<Integer> seeds = AscensionSeedManager.INSTANCE.possibleAscensionSeeds();
         assertThat(seeds.size(), is(1));
       }
@@ -95,7 +95,7 @@ public class IntriguingPuzzleBoxManagerTest {
     private static final String CHAIN_OUTCOMES = "0,1:click|0,3:buzz|1,1:click";
 
     private static void visit(final String page, final int decision) {
-      try (var cleanups =
+      try (var _ =
           Player.withChoice(
               (_, req) -> ChoiceControl.visitChoice(req),
               525,
@@ -105,7 +105,7 @@ public class IntriguingPuzzleBoxManagerTest {
     }
 
     private static void open() {
-      try (var cleanups = visitFirstPage()) {}
+      try (var _ = visitFirstPage()) {}
     }
 
     private static void visitChain() {

@@ -36,7 +36,7 @@ class ScriptMRUListTest {
   class Recent {
     @Test
     void putsTheLatestEntryFirstWithoutDuplicates() {
-      try (var cleanups = withEmptyList(3)) {
+      try (var _ = withEmptyList(3)) {
         var list = new ScriptMRUList("testMRUList", "testMRULength");
 
         list.addItem("a.ash");
@@ -51,7 +51,7 @@ class ScriptMRUListTest {
 
     @Test
     void keepsOnlyTheConfiguredNumberOfEntries() {
-      try (var cleanups = withEmptyList(2)) {
+      try (var _ = withEmptyList(2)) {
         var list = new ScriptMRUList("testMRUList", "testMRULength");
 
         list.addItem("a.ash");
@@ -64,7 +64,7 @@ class ScriptMRUListTest {
 
     @Test
     void ignoresEmptyNamesAndZeroLength() {
-      try (var cleanups = withEmptyList(0)) {
+      try (var _ = withEmptyList(0)) {
         var list = new ScriptMRUList("testMRUList", "testMRULength");
 
         list.addItem("a.ash");
@@ -90,7 +90,7 @@ class ScriptMRUListTest {
 
     @Test
     void addingInParallelDoesNotClearAnAbort() throws InterruptedException {
-      try (var cleanups = withEmptyList(3)) {
+      try (var _ = withEmptyList(3)) {
         var list = new ScriptMRUList("testMRUList", "testMRULength");
         var script = new File(KoLConstants.SCRIPT_LOCATION, "test.ash");
 
@@ -134,7 +134,7 @@ class ScriptMRUListTest {
   class Partial {
     @Test
     void offersRecentEntriesThenDefaults() {
-      try (var cleanups = withEmptyList(3)) {
+      try (var _ = withEmptyList(3)) {
         var list = new PartialMRUList("testMRUList", "testMRULength", "testMRUDefaults");
 
         // The list is created before the user's preferences are loaded
@@ -147,7 +147,7 @@ class ScriptMRUListTest {
 
     @Test
     void loadsTheRecentEntriesOnlyOnce() {
-      try (var cleanups = withEmptyList(3)) {
+      try (var _ = withEmptyList(3)) {
         var list = new PartialMRUList("testMRUList", "testMRULength", "testMRUDefaults");
         Preferences.setString("testMRUList", "myst");
 

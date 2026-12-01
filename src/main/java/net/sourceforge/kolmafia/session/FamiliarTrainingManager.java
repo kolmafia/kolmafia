@@ -158,7 +158,7 @@ public class FamiliarTrainingManager {
       return false;
     }
 
-    try (Checkpoint checkpoint = new Checkpoint()) {
+    try (Checkpoint _ = new Checkpoint()) {
       if (!trainFamiliar(goal, type, debug)) {
         return false;
       }
@@ -339,7 +339,7 @@ public class FamiliarTrainingManager {
     // Learned skills
     int[] skills = new int[4];
 
-    try (Checkpoint checkpoint = new Checkpoint()) {
+    try (Checkpoint _ = new Checkpoint()) {
       // Let the battles begin!
       KoLmafia.updateDisplay("Starting training session...");
 

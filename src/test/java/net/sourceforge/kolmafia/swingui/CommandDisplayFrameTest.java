@@ -23,7 +23,7 @@ class CommandDisplayFrameTest {
   @ValueSource(strings = {"clear", "cls", "reset"})
   void clearWorksAfterAbort(String command) throws Exception {
     // The buffer updates on the user interface's thread; with Swing's, invokeAndWait waits for them
-    try (var cleanups = withSwingUserInterface()) {
+    try (var _ = withSwingUserInterface()) {
       KoLConstants.commandBuffer.append("KoLmafia declares world peace.");
       KoLmafia.updateDisplay(MafiaState.ABORT, "KoLmafia declares world peace.");
 

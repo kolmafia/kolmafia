@@ -18,7 +18,7 @@ class SwingUserInterfaceTest {
 
   @Test
   void showsTheMaximizerExpression() {
-    try (var cleanups = withSwingUserInterface()) {
+    try (var _ = withSwingUserInterface()) {
       Maximizer.setExpression("cold res");
     }
 

@@ -208,7 +208,7 @@ public abstract class RequestThread {
   }
 
   public static final void checkpointedPostRequest(final GenericRequest request) {
-    try (Checkpoint checkpoint = new Checkpoint()) {
+    try (Checkpoint _ = new Checkpoint()) {
       RequestThread.postRequest(request);
     }
   }

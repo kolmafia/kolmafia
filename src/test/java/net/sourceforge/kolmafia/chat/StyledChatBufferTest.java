@@ -29,7 +29,7 @@ class StyledChatBufferTest {
 
   @Test
   void readsHighlightsFromThePreference() {
-    try (var cleanups = withProperty("highlightList", "Easyfax\n#ABCDEF")) {
+    try (var _ = withProperty("highlightList", "Easyfax\n#ABCDEF")) {
       StyledChatBuffer.initializeHighlights();
 
       assertThat(StyledChatBuffer.searchStrings, contains("easyfax"));

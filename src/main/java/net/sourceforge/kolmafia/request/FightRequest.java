@@ -4731,7 +4731,6 @@ public class FightRequest extends GenericRequest {
       return;
     }
 
-    KoLCharacter.ensureUpdatedPirateInsults();
     if (!Preferences.getBoolean("lastPirateInsult" + insult)) { // it's a new one
       Preferences.setBoolean("lastPirateInsult" + insult, true);
       AdventureResult result = AdventureResult.tallyItem("pirate insult", false);

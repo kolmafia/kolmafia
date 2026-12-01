@@ -52,7 +52,7 @@ class ChatManagerTest {
   void showsTheTriviaContestants() {
     var ui = new RecordingUserInterface();
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       ChatManager.startTriviaGame();
     }
 
@@ -64,7 +64,7 @@ class ChatManagerTest {
   void tellsTheUserInterfaceWhenChatCloses() {
     var ui = new RecordingUserInterface();
 
-    try (var cleanups = withUserInterface(ui)) {
+    try (var _ = withUserInterface(ui)) {
       ChatManager.dispose();
     }
 
@@ -85,7 +85,7 @@ class ChatManagerTest {
   @ParameterizedTest
   @ValueSource(strings = {TESTUSERNAME, "ChatManagerTest_User"})
   void filesAPrivateMessageToMeUnderItsSender(final String recipient) {
-    try (var cleanups = withImmediateUserInterface()) {
+    try (var _ = withImmediateUserInterface()) {
       ChatManager.processMessage(new ChatMessage("Other Player", recipient, recipient, false));
 
       assertThat(ChatManager.getBuffer("other player").getContent(), containsString(recipient));
@@ -94,7 +94,7 @@ class ChatManagerTest {
 
   @Test
   void filesAPrivateMessageToAPlayerWithASimilarNameUnderThatPlayer() {
-    try (var cleanups = withImmediateUserInterface()) {
+    try (var _ = withImmediateUserInterface()) {
       ChatManager.processMessage(
           new ChatMessage(TESTUSERNAME, TESTUSERNAME + "s", "to similar name", false));
 
