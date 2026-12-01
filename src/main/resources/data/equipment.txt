@@ -208,6 +208,7 @@ hazmat helmet	200	Mox: 85
 head-mounted Trainbot	50	none
 headlamp	100	none
 heavy crown	110	Mox: 40
+Hellish gimp mask	66	none
 Helm of the Scream Emperor	120	none
 helm of the white knight	60	Mox: 15
 helmet turtle	10	none
@@ -625,6 +626,7 @@ grubby wool trousers	50	none
 Guzzlr pants	100	none
 gym shorts	100	Mox: 35
 hardened slime pants	200	Mox: 200
+Hellish chaps	66	none
 hep waders	50	none
 high-tension exoskeleton	50	none
 hippopotamus kilt	130	Mox: 50
@@ -908,6 +910,7 @@ Grimacite guayabera	125	Mus: 47
 grungy flannel shirt	150	Mox: 60
 hairshirt	150	Mus: 40
 harem girl t-shirt	25	none
+Hellish harness	66	none
 hipposkin poncho	120	Mus: 45
 Hodgman's disgusting technicolor overcoat	200	Mus: 200
 icing poncho	80	Mus: 35
@@ -2902,6 +2905,13 @@ heart of the volcano	200	Mys: 50
 Heartstone	100	none
 heat-resistant gloves	100	Mox: 35
 heat-resistant necktie	100	Mys: 35
+Hellish belt	0	none
+Hellish bib	0	none
+Hellish face-knife	0	none
+Hellish lip coil	0	none
+Hellish pocketwatch	0	none
+Hellish poppet	0	none
+Hellish swizzle stick	0	none
 Helps-You-Sleep	300	Mox: 100
 hemp string	70	Mys: 20
 hewn moon-rune spoon	200	none

@@ -12422,24 +12422,24 @@
 12393	cotton candy corpsedriver	372225631	borrbooze2.gif	drink	t,d	15
 12394	corpsesicle on the beach	223210964	borrbooze3.gif	drink	t,d	15
 12395	candy corn corpsetini	571270954	borrbooze1.gif	drink	t,d	15
-12396
-12397
-12398
-12399
-12400
-12401
-12402
-12403
-12404
-12405
-12406
-12407
-12408
-12409
-12410
-12411
-12412
-12413
+12396	boxed Hell's Bell Choir	895724578	hellsbellsbox.gif	usable	t	0
+12397	Hell's Bell Choir	855123299	hellsbells.gif	usable		0
+12398	steak Tartarus	689715107	hellsteak.gif	food	t,d	6
+12399	Sheolive bread	419536162	hellbread.gif	food	t,d	6
+12400	Discuit	739097011	hellbiscuit.gif	food	t,d	6
+12401	Hades Bee's Knees	558101605	helldrink3.gif	drink	t,d	6
+12402	Manhabbadon	630249578	helldrink1.gif	drink	t,d	6
+12403	Vesperebus	877871302	helldrink2.gif	drink	t,d	6
+12404	Hellish gimp mask	772473817	cenogimpmask.gif	hat	t,d	66
+12405	Hellish harness	364703296	helharness.gif	shirt	t,d	66
+12406	Hellish chaps	199479658	hellchaps.gif	pants	t,d	66
+12407	Hellish face-knife	121599980	hellknife.gif	accessory	t,d	6
+12408	Hellish pocketwatch	818674179	hellwatch.gif	accessory	t,d	6
+12409	Hellish poppet	704445227	hellpoppet.gif	accessory	t,d	6
+12410	Hellish swizzle stick	206445564	hellswizzle.gif	accessory	t,d	6
+12411	Hellish bib	856942640	hellbib.gif	accessory	t,d	6
+12412	Hellish belt	249758912	hellbelt.gif	accessory	t,d	6
+12413	Hellish lip coil	367287949	hellcoil.gif	accessory	t,d	6
 12414
 12415
 12416
@@ -12478,7 +12478,7 @@
 12449
 12450
 12451
-12452
+12452	Cinnabite&trade;	952807074	cinnabite.gif	potion, usable	t,d	6
 12453
 12454
 12455	sublimated cocoa	442665159	coffeecup.gif	potion, usable	t,d	0
