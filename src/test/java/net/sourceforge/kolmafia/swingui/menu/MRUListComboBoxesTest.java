@@ -43,7 +43,7 @@ class MRUListComboBoxesTest {
 
   @Test
   void showsRecentEntriesThenDefaultsWithASeparatorBetween() {
-    try (var cleanups = withLists()) {
+    try (var _ = withLists()) {
       var list = new PartialMRUList("testMRUList", "testMRULength", "testMRUDefaults");
       Preferences.setString("testMRUList", "myst;mus");
       var box = new JComboBox<String>();
@@ -66,7 +66,7 @@ class MRUListComboBoxesTest {
 
   @Test
   void showsAPartialListsDefaultsWhateverTypeItIsHeldAs() {
-    try (var cleanups = withLists()) {
+    try (var _ = withLists()) {
       ScriptMRUList list = new PartialMRUList("testMRUList", "testMRULength", "testMRUDefaults");
       Preferences.setString("testMRUList", "myst");
       var box = new JComboBox<String>();
@@ -79,7 +79,7 @@ class MRUListComboBoxesTest {
 
   @Test
   void leavesTheBoxAloneWhenAScriptListIsEmpty() {
-    try (var cleanups = withLists()) {
+    try (var _ = withLists()) {
       var list = new ScriptMRUList("testMRUList", "testMRULength");
       var box = new JComboBox<>(new String[] {"kept"});
 

@@ -336,7 +336,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesOdeToBoozeWhenItIsActive() {
-      try (var cleanups = withEffect(EffectPool.ODE)) {
+      try (var _ = withEffect(EffectPool.ODE)) {
         String output = execute("expected_adventures($item[bottle of gin])");
 
         assertThat(output, containsString("Returned: 6.0"));
@@ -345,7 +345,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesMilkOfMagnesiumWhenItIsActive() {
-      try (var cleanups = withProperty("milkOfMagnesiumActive", true)) {
+      try (var _ = withProperty("milkOfMagnesiumActive", true)) {
         String output = execute("expected_adventures($item[tasty tart])");
 
         assertThat(output, containsString("Returned: 10.5"));
@@ -354,7 +354,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void givesTheWholeItemsAdventuresWhenTheGainsAreShownPerUnit() {
-      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+      try (var _ = withProperty("showGainsPerUnit", true)) {
         String output = execute("expected_adventures($item[bottle of gin])");
 
         assertThat(output, containsString("Returned: 3.0"));
@@ -387,7 +387,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void usesWhatChangesTheStatGains() {
-      try (var cleanups = withSkill("Pizza Lover")) {
+      try (var _ = withSkill("Pizza Lover")) {
         String output = execute("expected_mysticality_gain($item[mushroom pizza])");
 
         assertThat(output, containsString("Returned: 33.0"));
@@ -396,7 +396,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void givesTheWholeItemsStatGainsWhenTheGainsAreShownPerUnit() {
-      try (var cleanups = withProperty("showGainsPerUnit", true)) {
+      try (var _ = withProperty("showGainsPerUnit", true)) {
         String output = execute("expected_mysticality_gain($item[mushroom pizza])");
 
         assertThat(output, containsString("Returned: 16.5"));
@@ -1365,12 +1365,12 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void baseReflectsCurrentPath() {
-      try (var cleanups = withPath(Path.YOU_ROBOT)) {
+      try (var _ = withPath(Path.YOU_ROBOT)) {
         assertThat(execute("numeric_modifier(\"Base\", \"Adventures\")"), is("Returned: 0.0\n"));
         assertThat(execute("numeric_modifier(\"Base\", \"PvP Fights\")"), is("Returned: 10.0\n"));
       }
 
-      try (var cleanups = withPath(Path.SLOW_AND_STEADY)) {
+      try (var _ = withPath(Path.SLOW_AND_STEADY)) {
         assertThat(execute("numeric_modifier(\"Base\", \"Adventures\")"), is("Returned: 100.0\n"));
       }
     }
@@ -3381,7 +3381,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
     "seal tooth,0"
   })
   void shieldDrReturnsInnateDamageReduction(String item, int dr) {
-    try (var cleanups = withLevel(15)) {
+    try (var _ = withLevel(15)) {
       assertThat(execute("shield_dr($item[" + item + "])").trim(), is("Returned: " + dr));
     }
   }
@@ -3527,7 +3527,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void notifies() {
-      try (var cleanups = withBalloonsAndDarkTheme()) {
+      try (var _ = withBalloonsAndDarkTheme()) {
         execute("user_notify(\"Done\")");
         execute("user_notify(\"Hidden\", true)");
 
@@ -3537,7 +3537,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
 
     @Test
     void reportsDarkMode() {
-      try (var cleanups = withBalloonsAndDarkTheme()) {
+      try (var _ = withBalloonsAndDarkTheme()) {
         String output = execute("is_dark_mode()");
 
         assertThat(output, containsString("Returned: true"));

@@ -22,7 +22,7 @@ class PauseObjectTest {
 
   @Test
   void pausesOffTheEventDispatchThread() {
-    try (var cleanups = withEventDispatchThread(false)) {
+    try (var _ = withEventDispatchThread(false)) {
       long start = System.nanoTime();
       new PauseObject().pause(50);
 
@@ -32,7 +32,7 @@ class PauseObjectTest {
 
   @Test
   void neverPausesTheEventDispatchThread() {
-    try (var cleanups = withEventDispatchThread(true)) {
+    try (var _ = withEventDispatchThread(true)) {
       long start = System.nanoTime();
       new PauseObject().pause(5000);
 

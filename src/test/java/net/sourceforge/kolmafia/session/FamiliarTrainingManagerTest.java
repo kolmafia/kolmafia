@@ -243,7 +243,7 @@ class FamiliarTrainingManagerTest {
     void needsAFamiliar() throws Exception {
       var builder = new FakeHttpClientBuilder();
 
-      try (var cleanups = new Cleanups(withHttpClientBuilder(builder))) {
+      try (var _ = new Cleanups(withHttpClientBuilder(builder))) {
         assertThat(FamiliarTrainingManager.levelFamiliar(20, Goal.BASE, false), is(false));
 
         assertThat(KoLmafia.getLastMessage(), is("No familiar selected to train."));

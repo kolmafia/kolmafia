@@ -122,7 +122,7 @@ class ArcadeRequestTest {
 
     @Test
     public void ignoresOtherPlaces() {
-      try (var ascension = Player.withAscensions(ASCENSION)) {
+      try (var _ = Player.withAscensions(ASCENSION)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         assertThat(ArcadeRequest.registerRequest("place.php?whichplace=town"), is(false));
       }
@@ -130,7 +130,7 @@ class ArcadeRequestTest {
 
     @Test
     public void ignoresTheArcadeWithoutAnAction() {
-      try (var ascension = Player.withAscensions(ASCENSION)) {
+      try (var _ = Player.withAscensions(ASCENSION)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         assertThat(ArcadeRequest.registerRequest("place.php?whichplace=arcade"), is(false));
       }
@@ -138,8 +138,8 @@ class ArcadeRequestTest {
 
     @Test
     public void ignoresActionsThatAreNotGames() {
-      try (var ascension = Player.withAscensions(ASCENSION);
-          var turns = Player.withAdventuresLeft(50)) {
+      try (var _ = Player.withAscensions(ASCENSION);
+          var _ = Player.withAdventuresLeft(50)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         addToken();
         assertThat(
@@ -150,7 +150,7 @@ class ArcadeRequestTest {
 
     @Test
     public void plumberNeedsNoToken() {
-      try (var ascension = Player.withAscensions(ASCENSION)) {
+      try (var _ = Player.withAscensions(ASCENSION)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         assertThat(
             ArcadeRequest.registerRequest("place.php?whichplace=arcade&action=arcade_plumber"),
@@ -160,7 +160,7 @@ class ArcadeRequestTest {
 
     @Test
     public void gamesWithoutATokenAreRecognisedButNotCounted() {
-      try (var ascension = Player.withAscensions(ASCENSION)) {
+      try (var _ = Player.withAscensions(ASCENSION)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         assertThat(
             ArcadeRequest.registerRequest("place.php?whichplace=arcade&action=arcade_spacetrip"),
@@ -171,8 +171,8 @@ class ArcadeRequestTest {
     @Test
     public void gamesUseOneTokenWhenTheyHaveTurns() {
       var games = new String[] {"spacetrip", "demonstar", "meteoid", "fighters", "fist"};
-      try (var ascension = Player.withAscensions(ASCENSION);
-          var turns = Player.withAdventuresLeft(50)) {
+      try (var _ = Player.withAscensions(ASCENSION);
+          var _ = Player.withAdventuresLeft(50)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         for (String game : games) {
           KoLConstants.inventory.clear();
@@ -186,8 +186,8 @@ class ArcadeRequestTest {
 
     @Test
     public void gamesKeepTheTokenWhenTurnsAreShort() {
-      try (var ascension = Player.withAscensions(ASCENSION);
-          var turns = Player.withAdventuresLeft(4)) {
+      try (var _ = Player.withAscensions(ASCENSION);
+          var _ = Player.withAdventuresLeft(4)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         addToken();
         assertThat(
@@ -199,7 +199,7 @@ class ArcadeRequestTest {
 
     @Test
     public void skeeballUsesNoTurnsAndKeepsTheToken() {
-      try (var ascension = Player.withAscensions(ASCENSION)) {
+      try (var _ = Player.withAscensions(ASCENSION)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
         addToken();
         assertThat(
@@ -254,7 +254,7 @@ class ArcadeRequestTest {
   class FightersLogging {
     @Test
     public void gameOverLogsTheFinalRound() {
-      try (var visit = Player.withChoice(485, html("request/test_arcade_fighters_entry.html"))) {
+      try (var _ = Player.withChoice(485, html("request/test_arcade_fighters_entry.html"))) {
         var request = new GenericRequest("choice.php?whichchoice=485&option=1&attack=lk");
         request.responseText = html("request/test_arcade_fighters_game_over.html");
 
@@ -285,7 +285,7 @@ class ArcadeRequestTest {
 
     @Test
     public void everyDirectionIsNamed() {
-      try (var visit = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
+      try (var _ = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
         assertThat(moveLog("mv=-1,-1"), equalTo("Action: Move northwest"));
         assertThat(moveLog("mv=0,-1"), equalTo("Action: Move north"));
         assertThat(moveLog("mv=1,-1"), equalTo("Action: Move northeast"));
@@ -300,7 +300,7 @@ class ArcadeRequestTest {
 
     @Test
     public void anUnreadableMoveIsNotLogged() {
-      try (var visit = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
+      try (var _ = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
         assertThat(moveLog("mv=2,2"), equalTo(""));
       }
     }
@@ -339,7 +339,7 @@ class ArcadeRequestTest {
 
     @Test
     public void movesOutsideTheGridAreNotNamed() {
-      try (var visit = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
+      try (var _ = Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"))) {
         assertThat(moveLog("mv=10,0"), equalTo(""));
         assertThat(moveLog("mv=0,10"), equalTo(""));
         assertThat(moveLog("mv=-1,10"), equalTo(""));
@@ -379,13 +379,13 @@ class ArcadeRequestTest {
   class MeteoidSpaceMallClose {
     @Test
     public void closingTheShopLogsNothing() {
-      try (var visit = Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-          var shop =
+      try (var _ = Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
+          var _ =
               Player.withChoice(488, 2, null, html("request/test_arcade_meteoid_spacemall.html"))) {
         var logs =
             withCapturedLogs(
                 () -> {
-                  try (var close =
+                  try (var _ =
                       Player.withChoice(
                           489, 6, null, html("request/test_arcade_meteoid_spacemall.html"))) {}
                 });
@@ -396,13 +396,13 @@ class ArcadeRequestTest {
 
     @Test
     public void buyingAnUpgradeLogsIt() {
-      try (var visit = Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-          var shop =
+      try (var _ = Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
+          var _ =
               Player.withChoice(488, 2, null, html("request/test_arcade_meteoid_spacemall.html"))) {
         var logs =
             withCapturedLogs(
                 () -> {
-                  try (var buy =
+                  try (var _ =
                       Player.withChoice(
                           489, 1, null, html("request/test_arcade_meteoid_spacemall.html"))) {}
                 });
@@ -418,7 +418,7 @@ class ArcadeRequestTest {
 
     @Test
     public void registeringAGameAfterAnAscensionChangeVisitsTheWrongSide() {
-      try (var ascension = Player.withAscensions(ASCENSION);
+      try (var _ = Player.withAscensions(ASCENSION);
           var threads = Mockito.mockStatic(RequestThread.class)) {
         Preferences.setInteger("lastArcadeAscension", -1);
 
@@ -431,7 +431,7 @@ class ArcadeRequestTest {
 
     @Test
     public void registeringAGameInTheSameAscensionDoesNotVisitTheWrongSide() {
-      try (var ascension = Player.withAscensions(ASCENSION);
+      try (var _ = Player.withAscensions(ASCENSION);
           var threads = Mockito.mockStatic(RequestThread.class)) {
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
 
@@ -443,7 +443,7 @@ class ArcadeRequestTest {
 
     @Test
     public void aFirstDailyCheckWithATokenVisitsTheWrongSideAndThePlumber() {
-      try (var ascension = Player.withAscensions(ASCENSION);
+      try (var _ = Player.withAscensions(ASCENSION);
           var threads = Mockito.mockStatic(RequestThread.class)) {
         Preferences.setBoolean("_defectiveTokenChecked", false);
         Preferences.setInteger("lastArcadeAscension", -1);
@@ -458,7 +458,7 @@ class ArcadeRequestTest {
 
     @Test
     public void anUnlockedCabinetOnlyVisitsThePlumber() {
-      try (var ascension = Player.withAscensions(ASCENSION);
+      try (var _ = Player.withAscensions(ASCENSION);
           var threads = Mockito.mockStatic(RequestThread.class)) {
         Preferences.setBoolean("_defectiveTokenChecked", false);
         Preferences.setInteger("lastArcadeAscension", ASCENSION);
@@ -632,9 +632,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var teleport =
+                    var _ =
                         Player.withChoice(
                             488, 1, null, html("request/test_arcade_meteoid_teleport.html"))) {}
               });
@@ -647,12 +647,12 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var teleport =
+                    var _ =
                         Player.withChoice(
                             488, 1, null, html("request/test_arcade_meteoid_teleport.html"));
-                    var wall =
+                    var _ =
                         Player.withChoice(
                             490, 1, null, html("request/test_arcade_meteoid_wall.html"))) {}
               });
@@ -667,12 +667,12 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var teleport =
+                    var _ =
                         Player.withChoice(
                             488, 1, null, html("request/test_arcade_meteoid_teleport.html"));
-                    var guarded =
+                    var _ =
                         Player.withChoice(
                             490, 4, null, html("request/test_arcade_meteoid_guarded.html"))) {}
               });
@@ -690,15 +690,15 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var teleport =
+                    var _ =
                         Player.withChoice(
                             488, 1, null, html("request/test_arcade_meteoid_teleport.html"));
-                    var guarded =
+                    var _ =
                         Player.withChoice(
                             490, 4, null, html("request/test_arcade_meteoid_guarded.html"));
-                    var fight =
+                    var _ =
                         Player.withChoice(
                             490, 5, null, html("request/test_arcade_meteoid_fight.html"))) {}
               });
@@ -718,12 +718,12 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var teleport =
+                    var _ =
                         Player.withChoice(
                             488, 1, null, html("request/test_arcade_meteoid_teleport.html"));
-                    var station =
+                    var _ =
                         Player.withChoice(
                             490,
                             3,
@@ -742,9 +742,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var spacemall =
+                    var _ =
                         Player.withChoice(
                             488, 2, null, html("request/test_arcade_meteoid_spacemall.html"))) {}
               });
@@ -757,12 +757,12 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(488, html("request/test_arcade_meteoid_entry.html"));
-                    var end =
+                    var _ =
                         Player.withChoice(
                             488, 6, null, html("request/test_arcade_meteoid_end.html"));
-                    var score =
+                    var _ =
                         Player.withChoice(
                             491, 1, null, html("request/test_arcade_meteoid_score.html"))) {}
               });
@@ -780,9 +780,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"));
-                    var move =
+                    var _ =
                         Player.withChoice(
                             471,
                             1,
@@ -798,9 +798,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"));
-                    var move =
+                    var _ =
                         Player.withChoice(
                             471,
                             1,
@@ -816,9 +816,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(471, html("request/test_arcade_demonstar_entry.html"));
-                    var end =
+                    var _ =
                         Player.withChoice(
                             471, 6, null, html("request/test_arcade_demonstar_walk_away.html"))) {}
               });
@@ -834,7 +834,7 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                     Player.withChoice(485, html("request/test_arcade_fighters_entry.html"))) {}
               });
 
@@ -846,9 +846,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(485, html("request/test_arcade_fighters_entry.html"));
-                    var round =
+                    var _ =
                         Player.withChoice(
                             485,
                             1,
@@ -868,9 +868,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(485, html("request/test_arcade_fighters_entry.html"));
-                    var over =
+                    var _ =
                         Player.withChoice(
                             485, 3, null, html("request/test_arcade_fighters_game_over.html"))) {}
               });
@@ -886,9 +886,8 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
-                        Player.withChoice(486, html("request/test_arcade_fist_entry.html"));
-                    var north =
+                try (var _ = Player.withChoice(486, html("request/test_arcade_fist_entry.html"));
+                    var _ =
                         Player.withChoice(
                             486, 1, null, html("request/test_arcade_fist_north.html"))) {}
               });
@@ -901,15 +900,14 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
-                        Player.withChoice(486, html("request/test_arcade_fist_entry.html"));
-                    var north =
+                try (var _ = Player.withChoice(486, html("request/test_arcade_fist_entry.html"));
+                    var _ =
                         Player.withChoice(
                             486, 1, null, html("request/test_arcade_fist_north.html"));
-                    var south =
+                    var _ =
                         Player.withChoice(
                             486, 2, null, html("request/test_arcade_fist_back_south.html"));
-                    var west =
+                    var _ =
                         Player.withChoice(
                             486, 3, null, html("request/test_arcade_fist_west.html"))) {}
               });
@@ -929,9 +927,8 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
-                        Player.withChoice(486, html("request/test_arcade_fist_fight.html"));
-                    var quit =
+                try (var _ = Player.withChoice(486, html("request/test_arcade_fist_fight.html"));
+                    var _ =
                         Player.withChoice(
                             486, 2, null, html("request/test_arcade_fist_quit.html"))) {}
               });
@@ -952,12 +949,12 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var nav =
+                    var _ =
                         Player.withChoice(
                             460, 1, null, html("request/test_arcade_spacetrip_navigation.html"));
-                    var starbase =
+                    var _ =
                         Player.withChoice(
                             461, 5, null, html("request/test_arcade_spacetrip_starbase.html"))) {}
               });
@@ -970,21 +967,21 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var nav =
+                    var _ =
                         Player.withChoice(
                             460, 1, null, html("request/test_arcade_spacetrip_navigation.html"));
-                    var quadrant =
+                    var _ =
                         Player.withChoice(
                             461,
                             1,
                             null,
                             html("request/test_arcade_spacetrip_alpha_quadrant.html"));
-                    var explore =
+                    var _ =
                         Player.withChoice(
                             463, 1, null, html("request/test_arcade_spacetrip_explore.html"));
-                    var zoological =
+                    var _ =
                         Player.withChoice(
                             465, 2, null, html("request/test_arcade_spacetrip_zoological.html"))) {}
               });
@@ -1005,21 +1002,21 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var nav =
+                    var _ =
                         Player.withChoice(
                             460, 1, null, html("request/test_arcade_spacetrip_navigation.html"));
-                    var quadrant =
+                    var _ =
                         Player.withChoice(
                             461,
                             1,
                             null,
                             html("request/test_arcade_spacetrip_alpha_quadrant.html"));
-                    var explore =
+                    var _ =
                         Player.withChoice(
                             463, 1, null, html("request/test_arcade_spacetrip_explore.html"));
-                    var science =
+                    var _ =
                         Player.withChoice(
                             465, 3, null, html("request/test_arcade_spacetrip_science.html"))) {}
               });
@@ -1039,15 +1036,15 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var retire =
+                    var _ =
                         Player.withChoice(
                             460,
                             6,
                             "confirmretire=on",
                             html("request/test_arcade_spacetrip_retired.html"));
-                    var score =
+                    var _ =
                         Player.withChoice(
                             484, 1, null, html("request/test_arcade_spacetrip_score.html"))) {}
               });
@@ -1065,9 +1062,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(486, html("request/test_arcade_fist_fight_two.html"));
-                    var potion =
+                    var _ =
                         Player.withChoice(
                             486, 1, null, html("request/test_arcade_fist_combat_potion.html"))) {}
               });
@@ -1080,9 +1077,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(486, html("request/test_arcade_fist_before_door.html"));
-                    var door =
+                    var _ =
                         Player.withChoice(
                             486, 3, null, html("request/test_arcade_fist_locked_door.html"))) {}
               });
@@ -1095,9 +1092,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(486, html("request/test_arcade_fist_before_key.html"));
-                    var key =
+                    var _ =
                         Player.withChoice(
                             486, 1, null, html("request/test_arcade_fist_key.html"))) {}
               });
@@ -1110,10 +1107,10 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(
                             486, html("request/test_arcade_fist_before_escape.html"));
-                    var escape =
+                    var _ =
                         Player.withChoice(
                             486, 3, null, html("request/test_arcade_fist_escape.html"))) {}
               });
@@ -1137,9 +1134,9 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var nav =
+                    var _ =
                         Player.withChoice(
                             460, 1, null, html("request/test_arcade_spacetrip_navigation.html"))) {}
               });
@@ -1152,18 +1149,18 @@ class ArcadeRequestTest {
       var logs =
           withCapturedLogs(
               () -> {
-                try (var visit =
+                try (var _ =
                         Player.withChoice(460, html("request/test_arcade_spacetrip_entry.html"));
-                    var nav =
+                    var _ =
                         Player.withChoice(
                             460, 1, null, html("request/test_arcade_spacetrip_navigation.html"));
-                    var quadrant =
+                    var _ =
                         Player.withChoice(
                             461,
                             1,
                             null,
                             html("request/test_arcade_spacetrip_alpha_quadrant.html"));
-                    var explore =
+                    var _ =
                         Player.withChoice(
                             463, 1, null, html("request/test_arcade_spacetrip_explore.html"))) {}
               });
