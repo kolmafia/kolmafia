@@ -31,10 +31,7 @@ class VioletFogManagerTest {
 
   @Test
   void resetsOldLayouts() {
-    var cleanups =
-        new Cleanups(
-            withProperty("lastVioletFogMap", 2),
-            withAscensions(3));
+    var cleanups = new Cleanups(withProperty("lastVioletFogMap", 2), withAscensions(3));
 
     try (cleanups) {
       VioletFogManager.reset();
