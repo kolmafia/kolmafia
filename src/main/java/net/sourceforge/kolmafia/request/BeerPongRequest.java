@@ -2,7 +2,6 @@ package net.sourceforge.kolmafia.request;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.equipment.Slot;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
@@ -126,7 +125,6 @@ public class BeerPongRequest extends GenericRequest {
   }
 
   public static final String knownPirateRetort(final int insult) {
-    KoLCharacter.ensureUpdatedPirateInsults();
     if (Preferences.getBoolean("lastPirateInsult" + insult)) {
       return BeerPongRequest.PIRATE_INSULTS[insult - 1][1];
     }
@@ -134,8 +132,6 @@ public class BeerPongRequest extends GenericRequest {
   }
 
   public static final int countPirateInsults() {
-    KoLCharacter.ensureUpdatedPirateInsults();
-
     int count = 0;
     for (int i = 1; i <= BeerPongRequest.VALID_PIRATE_INSULTS; ++i) {
       if (Preferences.getBoolean("lastPirateInsult" + i)) {
@@ -212,7 +208,6 @@ public class BeerPongRequest extends GenericRequest {
     }
 
     // There is. Pick out the insults that we know.
-    KoLCharacter.ensureUpdatedPirateInsults();
     Matcher optionMatcher = OPTION_PATTERN.matcher(formMatcher.group(0));
     while (optionMatcher.find()) {
       int option = StringUtilities.parseInt(optionMatcher.group(1));

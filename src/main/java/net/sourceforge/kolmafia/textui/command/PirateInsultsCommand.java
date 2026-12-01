@@ -1,6 +1,5 @@
 package net.sourceforge.kolmafia.textui.command;
 
-import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.request.BeerPongRequest;
@@ -12,8 +11,6 @@ public class PirateInsultsCommand extends AbstractCommand {
 
   @Override
   public void run(final String cmd, final String parameters) {
-    KoLCharacter.ensureUpdatedPirateInsults();
-
     RequestLogger.printLine();
     RequestLogger.printLine("Known insults:");
 
