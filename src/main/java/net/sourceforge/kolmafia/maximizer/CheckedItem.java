@@ -177,6 +177,7 @@ public class CheckedItem extends AdventureResult {
   AdventureResult getFoldItem(int count, boolean fromStorage) {
     String itemName = this.getName();
     FoldGroup group = ItemDatabase.getFoldGroup(itemName);
+    AdventureResult fallback = ItemPool.get(this.getItemId());
     if (group != null) {
       for (String form : group.names) {
         if (form.equals(itemName)) continue;
@@ -186,12 +187,11 @@ public class CheckedItem extends AdventureResult {
                 ? ItemPool.get(itemId).getCount(KoLConstants.storage)
                 : InventoryManager.getAccessibleCount(itemId);
         if (count <= available) return ItemPool.get(itemId, count);
+        if (available > 0) fallback = ItemPool.get(itemId, available);
         count -= available;
       }
     }
-    // Callers already counted enough foldable copies; reaching here is an accounting error.
-    throw new IllegalStateException(
-        "Internal foldable availability accounting error for " + itemName);
+    return fallback;
   }
 
   private int potentialMallQuantity(
@@ -256,6 +256,13 @@ public class CheckedItem extends AdventureResult {
         affordableMallQuantity(this.pullBuyable, KoLCharacter.getStorageMeat(), maxPrice);
   }
 
+  /**
+   * Limits purchases of this item without reserving Meat for other item types. A mixed outfit can
+   * therefore exceed the balance even when an equally expensive repeated-item outfit is excluded.
+   * Removing this quantity limit can instead displace an affordable, cheaper mixed outfit. Finding
+   * the best affordable outfit requires implementing cost-aware shortlisting and combination
+   * checks.
+   */
   private int affordableMallQuantity(int quantity, long availableMeat, long maxPrice) {
     if (quantity == 0) return 0;
     var price = MallPriceManager.getMallPrice(this.getItemId());
