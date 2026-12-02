@@ -190,7 +190,7 @@ val unsupportedNativeLibraries =
     "org/fusesource/jansi/internal/native/Mac/x86/**",
   )
 
-val launcher: SourceSet by sourceSets.creating
+val launcher: SourceSet = sourceSets.create("launcher")
 
 sourceSets.test {
   compileClasspath += launcher.output
