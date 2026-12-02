@@ -2374,6 +2374,7 @@ user	_heartstoneKillUsed	0
 user	_heartstoneLuckUsed	false
 user	_heartstonePalsUsed	0
 user	_heartstoneStunUsed	0
+user	_hellsBellChoirDemonsDefeated	0
 user	_highTopPumps	0
 user	_hippyMeatCollected	false
 user	_hipsterAdv	0
@@ -2932,6 +2933,7 @@ user	_untakenSpecialBountyItem
 user	_usedReplicaBatoomerang	0
 user	_userMods
 user	_vampyreCloakeFormUses	0
+user	_vibratingDemonsDefeated	0
 user	_victorSpoilsUsed	false
 user	_villainLairCanLidUsed	false
 user	_villainLairColor
