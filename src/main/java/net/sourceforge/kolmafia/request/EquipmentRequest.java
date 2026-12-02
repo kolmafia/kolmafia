@@ -1937,7 +1937,7 @@ public class EquipmentRequest extends PasswordHashRequest {
     // Experimentation suggests that accessories are
     // installed in	 "Item Equipped" order like this:
     // - fill empty accessory slots from 1 to 3
-    // - replace previous accessories from 3 to 1
+    // - mainhand followed by offhand
     //
     // Note that if an already equipped accessory is part
     // of the new outfit, it stays exactly where it was.
@@ -1997,14 +1997,6 @@ public class EquipmentRequest extends PasswordHashRequest {
     // Consume unfilled slots from 1 to 3
     for (Slot slot : SlotSet.ACCESSORY_SLOTS) {
       if (oldEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
-        accessories[accessoryIndex++] = slot;
-      }
-    }
-    // Consume filled slots from 3 to 1
-    for (Slot slot : List.of(Slot.ACCESSORY3, Slot.ACCESSORY2, Slot.ACCESSORY1)) {
-      if (accessoryIndex >= 3) break;
-      if (oldEquipment.get(slot) != EquipmentRequest.UNEQUIP
-          && newEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
         accessories[accessoryIndex++] = slot;
       }
     }
