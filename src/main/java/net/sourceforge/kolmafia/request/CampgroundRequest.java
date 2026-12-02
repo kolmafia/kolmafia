@@ -157,6 +157,7 @@ public class CampgroundRequest extends GenericRequest {
           ItemPool.COLD_MEDICINE_CABINET,
           ItemPool.MODEL_TRAIN_SET,
           ItemPool.TAKERSPACE_LETTER_OF_MARQUE,
+          ItemPool.HELLS_BELL_CHOIR,
 
           // Outside dwelling
           ItemPool.MEAT_GOLEM,
@@ -453,7 +454,8 @@ public class CampgroundRequest extends GenericRequest {
           ItemPool.DIABOLIC_PIZZA_CUBE,
           ItemPool.COLD_MEDICINE_CABINET,
           ItemPool.MODEL_TRAIN_SET,
-          ItemPool.TAKERSPACE_LETTER_OF_MARQUE);
+          ItemPool.TAKERSPACE_LETTER_OF_MARQUE,
+          ItemPool.HELLS_BELL_CHOIR);
 
   public static final AdventureResult[] CROPS = {
     CampgroundRequest.PUMPKIN,
