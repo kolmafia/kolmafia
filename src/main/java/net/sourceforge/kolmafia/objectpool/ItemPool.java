@@ -4184,6 +4184,7 @@ public class ItemPool {
   public static final int PARTIAL_TOMBSTONE = 12334;
   public static final int BED_OF_STONE_ROSES = 12336;
   public static final int LEGENDARY_ACORNDION = 12392;
+  public static final int HELLS_BELL_CHOIR = 12397;
 
   private ItemPool() {}
 

@@ -2352,3 +2352,15 @@
 2538	Wedding Knight	arm	head	leg	torso
 2539	Scarlet Sorceress	arm	head	leg	torso
 2540	Sapphire Sorceress	arm	head	leg	torso
+2541	rose golem	hand	head	elbow	torso
+2542	giant flamingo statue	head	tail	wing
+2543	rose garden gnome	head	leg	tail
+2544	hollow-eyed angel statue	hands	head	robe	wing
+2546	rose garden ghost	arm	head	torso
+2547	knife-faced demon	arm	head	leg	torso
+2548	vibrating demon	arm	head	leg	torso
+2549	collector demon	arm	head	leg	torso
+2550	boozehound demon	arm	head	leg	torso
+2551	abdominous demon	arm	head	leg	torso
+2552	overdressed demon	arm	head	leg	torso
+2553	attentive demon	arm	head	leg	torso
