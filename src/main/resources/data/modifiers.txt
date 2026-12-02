@@ -311,6 +311,7 @@ Item	hazmat helmet	Damage Absorption: +50, All Resistance: +2, HP Regen Min: 40,
 Item	head-mounted Trainbot	Item Drop: +5, Maximum MP: +5, Moxie: +5, Last Available: "2022-12"
 Item	headlamp	Item Drop: +15, Lasts Until Rollover, Last Available: "2022-05"
 Item	heavy crown	All Attributes: +5, Familiar Damage: +5, Initiative: +15, Familiar Effect: "atk, 1xGhuol, cap 27"
+Item	Hellish gimp mask	Maximum HP: +66, Weapon Damage Percent: +66, Meat Drop: +6, Last Available: "2026-12"
 Item	Helm of the Scream Emperor	MP Regen Min: 1, MP Regen Max: 3, Experience: +2, All Attributes Percent: +5, Last Available: "2013-02", Familiar Effect: "spooky atk, 1xFairy, cap 30"
 Item	helm of the white knight	HP / MP Regen Min: 2, HP / MP Regen Max: 5, All Resistance: +1, Last Available: "2010-03", Familiar Effect: "atk, 1xVolley, cap 15"
 Item	helmet turtle	Muscle: +1, Familiar Effect: "atk, cap 2"
@@ -758,6 +759,7 @@ Item	grubby wool trousers	Initiative: +25, Damage Reduction: 5, Familiar Weight:
 Item	Guzzlr pants	Last Available: "2020-05"
 Item	gym shorts	PvP Fights: +2, Initiative: +20, Last Available: "2014-12", Familiar Effect: "sleaze atk, 1xGhuol, cap 25"
 Item	hardened slime pants	All Resistance: +3, Never Fumble, Moxie Percent: +20, Familiar Effect: "atk, 1xPotato"
+Item	Hellish chaps	Damage Absorption: +66, All Attributes: +6, Familiar Damage: +6, Last Available: "2026-12"
 Item	hep waders	Maximum Hooch: +3, Familiar Effect: "1xPotato, 1xVolley, cap 12"
 Item	high-tension exoskeleton	Avoid Attack: 1
 Item	hippopotamus kilt	Maximum HP: +25, Familiar Effect: "atk, 1xFairy, cap 32"
@@ -1065,6 +1067,7 @@ Item	Grimacite guayabera	Monster Level: [10*G], Last Available: "2008-10"
 Item	grungy flannel shirt	Moxie: +11
 Item	hairshirt	Monster Level: [50-10*G]
 Item	harem girl t-shirt	Moxie: +3
+Item	Hellish harness	Maximum MP: +66, Spell Damage Percent: +66, Monster Level: +6, Last Available: "2026-12"
 Item	hipposkin poncho	Monster Level: +10
 Item	Hodgman's disgusting technicolor overcoat	Spooky Damage: +15, Stench Damage: +15, Hot Damage: +15, Cold Damage: +15, Sleaze Damage: +15, All Resistance: +5
 Item	icing poncho	Cold Damage: +25, Cold Spell Damage: +25, Food Drop: +50, Last Available: "2019-12"
@@ -3302,6 +3305,13 @@ Item	heart of the volcano	HP Regen Min: 10, HP Regen Max: 20, MP Regen Min: 2, M
 Item	Heartstone	All Attributes Percent: +25, Experience: +3, HP Regen Min: 15, HP Regen Max: 20, Single Equip, Last Available: "2026-02", Conditional Skill (Equipped): "Steal Monster's Heart", Conditional Skill (Equipped): "Heartstone: %kill", Conditional Skill (Equipped): "Heartstone: %banish", Conditional Skill (Equipped): "Heartstone: %stun", Conditional Skill (Equipped): "Heartstone: %luck", Conditional Skill (Equipped): "Heartstone: %pals", Conditional Skill (Equipped): "Heartstone: %buff"
 Item	heat-resistant gloves	Hot Resistance: +4, Weapon Damage Percent: -50, Fumble: 2, Single Equip, Last Available: "2015-08"
 Item	heat-resistant necktie	Hot Resistance: +4, Spell Damage: -50, Single Equip, Last Available: "2015-08"
+Item	Hellish belt	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish bib	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish face-knife	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish lip coil	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish pocketwatch	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish poppet	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+Item	Hellish swizzle stick	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Helps-You-Sleep	Initiative: +75, Critical Hit Percent: +10, Single Equip, Blind
 # hemp string
 Item	hewn moon-rune spoon	Experience: +3, Familiar Weight: +5, Critical Hit Percent: +10, Spell Damage: +10, Initiative: +25, Rollover Effect: "Spoon Boon", Rollover Effect Duration: 50, Muscle: +5, Mysticality: +5, Moxie: +5, Maximum HP: +25, Maximum MP: +25, Single Equip, Last Available: "2019-06", Alters Page Text, Drops Items, Conditional Skill (Equipped): "Dragoon Platoon", Conditional Skill (Equipped): "Spittoon Monsoon", Conditional Skill (Equipped): "Festoon Buffoon"
@@ -6821,6 +6831,8 @@ Effect	Heightened Senses	Meat Drop: +50, Item Drop: +25
 # Heisenberglary: Moxie  +/-Z
 Effect	Held Closer	Item Drop: +20
 Effect	Hell ib a Hambasked	Stench Damage: +40, Stench Spell Damage: +40
+Effect	Hell of a Hangover	Initiative: +66, Pickpocket Chance: +66, Booze Drop: +66
+Effect	Hell's Bowels	Experience: +6, Familiar Weight: +6, Damage Reduction: 6, Food Drop: +66
 Effect	Hella Smart	Mysticality Percent: +25, Spell Damage: +15, MP Regen Min: 10, MP Regen Max: 15
 Effect	Hella Smooth	Moxie Percent: +25, Meat Drop: +40, Item Drop: +20
 Effect	Hella Tough	Muscle Percent: +25, Weapon Damage: +10, Damage Reduction: 5
@@ -8129,6 +8141,7 @@ Effect	Stuck-Up Hair	Thorns: 1
 Effect	Stuffed	Maximum HP: +100
 Effect	Stumpy	Initiative: -50
 Effect	substats.enh	Experience: +3
+Effect	Such Sweets to Show You	Muscle: +6, Mysticality: +6, Moxie: +6, Muscle Percent: +6, Mysticality Percent: +6, Moxie Percent: +6
 Effect	Sucrose-Colored Glasses	Item Drop: +50
 Effect	Sugar Debt	Candy Drop: -100
 Effect	Sugar High	Mysticality Percent: +30
@@ -9331,6 +9344,7 @@ Outfit	Grass Guise	HP Regen Min: 1, HP Regen Max: 3
 Outfit	Grimy Reaper's Vestments	Spooky Damage: +100, Spooky Spell Damage: +100
 Outfit	Guzzlr Uniform	Initiative: +25
 Outfit	Hateful Habiliment	Muscle Percent: +15, Mysticality Percent: +15, Moxie Percent: +15
+Outfit	Hellish Leathers	Familiar Experience: +6
 Outfit	High-Radiation Mining Gear	Cold Resistance: +3
 Outfit	Hodgman's Regal Frippery	Hobo Power: +25, Conditional Skill (Equipped): "Summon hobo underling"
 Outfit	Hot and Cold Running Ninja Suit	Cold Resistance: +2, Hot Resistance: +2
@@ -9716,6 +9730,7 @@ Item	dinner roll	Last Available: "2013-11"
 Item	Dinsey food-cone	Effect: "The Dinsey Way", Effect Duration: 30, Last Available: "2015-04"
 Item	discarded hot dog	Last Available: "2026-04"
 Item	disco biscuit	Effect: "Buttermilk Boogie", Effect Duration: 100, Last Available: "2015-08"
+Item	Discuit	Effect: "Hell's Bowels", Effect Duration: 66, Last Available: "2026-12"
 Item	double-candied yams	Effect: "Grateful, But Spelled With a Dollar Sign", Effect Duration: 20, Last Available: "2024-12"
 Item	dragon snaps	Effect: "Oh Snap", Effect Duration: 5, Last Available: "2010-03"
 Item	Dreadsylvanian cold pocket	Effect: "Dreadful Chill", Effect Duration: 200
@@ -10021,6 +10036,7 @@ Item	shadow flame	Effect: "Inflamed With Shadows", Effect Duration: 100, Last Av
 Item	shadow hot dog	Last Available: "2023-03"
 Item	shadow sausage	Last Available: "2023-03"
 Item	shadowy cat claw	Effect: "Feline Ferocity", Effect Duration: 30, Last Available: "2011-09"
+Item	Sheolive bread	Effect: "Hell's Bowels", Effect Duration: 66, Last Available: "2026-12"
 Item	shoo-fish pie	Effect: "Fishy", Effect Duration: 20, Last Available: "2010-10"
 Item	shrapnel jelly donut	Effect: "Filled with Magic", Effect Duration: 30, Last Available: "2011-09"
 Item	shushed potatoes	Effect: "Noise Cancelled", Effect Duration: 100, Last Available: "2017-12"
@@ -10053,6 +10069,7 @@ Item	squirmy violent party snack	Effect: "Broken Dancing", Effect Duration: 10, 
 Item	St. Pete's sneaky smoothie	Effect: "Gritty Soul", Effect Duration: 30, Last Available: "2022-11"
 Item	stale Cheer-E-Os	Last Available: "2017-12"
 Item	star pop	Last Available: "2021-12"
+Item	steak Tartarus	Effect: "Hell's Bowels", Effect Duration: 66, Last Available: "2026-12"
 Item	stinky hi mein	Effect: "Stinky Breath", Effect Duration: 5
 Item	stomach turnover	Last Available: "2010-10"
 Item	Strix stix	Effect: "Sugar-Frosted Pet Guts", Effect Duration: 40
@@ -10410,6 +10427,7 @@ Item	Grimacite Bock	Last Available: "2008-11"
 Item	grogtini	Last Available: "2004-12"
 Item	gunner's daughter	Effect: "Kissed the Gunner's Daughter", Effect Duration: 40, Last Available: "2017-03"
 Item	hacked gibson	Last Available: "2016-06"
+Item	Hades Bee's Knees	Effect: "Hell of a Hangover", Effect Duration: 66, Last Available: "2026-12"
 Item	hard cocoa	Last Available: "2024-12"
 Item	haunted bottle of vodka	Effect: "Haunted Liver", Effect Duration: 20, Last Available: "2018-11"
 Item	haunted eggnog	Effect: "Haunted Liver", Effect Duration: 20, Last Available: "2018-11"
@@ -10463,6 +10481,7 @@ Item	Lumineux Limnio	Effect: "Bright!", Effect Duration: 50, Last Available: "20
 Item	lychee chuhai	Effect: "Brined Liver", Effect Duration: 20
 Item	magnum of fancy champagne	Last Available: "2014-12"
 Item	Maiali Sifilitici Pinot Noir	Last Available: "2004-10"
+Item	Manhabbadon	Effect: "Hell of a Hangover", Effect Duration: 66, Last Available: "2026-12"
 Item	Marltini	Last Available: "2024-01"
 Item	marshmallow bomb	Last Available: "2021-03"
 Item	marshmallow flamb&eacute;	Effect: "Sugar Rush", Effect Duration: 10, Last Available: "2011-03"
@@ -10672,6 +10691,7 @@ Item	unquiet spirits	Effect: "Hollow Inside", Effect Duration: 50
 Item	Uovo Marcio Shiraz	Last Available: "2004-10"
 Item	Velvet Veil	Last Available: "2024-01"
 Item	vesper	Last Available: "2004-12"
+Item	Vesperebus	Effect: "Hell of a Hangover", Effect Duration: 66, Last Available: "2026-12"
 Item	vintage smart drink	Effect: "Smart Drunk", Effect Duration: 1
 Item	vodka barracuda	Effect: "Mer-kinkiness", Effect Duration: 40, Last Available: "2017-03"
 Item	vodka cranberry sauce	Effect: "Cranberry Cordiality", Effect Duration: 5, Last Available: "2025-11"
@@ -11113,6 +11133,7 @@ Item	chocolate-covered loofah	Effect: "Aloofah", Effect Duration: 20
 Item	Chubby and Plump bar	Effect: "Plump and Chubby", Effect Duration: 60, Last Available: "2020-12"
 Item	chunk of rock salt	Effect: "Fresh Scent", Effect Duration: 10
 Item	cigar box turtle	Effect: "Colorful Gratitude", Effect Duration: 15
+Item	Cinnabite&trade;	Effect: "Such Sweets to Show You", Effect Duration: 6
 Item	cinnamon doubloon	Effect: "Doublooned", Effect Duration: 100, Last Available: "2025-12"
 Item	circle of overdraft protection scroll	Effect: "Overdraft Protected", Effect Duration: 30, Last Available: "2026-08"
 Item	Climate Colada	Effect: "Weather, Man", Effect Duration: 20, Last Available: "2008-06"
@@ -12657,6 +12678,7 @@ Item	boxed autumn-aton	Free Pull, Last Available: "2022-10"
 Item	boxed bat wings	Free Pull, Last Available: "2024-10"
 Item	boxed gumball machine	Last Available: "2021-12"
 Item	boxed Heartstone	Free Pull, Last Available: "2026-02"
+Item	boxed Hell's Bell Choir	Free Pull, Last Available: "2026-12"
 Item	boxed Mayam Calendar	Free Pull, Last Available: "2024-05"
 Item	boxed Sept-Ember Censer	Free Pull, Last Available: "2024-09"
 Item	Boxing Day care package	Free Pull, Last Available: "2018-12"
@@ -13714,6 +13736,7 @@ Item	heat-resistant sheet metal	Last Available: "2015-08"
 # hedgeturtle: Causes Bleeding
 # hedgeturtle: Deals 30-60 Physical Damage
 Item	Hell and How I Bent It	Skill: "Bend Hell", Last Available: "2016-02"
+Item	Hell's Bell Choir	Last Available: "2026-12"
 # hemp net: Deals 90-100 Physical Damage
 # hemp net: Weakens Enemies Somewhat
 Item	hermit factoid	Last Available: "2015-07"
