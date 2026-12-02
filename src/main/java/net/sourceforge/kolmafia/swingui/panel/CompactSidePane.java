@@ -1302,12 +1302,16 @@ public class CompactSidePane extends JPanel implements Runnable {
 
       String nextFamiliarOwner = Preferences.getString("nextQuantumFamiliarOwner");
 
-      this.setToolTipText(nextFamiliarOwner + "'s " + nextFamiliarRace);
+      // If the tooltip and icon are already up-to-date, no need to re-set them.
+      String tooltip = nextFamiliarOwner + "'s " + nextFamiliarRace;
+      if (!tooltip.equals(this.getToolTipText())) {
+        this.setToolTipText(tooltip);
 
-      ImageIcon icon = ImageIconFactory.getFamiliarImage(nextFamiliarRace);
-      ImageIcon scaled =
-          new ImageIcon(icon.getImage().getScaledInstance(20, 20, Image.SCALE_DEFAULT));
-      this.setIcon(scaled);
+        ImageIcon icon = ImageIconFactory.getFamiliarImage(nextFamiliarRace);
+        ImageIcon scaled =
+            new ImageIcon(icon.getImage().getScaledInstance(20, 20, Image.SCALE_DEFAULT));
+        this.setIcon(scaled);
+      }
     }
   }
 
