@@ -109,9 +109,16 @@ public class AreaCombatData {
         Preferences.getString("rwbLocation").equals(this.zone)
             && Preferences.getInteger("rwbMonsterCount") > 0;
     var currentAdventure = AdventureDatabase.getAdventureByName(this.zone);
+    String currentAdventureId = currentAdventure == null ? null : currentAdventure.getAdventureId();
     var fungalReplicas = Preferences.getStringMap("legendaryAcornFungalReplicas");
     String fungalReplicaMonsterId =
-        currentAdventure == null ? null : fungalReplicas.get(currentAdventure.getAdventureId());
+        currentAdventureId == null ? null : fungalReplicas.get(currentAdventureId);
+    var acornBanishes = Preferences.getStringMap("legendaryAcornBanishes");
+    List<String> acornBanishedMonsterIds =
+        currentAdventureId == null
+            ? List.of()
+            : List.of(
+                StringUtilities.splitByComma(acornBanishes.getOrDefault(currentAdventureId, "")));
 
     for (MonsterData monster : monsters) {
       // Weighting has two low bits which represent odd or even ascension restriction
@@ -121,11 +128,13 @@ public class AreaCombatData {
       baseWeighting = baseWeighting >> WEIGHT_SHIFT;
 
       String monsterName = monster.getName();
+      String monsterId = Integer.toString(monster.getId());
 
       baseWeighting = AreaCombatData.adjustConditionalWeighting(zone, monsterName, baseWeighting);
       int currentWeighting = baseWeighting;
 
       if (BanishManager.isBanished(monsterName)
+          || acornBanishedMonsterIds.contains(monsterId)
           || (rwbRelevant && !Preferences.getString("rwbMonster").equals(monsterName))) {
         // Banishing reduces copies to 0
         currentWeighting = -3;
@@ -139,7 +148,7 @@ public class AreaCombatData {
         }
         if (Preferences.getInteger("_legendaryAcornFungalReplicas") < 33
             && fungalReplicaMonsterId != null
-            && fungalReplicaMonsterId.equals(Integer.toString(monster.getId()))) {
+            && fungalReplicaMonsterId.equals(monsterId)) {
           // legendary acorndion fungal replicas
           copies += 3;
         }

@@ -1267,7 +1267,7 @@ public class AreaCombatDataTest {
   }
 
   @Nested
-  class LegendaryAcorndionFungalReplica {
+  class LegendaryAcorndion {
     @ParameterizedTest
     @CsvSource(
         delimiter = ';',
@@ -1306,6 +1306,20 @@ public class AreaCombatDataTest {
         zone.getMonsterData(true);
 
         assertThat(zone.getWeighting(monster), equalTo(baseWeighting));
+      }
+    }
+
+    @Test
+    public void acornBanishIsZoneSpecific() {
+      var bowlingAlley = AdventureDatabase.getAreaCombatData("The Hidden Bowling Alley");
+      var hospital = AdventureDatabase.getAreaCombatData("The Hidden Hospital");
+      var orderlies = MonsterDatabase.findMonster("pygmy orderlies");
+
+      var cleanups = new Cleanups(withProperty("legendaryAcornBanishes", "344:1435"));
+
+      try (cleanups) {
+        assertThat(bowlingAlley.getMonsterData(true), hasEntry(orderlies, -3.0));
+        assertThat(hospital.getMonsterData(true), not(hasEntry(orderlies, -3.0)));
       }
     }
   }

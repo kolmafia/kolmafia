@@ -1127,6 +1127,7 @@ user	leafletCompleted	false	roa
 user	ledCandleDropped	false	roa
 user	ledCandleMode		roa
 user	legacyPoints	0
+user	legendaryAcornBanishes		roa
 user	legendaryAcornFungalReplicas		roa
 user	legendaryAcornsPlanted		roa
 user	legendaryNoodlesAmygdala	0	roa

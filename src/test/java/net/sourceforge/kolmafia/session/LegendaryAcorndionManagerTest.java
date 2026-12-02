@@ -63,6 +63,26 @@ public class LegendaryAcorndionManagerTest {
     }
   }
 
+  @ParameterizedTest
+  @CsvSource(
+      delimiter = ';',
+      value = {
+        "acorndion_1;390:388",
+        "acorndion_2;344:1431|390:388",
+        "acorndion_3;392:390|394:393,395",
+      })
+  void canParseBanishesFromDescription(String testFile, String banishes) {
+    var cleanups =
+        new Cleanups(
+            withProperty("legendaryAcornBanishes"),
+            withNextResponse(200, html("request/test_desc_item_" + testFile + ".html")));
+
+    try (cleanups) {
+      DebugDatabase.itemDescriptionText(ItemPool.LEGENDARY_ACORNDION, true);
+      assertThat("legendaryAcornBanishes", isSetTo(banishes));
+    }
+  }
+
   @Test
   void clearsFungalReplicasWhenDescriptionHasNoSniff() {
     var cleanups =
@@ -83,6 +103,7 @@ public class LegendaryAcorndionManagerTest {
             withProperty("_legendaryAcornsUsed", 12),
             withProperty("legendaryAcornsPlanted", "Guano Junction:SNIFF"),
             withProperty("legendaryAcornFungalReplicas", "31:47"),
+            withProperty("legendaryAcornBanishes", "392:390"),
             withNextResponse(200, html("request/test_desc_item_acorndion_empty.html")));
 
     try (cleanups) {
@@ -91,6 +112,7 @@ public class LegendaryAcorndionManagerTest {
       assertThat("_legendaryAcornsUsed", isSetTo(0));
       assertThat("legendaryAcornsPlanted", isSetTo(""));
       assertThat("legendaryAcornFungalReplicas", isSetTo(""));
+      assertThat("legendaryAcornBanishes", isSetTo(""));
     }
   }
 }

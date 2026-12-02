@@ -90,6 +90,7 @@ public class LegendaryAcorndionManager {
   public static void parseLegendaryAcorndionZoneEffects(final String desc) {
     Map<String, String> acornZones = new HashMap<>();
     Map<String, String> fungalReplicas = new HashMap<>();
+    Map<String, String> acornBanishes = new HashMap<>();
 
     if (desc.contains("Current Zone Effects")) {
       var parsed = Jsoup.parse(desc);
@@ -111,18 +112,16 @@ public class LegendaryAcorndionManager {
           for (AcornZoneEffect acornZoneEffect : AcornZoneEffect.values()) {
             if (effHtml.contains(acornZoneEffect.descText)) {
               sb.append(acornZoneEffect.name()).append(',');
-              if (acornZoneEffect == AcornZoneEffect.SNIFF) {
-                String monsterId = followingId(locEffect, MONSTER_ID_PATTERN);
-                if (monsterId == null) {
-                  String monsterName =
-                      locEffect.text().replace(acornZoneEffect.descText, "").trim();
-                  MonsterData monster = MonsterDatabase.findMonster(monsterName, false, false);
-                  if (monster != null) {
-                    monsterId = Integer.toString(monster.getId());
-                  }
-                }
+              if (acornZoneEffect == AcornZoneEffect.SNIFF
+                  || acornZoneEffect == AcornZoneEffect.BANISH) {
+                String monsterId = getMonsterId(locEffect, acornZoneEffect);
                 if (locationId != null && monsterId != null) {
-                  fungalReplicas.put(locationId, monsterId);
+                  if (acornZoneEffect == AcornZoneEffect.SNIFF) {
+                    fungalReplicas.put(locationId, monsterId);
+                  } else {
+                    acornBanishes.merge(
+                        locationId, monsterId, (existing, added) -> existing + "," + added);
+                  }
                 }
               }
               break;
@@ -136,6 +135,18 @@ public class LegendaryAcorndionManager {
 
     Preferences.setStringMap("legendaryAcornsPlanted", acornZones);
     Preferences.setStringMap("legendaryAcornFungalReplicas", fungalReplicas);
+    Preferences.setStringMap("legendaryAcornBanishes", acornBanishes);
+  }
+
+  private static String getMonsterId(final Element effect, final AcornZoneEffect acornZoneEffect) {
+    String monsterId = followingId(effect, MONSTER_ID_PATTERN);
+    if (monsterId != null) {
+      return monsterId;
+    }
+
+    String monsterName = effect.text().replace(acornZoneEffect.descText, "").trim();
+    MonsterData monster = MonsterDatabase.findMonster(monsterName, false, false);
+    return monster == null ? null : Integer.toString(monster.getId());
   }
 
   private static String followingId(final Node node, final Pattern pattern) {
