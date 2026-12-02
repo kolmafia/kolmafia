@@ -111,7 +111,11 @@ public enum BooleanModifier implements Modifier {
       Pattern.compile("All Spells Cast Are Sleazy"),
       Pattern.compile("All Spells Cast Are Sleazy")),
   SUPER_ACCURATE(
-      "Super Accurate!", Pattern.compile("Super Accurate!"), Pattern.compile("Super Accurate!"));
+      "Super Accurate!", Pattern.compile("Super Accurate!"), Pattern.compile("Super Accurate!")),
+  CHANGES_YOUR_AVATAR(
+      "Changes Your Avatar",
+      Pattern.compile("Changes Your Avatar"),
+      Pattern.compile("Changes Your Avatar"));
 
   private final String name;
   private final Pattern[] descPatterns;
@@ -169,7 +173,8 @@ public enum BooleanModifier implements Modifier {
           NEVER_FUMBLE,
           WEAKENS,
           WEAKENS_MONSTER_ON_CRITICAL_HIT,
-          SUPER_ACCURATE);
+          SUPER_ACCURATE,
+          CHANGES_YOUR_AVATAR);
 
   @Override
   public boolean isEnchantment() {
