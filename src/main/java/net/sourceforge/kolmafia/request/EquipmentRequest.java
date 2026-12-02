@@ -1608,6 +1608,7 @@ public class EquipmentRequest extends PasswordHashRequest {
     boolean refresh = false;
 
     if (!KoLmafia.isRefreshing()) {
+      List<Slot> swapSlots = new ArrayList<>();
       for (var slot : SlotSet.SLOTS) {
         if (slot == Slot.HOLSTER) {
           // No inventory swapping for holstered sixguns
@@ -1617,7 +1618,17 @@ public class EquipmentRequest extends PasswordHashRequest {
         AdventureResult oldItem = oldEquipment.get(slot);
         AdventureResult newItem = newEquipment.get(slot);
 
-        refresh |= EquipmentRequest.switchItem(oldItem, newItem);
+        if (oldItem.getItemId() != newItem.getItemId()) {
+          swapSlots.add(slot);
+        }
+      }
+
+      // Remove old equipment before equipping new equipment to avoid messing up inventory tracking
+      for (var slot : swapSlots) {
+        refresh |= EquipmentRequest.switchItem(oldEquipment.get(slot), UNEQUIP);
+      }
+      for (var slot : swapSlots) {
+        refresh |= EquipmentRequest.switchItem(UNEQUIP, newEquipment.get(slot));
       }
     }
 
