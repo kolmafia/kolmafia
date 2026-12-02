@@ -24,7 +24,7 @@ class KoLmafiaASHTest {
 
   @Test
   void reusesTheParsedScript() throws IOException {
-    try (var cleanups = withScript("print(1);")) {
+    try (var _ = withScript("print(1);")) {
       var first = KoLmafiaASH.getInterpreter(SCRIPT);
 
       assertThat(first, notNullValue());
@@ -34,7 +34,7 @@ class KoLmafiaASHTest {
 
   @Test
   void parsesTheScriptAgainOnceTheCachedParseIsDropped() throws IOException {
-    try (var cleanups = withScript("print(1);")) {
+    try (var _ = withScript("print(1);")) {
       var first = KoLmafiaASH.getInterpreter(SCRIPT);
 
       KoLmafiaASH.clearCachedInterpretersForTesting();
@@ -51,7 +51,7 @@ class KoLmafiaASHTest {
 
   @Test
   void parsesTheScriptAgainWhenItChanges() throws IOException {
-    try (var cleanups = withScript("print(1);")) {
+    try (var _ = withScript("print(1);")) {
       var first = KoLmafiaASH.getInterpreter(SCRIPT);
 
       Files.writeString(SCRIPT.toPath(), "print(2);");
