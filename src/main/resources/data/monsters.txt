@@ -2237,7 +2237,7 @@ rose garden ghost	2546	rosemonster5.gif	Scale: 0 Init: -10000 P: undead Phys: 10
 
 # Hell's Bells Choir (Dec 2026)
 knife-faced demon	2547	cenobite1.gif	Scale: 0 Cap: 10000 Init: -10000 P: demon Article: a
-vibrating demon	2548	cenobite2.gif	Scale: 0 Cap: 250 Init: -10000 P: demon
+vibrating demon	2548	cenobite2.gif	NOWISH Scale: 0 Cap: 250 Init: -10000 P: demon
 collector demon	2549	cenobite3.gif	Scale: 0 Cap: 250 Init: -10000 P: demon
 boozehound demon	2550	cenobite4.gif	Scale: 0 Cap: 250 Init: -10000 P: demon	Hades Bee's Knees (c0)	Manhabbadon (c0)	Vesperebus (c0)
 abdominous demon	2551	cenobite5.gif	Scale: 0 Cap: 250 Init: -10000 P: demon	steak Tartarus (c0)	Sheolive bread (c0)	Discuit (c0)
