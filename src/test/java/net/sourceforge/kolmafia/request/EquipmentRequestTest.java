@@ -686,7 +686,8 @@ public class EquipmentRequestTest {
     var cleanups =
         new Cleanups(
             withEquipped(Slot.ACCESSORY1, ItemPool.PERIDOT_OF_PERIL),
-            withEquipped(Slot.ACCESSORY2, ItemPool.LUCKY_RABBIT_FOOT));
+            withEquipped(Slot.ACCESSORY2, ItemPool.LUCKY_RABBIT_FOOT),
+            withUnequipped(Slot.ACCESSORY3));
     try (cleanups) {
       var oldEquipment = EquipmentManager.currentEquipment();
       var newEquipment = EquipmentManager.currentEquipment();
