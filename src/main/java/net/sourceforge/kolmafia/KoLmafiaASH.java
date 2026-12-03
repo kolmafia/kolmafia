@@ -20,8 +20,6 @@ import net.sourceforge.kolmafia.textui.parsetree.VariableReference;
 import net.sourceforge.kolmafia.utilities.FileUtilities;
 
 public abstract class KoLmafiaASH {
-  private static final HashMap<String, File> relayScriptMap = new HashMap<>();
-
   private static final HashMap<File, Long> TIMESTAMPS = new HashMap<>();
   private static final HashMap<File, ScriptRuntime> INTERPRETERS = new HashMap<>();
 
@@ -86,11 +84,6 @@ public abstract class KoLmafiaASH {
   }
 
   private static boolean getClientHTML(final RelayRequest request, String script) {
-    if (KoLmafiaASH.relayScriptMap.containsKey(script)) {
-      File toExecute = KoLmafiaASH.relayScriptMap.get(script);
-      return toExecute.exists() && KoLmafiaASH.getClientHTML(request, toExecute);
-    }
-
     for (String extension : new String[] {".ash", ".js"}) {
       String testScript = script;
       if (!testScript.endsWith(extension)) {
