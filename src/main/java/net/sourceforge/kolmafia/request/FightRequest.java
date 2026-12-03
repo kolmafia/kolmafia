@@ -4429,10 +4429,15 @@ public class FightRequest extends GenericRequest {
         case "smoldering skeletal monstrosity" ->
             Preferences.increment("_smolderingSkeletonsDefeated");
         case "vibrating demon" -> {
-            Preferences.increment("_vibratingDemonsDefeated");
-            Preferences.increment("_hellsBellChoirDemonsDefeated");
+          Preferences.increment("_vibratingDemonsDefeated");
+          Preferences.increment("_hellsBellChoirDemonsDefeated");
         }
-        case "knife-faced demon", "collector demon", "boozehound demon", "abdominous demon", "overdressed demon", "attentive demon" ->
+        case "knife-faced demon",
+            "collector demon",
+            "boozehound demon",
+            "abdominous demon",
+            "overdressed demon",
+            "attentive demon" ->
             Preferences.increment("_hellsBellChoirDemonsDefeated");
       }
 
