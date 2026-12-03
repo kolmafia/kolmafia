@@ -1994,9 +1994,9 @@ public class EquipmentRequest extends PasswordHashRequest {
         new Slot[] {
           Slot.ACCESSORY1, Slot.ACCESSORY2, Slot.ACCESSORY3,
         };
-    // Consume unfilled slots from 1 to 3
+    // Consume now-unfilled slots from 1 to 3
     for (Slot slot : SlotSet.ACCESSORY_SLOTS) {
-      if (oldEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
+      if (newEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
         accessories[accessoryIndex++] = slot;
       }
     }
