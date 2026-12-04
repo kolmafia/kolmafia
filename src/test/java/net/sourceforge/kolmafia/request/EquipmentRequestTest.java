@@ -680,4 +680,26 @@ public class EquipmentRequestTest {
       }
     }
   }
+
+  @Test
+  public void canSwapAccessoryPosition() {
+    var cleanups =
+        new Cleanups(
+            withEquipped(Slot.ACCESSORY1, ItemPool.PERIDOT_OF_PERIL),
+            withEquipped(Slot.ACCESSORY2, ItemPool.LUCKY_RABBIT_FOOT),
+            withUnequipped(Slot.ACCESSORY3));
+    try (cleanups) {
+      var oldEquipment = EquipmentManager.currentEquipment();
+      var newEquipment = EquipmentManager.currentEquipment();
+      newEquipment.put(Slot.ACCESSORY1, ItemPool.get(ItemPool.LUCKY_RABBIT_FOOT));
+      newEquipment.put(Slot.ACCESSORY2, ItemPool.get(ItemPool.PERIDOT_OF_PERIL));
+      EquipmentRequest.switchEquipment(oldEquipment, newEquipment);
+
+      assertItem(Slot.ACCESSORY1, "lucky rabbit's foot");
+      assertItem(Slot.ACCESSORY2, "Peridot of Peril");
+      assertItemUnequip(Slot.ACCESSORY3);
+      assertThat(InventoryManager.getCount(ItemPool.PERIDOT_OF_PERIL), equalTo(0));
+      assertThat(InventoryManager.getCount(ItemPool.LUCKY_RABBIT_FOOT), equalTo(0));
+    }
+  }
 }
