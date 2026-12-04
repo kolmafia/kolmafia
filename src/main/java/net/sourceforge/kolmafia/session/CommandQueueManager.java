@@ -3,6 +3,7 @@ package net.sourceforge.kolmafia.session;
 import java.util.Iterator;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.atomic.AtomicInteger;
 import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.KoLmafiaCLI;
 import net.sourceforge.kolmafia.RequestLogger;
@@ -14,6 +15,7 @@ import net.sourceforge.kolmafia.utilities.StringUtilities;
 /** Runs CLI commands one at a time, in the order they were queued, on a background thread. */
 public class CommandQueueManager {
   private static final BlockingQueue<String> commandQueue = new LinkedBlockingQueue<>();
+  private static final AtomicInteger pendingCommands = new AtomicInteger();
   private static final CommandQueueHandler handler = new CommandQueueHandler();
 
   static {
@@ -21,7 +23,7 @@ public class CommandQueueManager {
   }
 
   public static boolean hasQueuedCommands() {
-    return !CommandQueueManager.commandQueue.isEmpty() || handler.command != null;
+    return CommandQueueManager.pendingCommands.get() > 0;
   }
 
   public static void executeCommand(final String command) {
@@ -70,11 +72,18 @@ public class CommandQueueManager {
       RequestLogger.printLine();
     }
 
+    CommandQueueManager.pendingCommands.incrementAndGet();
     CommandQueueManager.commandQueue.add(command);
   }
 
+  private static void discardQueuedCommands() {
+    while (CommandQueueManager.commandQueue.poll() != null) {
+      CommandQueueManager.pendingCommands.decrementAndGet();
+    }
+  }
+
   private static final class CommandQueueHandler extends Thread {
-    private String command = null;
+    private volatile String command = null;
     private final PauseObject pauser = new PauseObject();
 
     public CommandQueueHandler() {
@@ -118,10 +127,12 @@ public class CommandQueueManager {
           KoLmafiaCLI.DEFAULT_SHELL.executeLine(this.command);
         } catch (Exception e) {
           StaticEntity.printStackTrace(e);
+        } finally {
+          CommandQueueManager.pendingCommands.decrementAndGet();
         }
 
         if (KoLmafia.refusesContinue()) {
-          CommandQueueManager.commandQueue.clear();
+          CommandQueueManager.discardQueuedCommands();
         }
 
         this.command = CommandQueueManager.commandQueue.poll();

@@ -2242,7 +2242,7 @@ collector demon	2549	cenobite3.gif	Scale: 0 Cap: 250 Init: -10000 P: demon
 boozehound demon	2550	cenobite4.gif	Scale: 0 Cap: 250 Init: -10000 P: demon	Hades Bee's Knees (c0)	Manhabbadon (c0)	Vesperebus (c0)
 abdominous demon	2551	cenobite5.gif	Scale: 0 Cap: 250 Init: -10000 P: demon	steak Tartarus (c0)	Sheolive bread (c0)	Discuit (c0)
 overdressed demon	2552	cenobite6.gif	Scale: 0 Cap: 250 Init: -10000 P: demon Article: an	Hellish gimp mask (10)	Hellish harness (10)	Hellish chaps (10)	Hellish face-knife (5)	Hellish pocketwatch (5)	Hellish poppet (5)	Hellish swizzle stick (5)	Hellish bib (5)	Hellish belt (5)	Hellish lip coil (5)
-attentive demon	2553	cenobite7.gif	Scale: 0 Cap: 250 Init: -10000 P: demon
+attentive demon	2553	cenobite7.gif	Scale: 0 Cap: 250 Init: -10000 P: demon	black sunglasses case (c0)
 
 # KoL Con
 

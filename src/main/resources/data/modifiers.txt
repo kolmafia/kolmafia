@@ -2952,6 +2952,8 @@ Item	bitter bowtie	Cold Resistance: +1, Meat Drop: +10, Last Available: "2009-06
 Item	black belt	Muscle: +7, Weapon Damage: +7, Single Equip
 # black glass
 Item	black rose key	Familiar Weight: +5, Familiar Experience: +2, Last Available: "2020-08"
+# black sunglasses: Makes everything look less colorful
+Item	black sunglasses	Single Equip, Last Available: "2026-12"
 Item	black thorn necklace	Mysticality Percent: +30, Thorns: 1, Last Available: "2026-10"
 Item	blackberry combat boots	Muscle: +10, Maximum HP: +45, Weapon Damage: +5, Single Equip
 Item	blackberry galoshes	All Attributes: +7, Single Equip
