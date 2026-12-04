@@ -1608,6 +1608,7 @@ public class EquipmentRequest extends PasswordHashRequest {
     boolean refresh = false;
 
     if (!KoLmafia.isRefreshing()) {
+      List<Slot> swapSlots = new ArrayList<>();
       for (var slot : SlotSet.SLOTS) {
         if (slot == Slot.HOLSTER) {
           // No inventory swapping for holstered sixguns
@@ -1617,7 +1618,17 @@ public class EquipmentRequest extends PasswordHashRequest {
         AdventureResult oldItem = oldEquipment.get(slot);
         AdventureResult newItem = newEquipment.get(slot);
 
-        refresh |= EquipmentRequest.switchItem(oldItem, newItem);
+        if (oldItem.getItemId() != newItem.getItemId()) {
+          swapSlots.add(slot);
+        }
+      }
+
+      // Remove old equipment before equipping new equipment to avoid messing up inventory tracking
+      for (var slot : swapSlots) {
+        refresh |= EquipmentRequest.switchItem(oldEquipment.get(slot), UNEQUIP);
+      }
+      for (var slot : swapSlots) {
+        refresh |= EquipmentRequest.switchItem(UNEQUIP, newEquipment.get(slot));
       }
     }
 
@@ -1926,7 +1937,7 @@ public class EquipmentRequest extends PasswordHashRequest {
     // Experimentation suggests that accessories are
     // installed in	 "Item Equipped" order like this:
     // - fill empty accessory slots from 1 to 3
-    // - replace previous accessories from 3 to 1
+    // - mainhand followed by offhand
     //
     // Note that if an already equipped accessory is part
     // of the new outfit, it stays exactly where it was.
@@ -1983,17 +1994,9 @@ public class EquipmentRequest extends PasswordHashRequest {
         new Slot[] {
           Slot.ACCESSORY1, Slot.ACCESSORY2, Slot.ACCESSORY3,
         };
-    // Consume unfilled slots from 1 to 3
+    // Consume now-unfilled slots from 1 to 3
     for (Slot slot : SlotSet.ACCESSORY_SLOTS) {
-      if (oldEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
-        accessories[accessoryIndex++] = slot;
-      }
-    }
-    // Consume filled slots from 3 to 1
-    for (Slot slot : List.of(Slot.ACCESSORY3, Slot.ACCESSORY2, Slot.ACCESSORY1)) {
-      if (accessoryIndex >= 3) break;
-      if (oldEquipment.get(slot) != EquipmentRequest.UNEQUIP
-          && newEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
+      if (newEquipment.get(slot) == EquipmentRequest.UNEQUIP) {
         accessories[accessoryIndex++] = slot;
       }
     }

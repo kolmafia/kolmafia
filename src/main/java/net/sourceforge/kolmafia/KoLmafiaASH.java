@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia;
 
 import java.io.File;
+import java.lang.ref.SoftReference;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -21,7 +22,7 @@ import net.sourceforge.kolmafia.utilities.FileUtilities;
 
 public abstract class KoLmafiaASH {
   private static final HashMap<File, Long> TIMESTAMPS = new HashMap<>();
-  private static final HashMap<File, ScriptRuntime> INTERPRETERS = new HashMap<>();
+  private static final HashMap<File, SoftReference<ScriptRuntime>> INTERPRETERS = new HashMap<>();
 
   public static final AshRuntime NAMESPACE_INTERPRETER = new NamespaceInterpreter();
 
@@ -197,8 +198,16 @@ public abstract class KoLmafiaASH {
       createInterpreter = timestamp != toExecute.lastModified();
     }
 
+    ScriptRuntime interpreter = null;
+    boolean dropped = false;
     if (!createInterpreter) {
-      ScriptRuntime interpreter = KoLmafiaASH.INTERPRETERS.get(toExecute);
+      SoftReference<ScriptRuntime> cached = KoLmafiaASH.INTERPRETERS.get(toExecute);
+      interpreter = cached == null ? null : cached.get();
+      dropped = interpreter == null;
+      createInterpreter = dropped;
+    }
+
+    if (!createInterpreter) {
       if (interpreter instanceof AshRuntime) {
         Map<File, Parser> imports = ((AshRuntime) interpreter).getImports();
 
@@ -214,8 +223,13 @@ public abstract class KoLmafiaASH {
     }
 
     if (createInterpreter) {
+      if (dropped) {
+        RequestLogger.printLine(
+            "KoLmafia is low on memory, so it parses "
+                + toExecute.getName()
+                + " again. Scripts run slower until KoLmafia is given more memory (java -Xmx).");
+      }
       KoLmafiaASH.TIMESTAMPS.remove(toExecute);
-      ScriptRuntime interpreter;
       if (toExecute.getName().endsWith(".js")) {
         interpreter = new JavascriptRuntime(toExecute);
       } else {
@@ -228,10 +242,10 @@ public abstract class KoLmafiaASH {
       }
 
       KoLmafiaASH.TIMESTAMPS.put(toExecute, toExecute.lastModified());
-      KoLmafiaASH.INTERPRETERS.put(toExecute, interpreter);
+      KoLmafiaASH.INTERPRETERS.put(toExecute, new SoftReference<>(interpreter));
     }
 
-    return KoLmafiaASH.INTERPRETERS.get(toExecute);
+    return interpreter;
   }
 
   public static void showUserFunctions(final AshRuntime interpreter, final String filter) {
@@ -303,9 +317,14 @@ public abstract class KoLmafiaASH {
     }
   }
 
+  static void clearCachedInterpretersForTesting() {
+    KoLmafiaASH.INTERPRETERS.values().forEach(SoftReference::clear);
+  }
+
   public static final void stopAllRelayInterpreters() {
-    for (ScriptRuntime i : KoLmafiaASH.INTERPRETERS.values()) {
-      if (i.getRelayRequest() != null) {
+    for (SoftReference<ScriptRuntime> cached : KoLmafiaASH.INTERPRETERS.values()) {
+      ScriptRuntime i = cached.get();
+      if (i != null && i.getRelayRequest() != null) {
         i.setState(ScriptRuntime.State.EXIT);
       }
     }
