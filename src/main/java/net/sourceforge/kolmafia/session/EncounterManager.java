@@ -322,6 +322,10 @@ public abstract class EncounterManager {
     return responseText.contains("You remember holding hands");
   }
 
+  public static final boolean isFungalReplicaMonster(final String responseText) {
+    return responseText.contains("fungal replica of");
+  }
+
   public static final boolean isSaberForceZone(String monsterName, String zone) {
     MonsterData monster = MonsterDatabase.findMonster(monsterName);
     return AdventureDatabase.getAreaCombatData(zone).hasMonster(monster);
