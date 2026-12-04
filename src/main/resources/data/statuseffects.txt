@@ -3149,9 +3149,9 @@
 3146	One Coin In a Fountain	brgpentacle.gif	148f4259175b361c04d1b251df5e528a	neutral	none
 3147	These Hips Don't Lie	brgflower.gif	0326c0d33d7ee14c07557a53691278b9	neutral	none	use 1 black rose hips extract
 3148	The Rose That Is Not	whiterose.gif	92a14fb0f3a020d8acd30c1230af0dc3	neutral	none	summon 15
-3149
-3150
-3151
+3149	Hell's Bowels	stomach.gif	12991f4788e71403f40005c97387410d	neutral	none	eat either 1 Discuit, 1 Sheolive bread, 1 steak Tartarus
+3150	Hell of a Hangover	headache.gif	b721ec4c16dbb9f9a3087a1eb86df2ba	neutral	none	drink either 1 Hades Bee's Knees, 1 Manhabbadon, 1 Vesperebus
+3151	Such Sweets to Show You	cinnabite.gif	d695be35c12b6b1d661c37edb726f343	neutral	none	use 1 Cinnabite&trade;
 3152	Cocoa Sublime	coffeecup.gif	d4de0dedb0a24836a2a22f599f687047	neutral	none	use 1 sublimated cocoa
 3153	Cookie Ashes to Cookie Ashes	cookieash.gif	8fa797ee114f277f894d6c639fe6f3d1	neutral	none	use 1 cookie ashes
 3154	Peppermint Finish	candycanestain.gif	187679303621fb0499dbebf165fdc7a6	neutral	none	use 1 peppermint residue
