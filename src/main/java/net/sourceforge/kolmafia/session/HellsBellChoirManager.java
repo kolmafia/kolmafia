@@ -11,7 +11,7 @@ public class HellsBellChoirManager {
       Pattern.compile("<div id=\"hb\" data-value=\"(\\d+)\"");
 
   private static final Pattern CHAT_COMMAND_PATTERN =
-      Pattern.compile("^/hellsbells(?:\\s+(\\S+))?\\s*$", Pattern.CASE_INSENSITIVE);
+      Pattern.compile("^/hellsbells(?:\\s+(\\S+))?\\s*$");
 
   private static final Pattern BINARY_BELLS_PATTERN = Pattern.compile("[01]{" + BELL_COUNT + "}");
 
