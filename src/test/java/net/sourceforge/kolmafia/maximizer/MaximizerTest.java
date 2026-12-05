@@ -4,11 +4,13 @@ import static internal.helpers.Maximizer.getBoosts;
 import static internal.helpers.Maximizer.maximize;
 import static internal.helpers.Maximizer.maximizeAny;
 import static internal.helpers.Maximizer.modFor;
+import static internal.helpers.Networking.getPostRequestBody;
 import static internal.helpers.Player.withAdjustmentsRecalculated;
 import static internal.helpers.Player.withAdventuresLeft;
 import static internal.helpers.Player.withCampgroundItem;
 import static internal.helpers.Player.withClan;
 import static internal.helpers.Player.withClass;
+import static internal.helpers.Player.withContinuationState;
 import static internal.helpers.Player.withDay;
 import static internal.helpers.Player.withEffect;
 import static internal.helpers.Player.withEquippableItem;
@@ -16,12 +18,14 @@ import static internal.helpers.Player.withEquipped;
 import static internal.helpers.Player.withFamiliar;
 import static internal.helpers.Player.withFamiliarInTerrarium;
 import static internal.helpers.Player.withHardcore;
+import static internal.helpers.Player.withHttpClientBuilder;
 import static internal.helpers.Player.withInteractivity;
 import static internal.helpers.Player.withItem;
 import static internal.helpers.Player.withItemInCloset;
 import static internal.helpers.Player.withItemInFreepulls;
 import static internal.helpers.Player.withItemInStash;
 import static internal.helpers.Player.withItemInStorage;
+import static internal.helpers.Player.withLastLocation;
 import static internal.helpers.Player.withLocation;
 import static internal.helpers.Player.withMCD;
 import static internal.helpers.Player.withMallPrice;
@@ -29,6 +33,7 @@ import static internal.helpers.Player.withMeat;
 import static internal.helpers.Player.withMeatInStorage;
 import static internal.helpers.Player.withMoxie;
 import static internal.helpers.Player.withMuscle;
+import static internal.helpers.Player.withNoItems;
 import static internal.helpers.Player.withNotAllowedInStandard;
 import static internal.helpers.Player.withOutfit;
 import static internal.helpers.Player.withOverrideModifiers;
@@ -39,6 +44,7 @@ import static internal.helpers.Player.withRonin;
 import static internal.helpers.Player.withSign;
 import static internal.helpers.Player.withSkill;
 import static internal.helpers.Player.withStats;
+import static internal.helpers.Player.withUnequipped;
 import static internal.helpers.Player.withUserInterface;
 import static internal.matchers.Maximizer.recommends;
 import static internal.matchers.Maximizer.recommendsEffect;
@@ -62,11 +68,14 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import internal.helpers.Cleanups;
+import internal.network.FakeHttpClientBuilder;
+import internal.network.FakeHttpResponse;
 import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
 import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.AscensionPath.Path;
+import net.sourceforge.kolmafia.KoLAdventure;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.KoLmafia;
@@ -4878,9 +4887,54 @@ public class MaximizerTest {
             hasItems(
                 hasProperty("cmd", is("equip acc1 \u00B6" + bowTie)),
                 hasToString(startsWith("acquire & equip acc2 polka-dot bow tie")),
-                hasProperty("cmd", is("equip acc2 \u00B6" + bowTie)),
+                hasProperty("cmd", is("buy 1 \u00B6" + bowTie + ";equip acc2 \u00B6" + bowTie)),
                 hasToString(startsWith("acquire & equip acc3 polka-dot bow tie")),
-                hasProperty("cmd", is("equip acc3 \u00B6" + bowTie))));
+                hasProperty("cmd", is("buy 1 \u00B6" + bowTie + ";equip acc3 \u00B6" + bowTie))));
+      }
+    }
+
+    @Test
+    void executingMallRecommendationDoesNotUnequipEarlierCopy() {
+      int bowTie = ItemPool.get("polka-dot bow tie").getItemId();
+      var builder = new FakeHttpClientBuilder();
+      builder.client.setResponseFunc(
+          req ->
+              new FakeHttpResponse<>(
+                  200,
+                  req.uri().getPath().equals("/mallstore.php")
+                      ? "<table><tr><td><table class=\"item\" rel=\"id="
+                          + bowTie
+                          + "&n=1\"><tr><td>You acquire an item: <b>polka-dot bow tie</b></td></tr></table></td></tr></table>"
+                      : ""));
+      try (var _ =
+          new Cleanups(
+              withHttpClientBuilder(builder),
+              withLastLocation((KoLAdventure) null),
+              withOverrideModifiers(ModifierType.ITEM, bowTie, "Item Drop: +1000"),
+              withStats(10, 10, 10),
+              withNoItems(),
+              withEquipped(Slot.ACCESSORY1, bowTie),
+              withUnequipped(Slot.ACCESSORY2),
+              withUnequipped(Slot.ACCESSORY3),
+              withMallPrice(bowTie, 100),
+              withMeat(1000),
+              withProperty("autoSatisfyWithMall", true),
+              withInteractivity(true),
+              withContinuationState())) {
+        maximizeAny("item drop, -tie");
+
+        var boost =
+            getBoosts().stream()
+                .filter(b -> b.getSlot() == Slot.ACCESSORY2)
+                .findFirst()
+                .orElseThrow();
+        boost.execute(true);
+
+        var requests =
+            builder.client.getRequests().stream()
+                .map(r -> r.method().equals("POST") ? getPostRequestBody(r) : r.uri().getQuery())
+                .toList();
+        assertThat(requests, not(hasItem(containsString("action=unequip&type=acc1"))));
       }
     }
 

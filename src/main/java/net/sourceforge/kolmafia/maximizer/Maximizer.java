@@ -1964,6 +1964,9 @@ public class Maximizer {
         }
       } else { // Mall buyable
         text = "acquire & " + text;
+        if (count > 0) {
+          cmd = "buy 1 ¶" + itemId + ";" + cmd;
+        }
         if (priceLevel != PriceLevel.DONT_CHECK) {
           price = MallPriceManager.getMallPrice(itemId);
         }
