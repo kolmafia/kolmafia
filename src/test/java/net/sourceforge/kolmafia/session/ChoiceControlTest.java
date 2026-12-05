@@ -1953,7 +1953,7 @@ class ChoiceControlTest {
               withChoice(1643, html("request/test_campground_hells_bell_choir.html")));
 
       try (cleanups) {
-        assertThat("hellsBellChoirBells", isSetTo("00010111"));
+        assertThat("hellsBellChoirBells", isSetTo("0010111"));
       }
     }
 
@@ -1964,7 +1964,7 @@ class ChoiceControlTest {
               withProperty("hellsBellChoirBells"), withPostChoice2(1643, 1, "bells=5", ""));
 
       try (cleanups) {
-        assertThat("hellsBellChoirBells", isSetTo("00000101"));
+        assertThat("hellsBellChoirBells", isSetTo("0000101"));
       }
     }
   }

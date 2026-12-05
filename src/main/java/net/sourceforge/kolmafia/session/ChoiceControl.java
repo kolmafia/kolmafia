@@ -4849,7 +4849,7 @@ public abstract class ChoiceControl {
   private static void setHellsBellChoirBells(final int bells) {
     Preferences.setString(
         "hellsBellChoirBells",
-        String.format("%8s", Integer.toBinaryString(bells)).replace(' ', '0'));
+        String.format("%7s", Integer.toBinaryString(bells)).replace(' ', '0'));
   }
 
   public static void postChoice2(final String urlString, final GenericRequest request) {
