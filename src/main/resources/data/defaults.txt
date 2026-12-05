@@ -897,6 +897,7 @@ user	heartstoneStunUnlocked	false
 user	heavyRainsStartingThunder	0
 user	heavyRainsStartingRain	0
 user	heavyRainsStartingLightning	0
+user	hellsBellChoirBells	00000000	roa
 user	hermitHax0red	false	roa
 user	heroDonationBoris	0
 user	heroDonationJarlsberg	0

@@ -4826,6 +4826,9 @@ public abstract class ChoiceControl {
   private static final Pattern MAYAM_SYMBOLS =
       Pattern.compile("<img data-pos=\"\\d\" class=\"(used)?\"? alt=\"([^\\s]+)\\s");
 
+  private static final Pattern HELLS_BELL_CHOIR_PATTERN =
+      Pattern.compile("<div id=\"hb\" data-value=\"(\\d+)\"");
+
   public static void parseMayamCalendar(final String text) {
     var symbolMatcher = MAYAM_SYMBOLS.matcher(text);
 
@@ -4841,6 +4844,12 @@ public abstract class ChoiceControl {
     }
 
     Preferences.setString("_mayamSymbolsUsed", String.join(",", used));
+  }
+
+  private static void setHellsBellChoirBells(final int bells) {
+    Preferences.setString(
+        "hellsBellChoirBells",
+        String.format("%8s", Integer.toBinaryString(bells)).replace(' ', '0'));
   }
 
   public static void postChoice2(final String urlString, final GenericRequest request) {
@@ -7009,6 +7018,14 @@ public abstract class ChoiceControl {
           QuestDatabase.setQuestProgress(Quest.TRAPPER, "step5");
         }
       }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        String bells = request.getFormField("bells");
+        if (bells != null) {
+          setHellsBellChoirBells(StringUtilities.parseInt(bells));
+        }
+      }
     }
   }
 
@@ -8989,6 +9006,14 @@ public abstract class ChoiceControl {
         if (commentMatcher.find()) {
           int monsterId = Integer.parseInt(commentMatcher.group(1));
           Preferences.setInteger("lastBlueVsRedNCMonster", monsterId);
+        }
+      }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        Matcher matcher = HELLS_BELL_CHOIR_PATTERN.matcher(text);
+        if (matcher.find()) {
+          setHellsBellChoirBells(StringUtilities.parseInt(matcher.group(1)));
         }
       }
     }

@@ -1,0 +1,488 @@
+<html><head>
+<script language=Javascript>
+<!--
+if (parent.frames.length == -1) location.href="game.php";
+//-->
+</script>
+<script language=Javascript src="/images/scripts/jquery-1.5.1.js"></script>
+<script language=Javascript src="/images/scripts/keybinds.min.2.js"></script>
+<script language=Javascript src="/images/scripts/window.20111231.js"></script>
+<script language="javascript">function chatFocus(){if(top.chatpane.document.chatform.graf) top.chatpane.document.chatform.graf.focus();}
+if (typeof defaultBind != 'undefined') { defaultBind(47, 2, chatFocus); defaultBind(190, 2, chatFocus);defaultBind(191, 2, chatFocus); defaultBind(47, 8, chatFocus);defaultBind(190, 8, chatFocus); defaultBind(191, 8, chatFocus); }</script><script>
+function switchFocus()
+{
+	if (top.chatpane.document.chatform.graf.focus) 
+		top.chatpane.document.chatform.graf.focus(); 
+	return false;
+}
+function repeat()
+{
+	var linx = document.getElementsByTagName("A");
+	for (var i = 0; i < linx.length; i++)
+	{
+		if (typeof timersfunc != 'undefined') {
+			if (!timersfunc()) { 
+				return; 
+			}
+			timersfunc = null;
+		}
+		var link = linx[i];
+		if (link.innerHTML.match(/Adventure Again/) || link.innerHTML.match(/Do it again/) || (link.getAttribute && link.getAttribute('id')=='againlink'))
+			location.href = link.href;
+	}
+}
+
+defaultBind(47, CTRL, switchFocus);
+defaultBind(191, CTRL, switchFocus);
+defaultBind(47, META, switchFocus);
+defaultBind(191, META, switchFocus);
+defaultBind(192, NONE, repeat);
+defaultBind(220, NONE, repeat);
+</script><script language="javascript">
+	function updateParseItem(iid, field, info) {
+		var tbl = $('#ic'+iid);
+		var data = parseItem(tbl);
+		if (!data) return;
+		data[field] = info;
+		var out = [];
+		for (i in data) {
+			if (!data.hasOwnProperty(i)) continue;
+			out.push(i+'='+data[i]);
+		}
+		tbl.attr('rel', out.join('&'));
+	}
+	function parseItem(tbl) {
+		tbl = $(tbl);
+		var rel = tbl.attr('rel');
+		var data = {};
+		if (!rel) return data;
+		var parts = rel.split('&');
+		for (i in parts) {
+			if (!parts.hasOwnProperty(i)) continue;
+			var kv = parts[i].split('=');
+			tbl.data(kv[0], kv[1]);
+			data[kv[0]] = kv[1];
+		}
+		return data;
+	}
+</script><script type="text/javascript" src="/images/scripts/pop_query.20230713.js"></script>
+<script type="text/javascript" src="/images/scripts/ircm.20261028a.js"></script>
+<script type="text/javascript">
+var tp = top;
+function pop_ircm_contents(i, some) {
+	var contents = '',
+		shown = 0,
+		da = '&nbsp;<a href="#" rel="?" class="small dojaxy">[some]</a>&nbsp;<a href="#" rel="',
+		db = '" class="small dojaxy">[all]</a>',
+		dc = '<div style="width:100%; padding-bottom: 3px;" rel="',
+		dd = '<a href="#" rel="1" class="small dojaxy">[';
+	one = 'one'; ss=some;
+if (i.d==1 && i.s>0) { shown++; 
+contents += dc + 'sellstuff.php?action=sell&ajax=1&type=quant&whichitem%5B%5D=IID&howmany=NUM&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>Auto-Sell ('+i.s+' meat):</b> '+dd+one+']</a>';
+if (ss) { contents += da + i.n + db;}
+contents += '</div>';
+}
+one = 'one'; ss=some;
+if (i.q==0) { shown++; 
+contents += dc + 'inventory.php?action=closetpush&ajax=1&whichitem=IID&qty=NUM&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>Closet:</b> '+dd+one+']</a>';
+if (ss) { contents += da + i.n + db;}
+contents += '</div>';
+}
+one = 'one'; ss=some;
+if (i.q==0 && i.g==0 && i.t==1) { shown++; 
+contents += dc + 'managestore.php?action=additem&qty1=NUM&item1=IID&price1=&limit1=&ajax=1&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>Stock in Mall:</b> '+dd+one+']</a>';
+if (ss) { contents += da + i.n + db;}
+contents += '</div>';
+}
+one = 'one'; ss=some;
+if (i.q==0) { shown++; 
+contents += dc + 'managecollection.php?action=put&ajax=1&whichitem1=IID&howmany1=NUM&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>Add to Display Case:</b> '+dd+one+']</a>';
+if (ss) { contents += da + i.n + db;}
+contents += '</div>';
+}
+one = 'one'; ss=some;
+if (i.q==0 && i.p==0 && i.u=="q" && i.d==1 && i.t==1) { shown++; 
+contents += dc + 'craft.php?action=pulverize&ajax=1&smashitem=IID&qty=NUM&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>Pulverize:</b> '+dd+one+']</a>';
+if (ss) { contents += da + i.n + db;}
+contents += '</div>';
+}
+one = 'one'; ss=some;
+if (i.u && i.u != ".") { shown++; 
+contents += dc + 'inv_'+(i.u=="a"?"redir":(lab=(i.u=="u"?"use":(i.u=="e"?"eat":(i.u=="b"?"booze":(i.u=="s"?"spleen":"equip"))))))+'.php?ajax=1&whichitem=IID&itemquantity=NUM&quantity=NUM'+(i.u=="q"?"&action=equip":"")+'&pwd=3769da22c3e4ed1fdfaec40420372c1a" id="pircm_'+i.id+'"><b>'+ucfirst(unescape(i.ou ? i.ou.replace(/\+/g," ") : (lab=="booze"?"drink":lab)))+':</b> '+dd+one+']</a>';
+if (ss && i.u != 'q' && !(i.u=='u' && i.m==0)) { contents += da + i.n + db;}
+contents += '</div>';
+}
+
+	return [contents, shown];
+}
+tp=top
+var todo = [];
+function nextAction() {
+	var next_todo = todo.shift();
+	if (next_todo) {
+		eval(next_todo);
+	}
+}
+function dojax(dourl, afterFunc, hoverCaller, failureFunc, method, params) {
+	$.ajax({
+		type: method || 'GET', url: dourl, cache: false,
+		data: params || null,
+		global: false,
+		success: function (out) {
+			nextAction();
+			if (out.match(/no\|/)) {
+				var parts = out.split(/\|/);
+				if (failureFunc) failureFunc(parts[1]);
+				else if (window.dojaxFailure) window.dojaxFailure(parts[1]);
+				else if (tp.chatpane.handleMessage) tp.chatpane.handleMessage({type: 'event', msg: 'Oops!  Sorry, Dave, you appear to be ' + parts[1]});
+				else  $('#ChatWindow').append('<font color="green">Oops!  Sorry, Dave, you appear to be ' + parts[1] + '.</font><br />' + "\n");
+				return;
+			}
+
+			if (hoverCaller)  {
+				float_results(hoverCaller, out);
+				if (afterFunc) { afterFunc(out); }
+				return;
+			}
+$(tp.mainpane.document).find("#effdiv").remove(); if(!window.dontscroll || (window.dontscroll && dontscroll==0)) { window.scroll(0,0);}
+			var $eff = $(tp.mainpane.document).find('#effdiv');
+			if ($eff.length == 0) {
+				var d = tp.mainpane.document.createElement('DIV');
+				d.id = 'effdiv';
+				var b = tp.mainpane.document.body;
+				if ($('#content_').length > 0) {
+					b = $('#content_ div:first')[0];
+				}
+				b.insertBefore(d, b.firstChild);
+				$eff = $(d);
+			}
+			$eff.find('a[name="effdivtop"]').remove().end()
+				.prepend('<a name="effdivtop"></a><center>' + out + '</center>').css('display','block');
+			if (!window.dontscroll || (window.dontscroll && dontscroll==0)) {
+				tp.mainpane.document.location = tp.mainpane.document.location + "#effdivtop";
+			}
+			if (afterFunc) { afterFunc(out); }
+		}
+	});
+}
+</script><script>
+
+var currentkey = 49;
+$(document).ready(function () {
+	$('form').each(function () {
+		var form = this;
+		defaultBind(currentkey++, NONE, function () { form.submit(); });
+		return currentkey < 58;
+	});
+});
+
+</script>	<link rel="stylesheet" type="text/css" href="/images/styles.20230117d.css">
+<style type='text/css'>
+.faded {
+	zoom: 1;
+	filter: alpha(opacity=35);
+	opacity: 0.35;
+	-khtml-opacity: 0.35; 
+    -moz-opacity: 0.35;
+}
+</style>
+
+<link rel='stylesheet' type='text/css' href='/images/actionbar.6.css'><!--[if IE]><link rel='stylesheet' type='text/css' href='/images/actionbar.ie.4.css'><![endif]--><script language="Javascript" src="/basics.js"></script><link rel="stylesheet" href="/basics.1.css" /></head>
+
+<body><img src='/images/itemimages/blank.gif' id='dragged'><div id='debug'></div><div class=contextmenu id='skillmenu'></div><div class=contextmenu id='itemsmenu'></div><div id=topbar><center><table class=actionbar cellpadding=0 cellspacing=1><tbody><tr class=label><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr class=blueback><td><a href='choice.php?action=auto'><img src='/images/itemimages/plexpock.gif'></a></td><td class=spacer></td><td><img src='/images/itemimages/blank.gif' id='skills'></td><td class=spacer></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td><img src='/images/itemimages/blank.gif'></td><td class=spacer></td><td class=spacer></td><td><img src='/images/itemimages/blank.gif'></td></tr><tr class=label><td>auto</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></center></div><div class='content' id='content_'><div id='effdiv' style='display: none;'></div><div style='overflow: visible;'>
+<Center><table  width=95%  cellspacing=0 cellpadding=0><tr><td style="background-color: blue" align=center ><b style="color: white">Hell's Bell Choir</b></td></tr><tr><td style="padding: 5px; border: 1px solid blue;"><center><table><tr><td><style>
+#hb { position: relative; width: 500px; height: 340px; margin: 10px auto; -webkit-user-select: none; user-select: none; }
+#hbaltar { position: absolute; left: 0; bottom: 0; width: 500px; height: 200px; }
+.hbbell { position: absolute; bottom: 192px; margin: 0; padding: 0; background: none; border: 0; z-index: 1; cursor: pointer; transition: transform 0.6s ease; }
+.hbbell img { display: block; transform-origin: 50% 10%; }
+.hbbell.up { transform: translateY(-45px); }
+.hbbell.up img { animation: hbbob 3s ease-in-out infinite; }
+.hbbell.up.ring img { animation: hbring 0.8s ease-in-out; }
+.hbbell.shudder img { animation: hbshudder 0.3s linear; }
+@keyframes hbbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes hbring { 0% { transform: rotate(0); } 20% { transform: rotate(22deg); } 45% { transform: rotate(-18deg); } 70% { transform: rotate(10deg); } 100% { transform: rotate(0); } }
+@keyframes hbshudder { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 75% { transform: translateX(2px); } }
+@media (max-width: 540px) { #hb { zoom: 0.68; } }
+@media (prefers-reduced-motion: reduce) { .hbbell, .hbbell img { transition: none; animation: none !important; } }
+#hbsound { font-size: 0.8em; }
+.hbtw { position: absolute; z-index: 2; cursor: pointer; border-radius: 40%; background: transparent; }
+.hbtw:active { background: rgba(0, 0, 0, 0.5); }
+.hbtw:focus-visible { outline: 2px dashed #a00; }
+.hbtw.zap { animation: hbzap 0.5s ease-out; }
+@keyframes hbzap { 0% { background: rgba(0, 0, 0, 0.5); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .hbtw.zap { animation: none; } }
+</style>
+
+<center>
+<p>Adjust your Hell's Bell Choir to attract various corrupted cenobites and do other minor things.</p>
+
+<div id="hb" data-value="23" data-stuck="0">
+	<button type="button" class="hbbell" style="left: 24px" aria-label="bell 1"><img src="/images/otherimages/hellsbell1.png" width="34" height="77" alt="bell 1" /></button>
+	<button type="button" class="hbbell" style="left: 95px" aria-label="bell 2"><img src="/images/otherimages/hellsbell2.png" width="35" height="77" alt="bell 2" /></button>
+	<button type="button" class="hbbell" style="left: 165px" aria-label="bell 3"><img src="/images/otherimages/hellsbell3.png" width="32" height="75" alt="bell 3" /></button>
+	<button type="button" class="hbbell" style="left: 235px" aria-label="bell 4"><img src="/images/otherimages/hellsbell4.png" width="33" height="74" alt="bell 4" /></button>
+	<button type="button" class="hbbell" style="left: 307px" aria-label="bell 5"><img src="/images/otherimages/hellsbell5.png" width="30" height="71" alt="bell 5" /></button>
+	<button type="button" class="hbbell" style="left: 377px" aria-label="bell 6"><img src="/images/otherimages/hellsbell6.png" width="30" height="70" alt="bell 6" /></button>
+	<button type="button" class="hbbell" style="left: 446px" aria-label="bell 7"><img src="/images/otherimages/hellsbell7.png" width="27" height="71" alt="bell 7" /></button>
+<img id="hbaltar" src="/images/otherimages/hellsbellsaltar.png" width="500" height="200" alt="" />
+<div class="hbtw" role="button" tabindex="0" data-tw="1" data-dir="1" title="Twiddle the leftmost top altar bit" aria-label="Twiddle the leftmost top altar bit" style="left: 28px; top: 234px; width: 22px; height: 26px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="1" data-dir="-1" title="Twiddle the leftmost bottom altar bit" aria-label="Twiddle the leftmost bottom altar bit" style="left: 28px; top: 276px; width: 22px; height: 28px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="2" data-dir="1" title="Twiddle the top left eye of the altar" aria-label="Twiddle the top left eye of the altar" style="left: 60px; top: 216px; width: 34px; height: 22px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="2" data-dir="-1" title="Twiddle the bottom left eye of the altar" aria-label="Twiddle the bottom left eye of the altar" style="left: 60px; top: 297px; width: 34px; height: 22px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="3" data-dir="1" title="Twiddle the top altar bit beside the left pentagram" aria-label="Twiddle the top altar bit beside the left pentagram" style="left: 104px; top: 233px; width: 22px; height: 26px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="3" data-dir="-1" title="Twiddle the bottom altar bit beside the left pentagram" aria-label="Twiddle the bottom altar bit beside the left pentagram" style="left: 104px; top: 276px; width: 22px; height: 30px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="4" data-dir="1" title="Twiddle the top left pentagram in the middle of the altar" aria-label="Twiddle the top left pentagram in the middle of the altar" style="left: 188px; top: 212px; width: 36px; height: 30px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="4" data-dir="-1" title="Twiddle the bottom left pentagram in the middle of the altar" aria-label="Twiddle the bottom left pentagram in the middle of the altar" style="left: 188px; top: 296px; width: 36px; height: 32px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="6" data-dir="1" title="Twiddle the middle of the altar" aria-label="Twiddle the middle of the altar" style="left: 220px; top: 246px; width: 58px; height: 40px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="5" data-dir="1" title="Twiddle the top right pentagram in the middle of the altar" aria-label="Twiddle the top right pentagram in the middle of the altar" style="left: 278px; top: 212px; width: 36px; height: 30px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="5" data-dir="-1" title="Twiddle the bottom right pentagram in the middle of the altar" aria-label="Twiddle the bottom right pentagram in the middle of the altar" style="left: 278px; top: 296px; width: 36px; height: 32px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="7" data-dir="1" title="Twiddle the top altar bit beside the right pentagram" aria-label="Twiddle the top altar bit beside the right pentagram" style="left: 372px; top: 235px; width: 22px; height: 28px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="7" data-dir="-1" title="Twiddle the bottom altar bit beside the right pentagram" aria-label="Twiddle the bottom altar bit beside the right pentagram" style="left: 372px; top: 276px; width: 22px; height: 30px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="8" data-dir="1" title="Twiddle the top right eye of the altar" aria-label="Twiddle the top right eye of the altar" style="left: 402px; top: 216px; width: 34px; height: 22px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="8" data-dir="-1" title="Twiddle the bottom right eye of the altar" aria-label="Twiddle the bottom right eye of the altar" style="left: 402px; top: 297px; width: 34px; height: 22px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="9" data-dir="1" title="Twiddle the rightmost top altar bit" aria-label="Twiddle the rightmost top altar bit" style="left: 447px; top: 234px; width: 22px; height: 28px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="9" data-dir="-1" title="Twiddle the rightmost bottom altar bit" aria-label="Twiddle the rightmost bottom altar bit" style="left: 447px; top: 276px; width: 22px; height: 30px"></div>
+<div class="hbtw" role="button" tabindex="0" data-tw="0" data-dir="0" title="Twiddle the little eye under the middle of the altar" aria-label="Twiddle the little eye under the middle of the altar" style="left: 237px; top: 310px; width: 24px; height: 18px"></div>
+</div>
+
+<form method="post" action="choice.php">
+<input type="hidden" name="whichchoice" value="1643" />
+<input type="hidden" name="option" value="1" />
+<input type="hidden" name="pwd" value="3769da22c3e4ed1fdfaec40420372c1a" />
+<input type="hidden" name="bells" id="hbvalue" value="23" />
+<button type="submit" class="button" id="hbsave">Lock in anticipatory B&#9837; progressive</button>
+</form>
+<form method="post" action="choice.php" style="margin-top: 6px">
+<input type="hidden" name="whichchoice" value="1643" />
+<input type="hidden" name="option" value="1" />
+<input type="hidden" name="pwd" value="3769da22c3e4ed1fdfaec40420372c1a" />
+<input type="hidden" name="bells" value="0" />
+<input type="submit" class="button" id="hbsilence" value="Silence the Bells" />
+</form>
+<p><a href="choice.php?whichchoice=1643&option=2&pwd=3769da22c3e4ed1fdfaec40420372c1a">Leave</a>
+<p><a href="#" id="hbsound"></a>
+</center>
+
+<script>
+(function () {
+var HB = window.HB = {};
+HB.tuning = {"pitch":196,"notes":[0,1,3,5,6,8,10]};
+HB.names = ["silence","extra-sharp F","E&#9837; tremolo","gaudy E&#9837;","unsteady D&#9837;","D&#9837; bloated","muffled D&#9837;","anticipatory D&#9837;","veiny C","veiny extra-sharp C","veiny C tremolo","veiny gaudy C","veiny unsteady C","veiny C bloated","veiny muffled C","veiny anticipatory C","B&#9837; progressive","extra-sharp B&#9837; progressive","B&#9837; tremolo progressive","gaudy B&#9837; progressive","unsteady B&#9837; progressive","B&#9837; bloated progressive","muffled B&#9837; progressive","anticipatory B&#9837; progressive","graceful B&#9837;","graceful extra-sharp B&#9837;","graceful B&#9837; tremolo","graceful gaudy B&#9837;","graceful unsteady B&#9837;","graceful B&#9837; bloated","graceful muffled B&#9837;","graceful anticipatory B&#9837;","A&#9837; undiminished","extra-sharp A&#9837; undiminished","A&#9837; tremolo undiminished","gaudy A&#9837; undiminished","unsteady A&#9837; undiminished","A&#9837; bloated undiminished","muffled A&#9837; undiminished","anticipatory A&#9837; undiminished","A&#9837; blooded","extra-sharp A&#9837; blooded","A&#9837; tremolo blooded","gaudy A&#9837; blooded","unsteady A&#9837; blooded","A&#9837; bloated blooded","muffled A&#9837; blooded","anticipatory A&#9837; blooded","A&#9837; unnatural","extra-sharp A&#9837; unnatural","A&#9837; tremolo unnatural","gaudy A&#9837; unnatural","unsteady A&#9837; unnatural","A&#9837; bloated unnatural","muffled A&#9837; unnatural","anticipatory A&#9837; unnatural","polychromatic A&#9837;","polychromatic extra-sharp A&#9837;","polychromatic A&#9837; tremolo","polychromatic gaudy A&#9837;","polychromatic unsteady A&#9837;","polychromatic A&#9837; bloated","polychromatic muffled A&#9837;","polychromatic anticipatory A&#9837;","G miser","extra-sharp G miser","G tremolo miser","gaudy G miser","unsteady G miser","G bloated miser","muffled G miser","anticipatory G miser","sympathetic G","sympathetic extra-sharp G","sympathetic G tremolo","sympathetic gaudy G","sympathetic unsteady G","sympathetic G bloated","sympathetic muffled G","sympathetic anticipatory G","funereal G","funereal extra-sharp G","funereal G tremolo","funereal gaudy G","funereal unsteady G","funereal G bloated","funereal muffled G","funereal anticipatory G","G roasted","extra-sharp G roasted","G tremolo roasted","gaudy G roasted","unsteady G roasted","G bloated roasted","muffled G roasted","anticipatory G roasted","chilling G","chilling extra-sharp G","chilling G tremolo","chilling gaudy G","chilling unsteady G","chilling G bloated","chilling muffled G","chilling anticipatory G","haunting G","haunting extra-sharp G","haunting G tremolo","haunting gaudy G","haunting unsteady G","haunting G bloated","haunting muffled G","haunting anticipatory G","G revolting","extra-sharp G revolting","G tremolo revolting","gaudy G revolting","unsteady G revolting","G bloated revolting","muffled G revolting","anticipatory G revolting","irredeemable G","irredeemable extra-sharp G","irredeemable G tremolo","irredeemable gaudy G","irredeemable unsteady G","irredeemable G bloated","irredeemable muffled G","irredeemable anticipatory G"];	// chord name of each arrangement, 0-127
+HB.sequence = [34,30,42,26,26,39,17,29,31,24,33,29,28,24,6,37,32,10,33,16,8,2,35,21,15,22,2,30,33,28,24,19,8,4,10,22,20,30,33,20,18,9];	// arrangements the big eye steps through (misctext hellsbells_sequence)
+
+// ---- The knob.  Everything about how the bells sound and move; nothing here is mechanical, so edit freely. ----
+// A bell rings once when it's raised, and then every floating bell chimes together on one shared gong timer, struck
+// again before the last chime has died away, so the raised bells overlap into a chord.
+//   s.up: indexes (0-6, left to right) of the floating bells
+HB.configure = function (s) {
+	return {
+		pitch: HB.tuning.pitch,			// Hz of the lowest bell (the leftmost); the tuning lives in misccode
+		notes: HB.tuning.notes,		// hellsbells_chordname, so the chord names match what you hear
+		decay: 3.5,				// seconds for the main partial of one strike to die away
+		gong: 1.5,				// seconds between chimes of all the floating bells (less than decay, so the rings overlap)
+		volume: 0.12,
+		// [frequency ratio, loudness, decay multiplier]: hum, prime, tierce, quint, nominal, and some shimmer above
+		partials: [[0.5, 0.5, 1.6], [1, 0.8, 1], [1.2, 0.5, 0.8], [1.5, 0.3, 0.6], [2, 0.6, 0.5], [2.5, 0.2, 0.35], [3, 0.15, 0.3], [4.2, 0.1, 0.2]]
+	};
+};
+// The twiddles: clicking a bit of the altar nudges one setting a step up (top bit) or down (bottom bit), within
+// [min, max].  Twiddle 6, the big eye, instead sets the bells to the next arrangement in HB.sequence.  The
+// settings are kept in the browser (localStorage), so they're still there next time.
+HB.twiddles = {
+	1: {name: 'spread',  step: 0.06, min: -0.6, max: 0.6},	// seconds between the notes of a chime: 0 chord, + arpeggio up, - down
+	2: {name: 'shift',   step: 1,    min: -12,  max: 12},	// semitones, the whole choir up or down
+	3: {name: 'space',   step: 1,    min: -6,   max: 6},	// + reverb (a bigger, wetter hall), - muffled (lowpass, as if from inside a crypt)
+	4: {name: 'wave',    step: 1,    min: 0,    max: 3},	// oscillator: 0 sine, 1 triangle, 2 sawtooth, 3 square (HB.waves)
+	5: {name: 'clang',   step: 0.04, min: -0.2, max: 0.3},	// stretches (+) or squeezes (-) the partials: more clangy/metallic or more hollow
+	7: {name: 'tempo',   step: 1,    min: -6,   max: 6},	// + chimes come faster, - slower (each step 25% on the gong time)
+	8: {name: 'volume',  step: 1,    min: -8,   max: 6},	// each step 25% louder or quieter
+	9: {name: 'wobble',  step: 0.1,  min: 0,    max: 1}	// irregularity: 0 a steady rhythm, 1 each gap and note anywhere from none to double
+};
+HB.waves = ['sine', 'triangle', 'sawtooth', 'square'];
+// the knob's settings after the twiddles (t: the current twiddle values, by name)
+HB.apply = function (c, t) {
+	c.shift = t.shift;
+	c.spread = t.spread;
+	c.wave = HB.waves[t.wave] || 'sine';
+	c.clang = t.clang;
+	c.gong = c.gong * Math.pow(0.8, t.tempo);
+	c.volume = c.volume * Math.pow(1.25, t.volume);
+	c.wobble = t.wobble;
+	c.reverb = t.space > 0 ? t.space / 6 : 0;			// 0-1, how much of the hall you hear
+	c.muffle = t.space < 0 ? 16000 * Math.pow(0.5, -t.space) : 20000;	// lowpass cutoff, Hz
+	return c;
+};
+// ---- end of the knob ----
+
+
+var root = document.getElementById('hb');
+var bells = root.querySelectorAll('.hbbell');
+var stuck = root.getAttribute('data-stuck') == '1';
+var value = parseInt(root.getAttribute('data-value'), 10) || 0;
+var muted = false;
+try { muted = localStorage.getItem('hellsbells_mute') == '1'; } catch (e) {}
+var ctx = null, master = null, fx = null, lowpass = null, wet = null;
+var tw = {}, seqpos = -1;
+for (var tk in HB.twiddles) tw[HB.twiddles[tk].name] = 0;
+try {
+	var saved = JSON.parse(localStorage.getItem('hellsbells_twiddles') || '{}');
+	for (var sk in saved) if (sk in tw && typeof saved[sk] == 'number') tw[sk] = saved[sk];
+	if (typeof saved.seqpos == 'number') seqpos = saved.seqpos;
+} catch (e) {}
+
+function isup(i) { return (value & (64 >> i)) != 0; }
+function up() { var a = []; for (var i = 0; i < 7; i++) if (isup(i)) a.push(i); return a; }
+function cfg() { return HB.apply(HB.configure({up: up()}), tw); }
+
+function wiggle(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+function strike(i, delay) {
+	delay = delay || 0;
+	if (delay > 0) setTimeout(function () { wiggle(bells[i], 'ring'); }, 1000 * delay); else wiggle(bells[i], 'ring');
+	if (!ctx || document.hidden) return;
+	var c = cfg(), t = ctx.currentTime + delay, f = c.pitch * Math.pow(2, (c.notes[i] + c.shift) / 12);
+	var out = ctx.createGain();
+	out.gain.value = c.volume;
+	out.connect(fx);
+	for (var p = 0; p < c.partials.length; p++) {
+		var pr = c.partials[p], o = ctx.createOscillator(), g = ctx.createGain(), end = t + c.decay * pr[2];
+		o.type = c.wave;
+		o.frequency.value = f * Math.pow(pr[0], 1 + c.clang);
+		g.gain.setValueAtTime(0.0001, t);
+		g.gain.exponentialRampToValueAtTime(pr[1], t + 0.004);
+		g.gain.exponentialRampToValueAtTime(0.0001, end);
+		o.connect(g);
+		g.connect(out);
+		o.start(t);
+		o.stop(end + 0.05);
+	}
+}
+
+// the gong: every floating bell at once; a resting bell isn't struck and its last ring dies away
+var gongtimer = 0;
+function wob(c) { return c.wobble ? 1 + c.wobble * (Math.random() * 2 - 1) : 1; }	// 1, give or take the wobble
+function chime() {
+	var u = up(), c = cfg();
+	if (c.spread < 0) u.reverse();				// arpeggio downward: highest bell first
+	for (var k = 0; k < u.length; k++) strike(u[k], Math.abs(c.spread) * k * wob(c) + (c.wobble ? 0.15 * c.wobble * Math.random() : 0));
+}
+function gong() {
+	chime();
+	var c = cfg();
+	gongtimer = setTimeout(gong, 1000 * c.gong * wob(c));
+}
+function regong() { clearTimeout(gongtimer); gong(); }	// a twiddle: hear it now, and start the rhythm over
+
+function render() {
+	for (var i = 0; i < 7; i++) {
+		if (isup(i)) bells[i].classList.add('up'); else bells[i].classList.remove('up');
+	}
+	document.getElementById('hbvalue').value = value;
+	var save = document.getElementById('hbsave');
+	if (save) save.innerHTML = 'Lock in ' + HB.names[value];
+}
+
+function setfx() {
+	if (!ctx) return;
+	var c = cfg();
+	lowpass.frequency.setTargetAtTime(c.muffle, ctx.currentTime, 0.05);
+	wet.gain.setTargetAtTime(c.reverb * 0.8, ctx.currentTime, 0.05);
+}
+
+function savetw() {
+	var o = {}; for (var k in tw) o[k] = tw[k]; o.seqpos = seqpos;
+	try { localStorage.setItem('hellsbells_twiddles', JSON.stringify(o)); } catch (e) {}
+}
+
+function twiddle(el) {
+	unlock();
+	wiggle(el, 'zap');
+	var n = el.getAttribute('data-tw'), dir = parseInt(el.getAttribute('data-dir'), 10);
+	if (n == '0') {	// the little eye under the big one: every sound twiddle back to 0, where it started (the big eye's place in the sequence stays)
+		for (var tk in HB.twiddles) tw[HB.twiddles[tk].name] = 0;
+		setfx();
+	} else if (n == '6') {	// the big eye: the next arrangement in the sequence
+		if (!HB.sequence.length) return;
+		if (stuck) { for (var i = 0; i < 7; i++) wiggle(bells[i], 'shudder'); return; }
+		seqpos = (seqpos + 1) % HB.sequence.length;
+		value = HB.sequence[seqpos] & 127;
+		render();
+	} else {
+		var d = HB.twiddles[n];
+		if (!d) return;
+		tw[d.name] = Math.max(d.min, Math.min(d.max, Math.round((tw[d.name] + dir * d.step) * 1000) / 1000));
+		setfx();
+	}
+	savetw();
+	regong();
+}
+
+function soundlink() {
+	document.getElementById('hbsound').innerHTML = muted ? '(sound is off)' : (ctx ? '(sound is on)' : '(click anywhere to hear the bells)');
+}
+
+function unlock() {
+	if (ctx) { if (ctx.state == 'suspended' && !document.hidden) ctx.resume(); return; }
+	var AC = window.AudioContext || window.webkitAudioContext;
+	if (!AC) return;
+	ctx = new AC();
+	master = ctx.createGain();
+	master.gain.value = muted ? 0 : 1;
+	master.connect(ctx.destination);
+	// strikes -> fx -> lowpass (the muffle) -> master, plus lowpass -> a generated hall (convolver) -> wet -> master
+	fx = ctx.createGain();
+	lowpass = ctx.createBiquadFilter();
+	lowpass.type = 'lowpass';
+	lowpass.frequency.value = 20000;
+	fx.connect(lowpass);
+	lowpass.connect(master);
+	var hall = ctx.createConvolver(), len = Math.floor(ctx.sampleRate * 3), ir = ctx.createBuffer(2, len, ctx.sampleRate);
+	for (var ch = 0; ch < 2; ch++) { var d = ir.getChannelData(ch); for (var n = 0; n < len; n++) d[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / len, 3); }
+	hall.buffer = ir;
+	wet = ctx.createGain();
+	wet.gain.value = 0;
+	lowpass.connect(hall);
+	hall.connect(wet);
+	wet.connect(master);
+	setfx();
+	soundlink();
+}
+
+for (var b = 0; b < 7; b++) (function (i) {
+	bells[i].onclick = function (e) {
+		e.preventDefault();
+		unlock();
+		if (stuck) { wiggle(bells[i], 'shudder'); return; }
+		value ^= (64 >> i);
+		render();
+		if (isup(i)) strike(i);		// once, as it rises
+	};
+})(b);
+
+var tws = root.querySelectorAll('.hbtw');
+for (var w = 0; w < tws.length; w++) (function (el) {
+	el.onclick = function (e) { e.preventDefault(); twiddle(el); };
+	el.onkeydown = function (e) { if (e.key == 'Enter' || e.key == ' ') { e.preventDefault(); twiddle(el); } };
+})(tws[w]);
+
+document.getElementById('hbsound').onclick = function (e) {
+	e.preventDefault();
+	if (ctx) muted = !muted;
+	unlock();
+	if (master) master.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.1);
+	try { localStorage.setItem('hellsbells_mute', muted ? '1' : '0'); } catch (e2) {}
+	soundlink();
+};
+document.addEventListener('mousedown', unlock);
+document.addEventListener('touchstart', unlock);
+document.addEventListener('visibilitychange', function () {
+	if (!ctx) return;
+	if (document.hidden) ctx.suspend(); else ctx.resume();
+});
+
+render();
+soundlink();
+gongtimer = setTimeout(gong, 1000 * cfg().gong);
+})();
+</script>
+</td></tr></table></center></td></tr><tr><td height=4></td></tr></table><!--faaaaaaart--></div></div></body><script src="/ircm_extend.4.js"></script><script src="/onfocus.1.js"></script></html>
