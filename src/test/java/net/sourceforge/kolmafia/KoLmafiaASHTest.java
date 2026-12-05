@@ -1,13 +1,10 @@
 package net.sourceforge.kolmafia;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.sameInstance;
 
 import internal.helpers.Cleanups;
-import internal.helpers.RequestLoggerOutput;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
