@@ -4826,9 +4826,6 @@ public abstract class ChoiceControl {
   private static final Pattern MAYAM_SYMBOLS =
       Pattern.compile("<img data-pos=\"\\d\" class=\"(used)?\"? alt=\"([^\\s]+)\\s");
 
-  private static final Pattern HELLS_BELL_CHOIR_PATTERN =
-      Pattern.compile("<div id=\"hb\" data-value=\"(\\d+)\"");
-
   public static void parseMayamCalendar(final String text) {
     var symbolMatcher = MAYAM_SYMBOLS.matcher(text);
 
@@ -4844,12 +4841,6 @@ public abstract class ChoiceControl {
     }
 
     Preferences.setString("_mayamSymbolsUsed", String.join(",", used));
-  }
-
-  private static void setHellsBellChoirBells(final int bells) {
-    Preferences.setString(
-        "hellsBellChoirBells",
-        String.format("%7s", Integer.toBinaryString(bells)).replace(' ', '0'));
   }
 
   public static void postChoice2(final String urlString, final GenericRequest request) {
@@ -7023,7 +7014,7 @@ public abstract class ChoiceControl {
         // Hell's Bell Choir
         String bells = request.getFormField("bells");
         if (bells != null) {
-          setHellsBellChoirBells(StringUtilities.parseInt(bells));
+          HellsBellChoirManager.setBells(StringUtilities.parseInt(bells));
         }
       }
     }
@@ -9011,10 +9002,7 @@ public abstract class ChoiceControl {
 
       case 1643 -> {
         // Hell's Bell Choir
-        Matcher matcher = HELLS_BELL_CHOIR_PATTERN.matcher(text);
-        if (matcher.find()) {
-          setHellsBellChoirBells(StringUtilities.parseInt(matcher.group(1)));
-        }
+        HellsBellChoirManager.parseChoice(text);
       }
     }
   }
