@@ -122,7 +122,7 @@ public class CheckedItem extends AdventureResult {
       this.mallBuyable =
           this.potentialMallQuantity(
               acquisitionTarget, maxPrice, priceLevel, KoLCharacter.getAvailableMeat());
-      this.buyableFlag = this.mallBuyable > 0;
+      this.buyableFlag = this.mallBuyable > 0 && this.getCount() == 0;
     } else if (!KoLCharacter.isHardcore()
         && !InventoryManager.canUseStorage()
         && (!KoLCharacter.inLegacyOfLoathing() || InventoryManager.pullableInLoL(itemId))
@@ -162,7 +162,7 @@ public class CheckedItem extends AdventureResult {
         this.pullBuyable =
             this.potentialMallQuantity(
                 acquisitionTarget, maxPrice, priceLevel, KoLCharacter.getStorageMeat());
-        this.buyableFlag = this.pullBuyable > 0;
+        this.buyableFlag = this.pullBuyable > 0 && this.getCount() == 0;
       }
     }
 
@@ -245,7 +245,7 @@ public class CheckedItem extends AdventureResult {
       return;
     }
 
-    if (!this.buyableFlag) {
+    if (this.mallBuyable == 0 && this.pullBuyable == 0) {
       return;
     }
 

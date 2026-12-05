@@ -5328,6 +5328,33 @@ public class MaximizerTest {
       }
     }
 
+    @Test
+    void ownedTradeableAccessoryIsNotTreatedAsRequiringPurchase() {
+      int bowTie = ItemPool.get("polka-dot bow tie").getItemId();
+      int[] stored = {
+        ItemPool.get("batskin belt").getItemId(),
+        ItemPool.get("consolation ribbon").getItemId(),
+        ItemPool.get("Warehouse 23 bling").getItemId()
+      };
+      try (var _ =
+          new Cleanups(
+              withOverrideModifiers(ModifierType.ITEM, bowTie, "Item Drop: +100"),
+              withOverrideModifiers(ModifierType.ITEM, stored[0], "Item Drop: +100"),
+              withOverrideModifiers(ModifierType.ITEM, stored[1], "Item Drop: +100"),
+              withOverrideModifiers(ModifierType.ITEM, stored[2], "Item Drop: +100"),
+              withStats(10, 10, 10),
+              withItem(bowTie),
+              withItemInStorage(stored[0]),
+              withItemInStorage(stored[1]),
+              withItemInStorage(stored[2]),
+              withProperty("autoSatisfyWithMall", true),
+              withInteractivity(true))) {
+        maximizeAny("item drop, -tie");
+
+        assertThat(recommendedAccessorySlots(bowTie), is(1L));
+      }
+    }
+
     private static long recommendedAccessorySlots(int itemId) {
       return getBoosts().stream()
           .filter(boost -> SlotSet.ACCESSORY_SLOTS.contains(boost.getSlot()))
