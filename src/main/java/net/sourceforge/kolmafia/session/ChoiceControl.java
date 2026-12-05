@@ -7009,6 +7009,14 @@ public abstract class ChoiceControl {
           QuestDatabase.setQuestProgress(Quest.TRAPPER, "step5");
         }
       }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        String bells = request.getFormField("bells");
+        if (bells != null) {
+          HellsBellChoirManager.setBells(StringUtilities.parseInt(bells));
+        }
+      }
     }
   }
 
@@ -8990,6 +8998,11 @@ public abstract class ChoiceControl {
           int monsterId = Integer.parseInt(commentMatcher.group(1));
           Preferences.setInteger("lastBlueVsRedNCMonster", monsterId);
         }
+      }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        HellsBellChoirManager.parseChoice(text);
       }
     }
   }
