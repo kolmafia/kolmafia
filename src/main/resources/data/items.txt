@@ -12440,7 +12440,7 @@
 12411	Hellish bib	856942640	hellbib.gif	accessory	t,d	6
 12412	Hellish belt	249758912	hellbelt.gif	accessory	t,d	6
 12413	Hellish lip coil	367287949	hellcoil.gif	accessory	t,d	6
-12414
+12414	black sunglasses	291059952	hellglasses.gif	accessory		0
 12415
 12416
 12417
@@ -12479,7 +12479,7 @@
 12450
 12451
 12452	Cinnabite&trade;	952807074	cinnabite.gif	potion	t,d	6
-12453
+12453	black sunglasses case	128542701	blackglassescase.gif	usable	t	0
 12454
 12455	sublimated cocoa	442665159	coffeecup.gif	potion	t,d	0
 12456	cookie ashes	912099951	cookieash.gif	potion	t,d	0

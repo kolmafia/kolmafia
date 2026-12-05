@@ -5,12 +5,6 @@ import org.panteleyev.jpackage.ImageType
 import java.text.SimpleDateFormat
 import java.util.Date
 
-buildscript {
-  repositories {
-    mavenCentral()
-  }
-}
-
 plugins {
   application
   jacoco
@@ -28,11 +22,6 @@ plugins {
 
 checkstyle {
   toolVersion = "14.3.0"
-}
-
-repositories {
-  // Use Maven Central for resolving dependencies.
-  mavenCentral()
 }
 
 dependencies {
