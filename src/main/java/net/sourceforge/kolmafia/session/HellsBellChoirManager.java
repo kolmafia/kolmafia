@@ -5,15 +5,13 @@ import java.util.regex.Pattern;
 import net.sourceforge.kolmafia.preferences.Preferences;
 
 public class HellsBellChoirManager {
-  private static final int BELL_COUNT = 7;
-
   private static final Pattern CHOIR_PATTERN =
       Pattern.compile("<div id=\"hb\" data-value=\"(\\d+)\"");
 
   private static final Pattern CHAT_COMMAND_PATTERN =
       Pattern.compile("^/hellsbells(?:\\s+(\\S+))?\\s*$");
 
-  private static final Pattern BINARY_BELLS_PATTERN = Pattern.compile("[01]{" + BELL_COUNT + "}");
+  private static final Pattern BINARY_BELLS_PATTERN = Pattern.compile("[01]{7}");
 
   private static final Pattern DECIMAL_BELLS_PATTERN = Pattern.compile("\\d{1,3}");
 
@@ -57,7 +55,7 @@ public class HellsBellChoirManager {
       return;
     }
 
-    if (bells >= 0 && bells < (1 << BELL_COUNT)) {
+    if (bells >= 0 && bells < 128) {
       setBells(bells);
     }
   }
@@ -65,6 +63,6 @@ public class HellsBellChoirManager {
   public static void setBells(final int bells) {
     Preferences.setString(
         "hellsBellChoirBells",
-        String.format("%" + BELL_COUNT + "s", Integer.toBinaryString(bells)).replace(' ', '0'));
+        String.format("%7s", Integer.toBinaryString(bells)).replace(' ', '0'));
   }
 }
