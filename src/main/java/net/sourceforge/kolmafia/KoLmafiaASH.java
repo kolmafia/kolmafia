@@ -199,12 +199,10 @@ public abstract class KoLmafiaASH {
     }
 
     ScriptRuntime interpreter = null;
-    boolean dropped = false;
     if (!createInterpreter) {
       SoftReference<ScriptRuntime> cached = KoLmafiaASH.INTERPRETERS.get(toExecute);
       interpreter = cached == null ? null : cached.get();
-      dropped = interpreter == null;
-      createInterpreter = dropped;
+      createInterpreter = interpreter == null;
     }
 
     if (!createInterpreter) {
@@ -223,12 +221,6 @@ public abstract class KoLmafiaASH {
     }
 
     if (createInterpreter) {
-      if (dropped) {
-        RequestLogger.printLine(
-            "KoLmafia is low on memory, so it parses "
-                + toExecute.getName()
-                + " again. Scripts run slower until KoLmafia is given more memory (java -Xmx).");
-      }
       KoLmafiaASH.TIMESTAMPS.remove(toExecute);
       if (toExecute.getName().endsWith(".js")) {
         interpreter = new JavascriptRuntime(toExecute);

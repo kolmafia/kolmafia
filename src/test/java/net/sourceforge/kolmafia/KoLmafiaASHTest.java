@@ -1,7 +1,7 @@
 package net.sourceforge.kolmafia;
 
 import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.emptyString;
 import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.sameInstance;
@@ -42,7 +42,7 @@ class KoLmafiaASHTest {
       var second = KoLmafiaASH.getInterpreter(SCRIPT);
       var output = RequestLoggerOutput.stopStream();
 
-      assertThat(output, containsString("low on memory, so it parses KoLmafiaASHTest.ash again"));
+      assertThat(output, emptyString());
       assertThat(second, notNullValue());
       assertThat(second, not(sameInstance(first)));
       assertThat(KoLmafiaASH.getInterpreter(SCRIPT), sameInstance(second));
