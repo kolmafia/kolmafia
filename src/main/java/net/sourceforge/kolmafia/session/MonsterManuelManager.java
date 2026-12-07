@@ -93,26 +93,25 @@ public class MonsterManuelManager {
     // saved; perhaps there are additional factoids.
 
     // Detach the entry from the page text and store in entry map
-    String entry = text;
-    MonsterManuelManager.manuelEntries.put(id, entry);
+    MonsterManuelManager.manuelEntries.put(id, text);
 
     // Count the factoids and remember that, too.
-    int factoids = MonsterManuelManager.countFactoids(entry);
+    int factoids = MonsterManuelManager.countFactoids(text);
     MonsterManuelManager.manuelFactoidCounts.put(id, factoids);
 
     // Extract some fields from the entry
 
     // If we are looking at this entry for the first time, do some checks.
     if (old == null) {
-      String name = extractMonsterName(entry);
-      String image = extractMonsterImage(entry);
-      String attackString = extractMonsterAttack(entry);
-      String defenseString = extractMonsterDefense(entry);
-      String hpString = extractMonsterHP(entry);
-      String phylumString = extractMonsterPhylum(entry);
-      Element element = extractMonsterElement(entry);
-      String initiativeString = extractMonsterInitiative(entry);
-      String article = extractMonsterArticle(entry);
+      String name = extractMonsterName(text);
+      String image = extractMonsterImage(text);
+      String attackString = extractMonsterAttack(text);
+      String defenseString = extractMonsterDefense(text);
+      String hpString = extractMonsterHP(text);
+      String phylumString = extractMonsterPhylum(text);
+      Element element = extractMonsterElement(text);
+      String initiativeString = extractMonsterInitiative(text);
+      String article = extractMonsterArticle(text);
 
       if (monster == null) {
         // We don't know a monster with this ID. Add to monster ID map.
@@ -147,7 +146,7 @@ public class MonsterManuelManager {
 
       // Don't bother checking name for monsters with variable names
       if (!MonsterManuelManager.variableNamedMonsters.contains(id)
-          && !monster.getManuelName().equals(name)) {
+          && !equivalentNames(monster.getManuelName(), name)) {
         // We know this monster, but do not have the correct Manuel name
         RequestLogger.printLine(
             "Monster #"
@@ -288,6 +287,15 @@ public class MonsterManuelManager {
     return monster;
   }
 
+  private static boolean equivalentNames(String name1, String name2) {
+    if (name1.equals(name2)) return true;
+    if (StringUtilities.getEntityDecode(name1).equals(name2)) return true;
+    if (StringUtilities.getEntityEncode(name1).equals(name2)) return true;
+    if (StringUtilities.getEntityDecode(name2).equals(name1)) return true;
+    if (StringUtilities.getEntityEncode(name2).equals(name1)) return true;
+    return false;
+  }
+
   public static int parseInitiative(final String initiativeString) {
     return // Never wins initiative
     initiativeString.startsWith("Never")
@@ -331,7 +339,7 @@ public class MonsterManuelManager {
       attributeMap.put(Attribute.ED, element);
     }
     attributeMap.put(Attribute.PHYLUM, parsePhylum(phylum));
-    if (!article.equals("")) {
+    if (!article.isEmpty()) {
       attributeMap.put(Attribute.ARTICLE, article);
     }
 
@@ -533,7 +541,7 @@ public class MonsterManuelManager {
     List<String> list = new ArrayList<>();
 
     String text = MonsterManuelManager.getManuelText(id);
-    if (text == MonsterManuelManager.NO_FACTOIDS) {
+    if (text.equals(MonsterManuelManager.NO_FACTOIDS)) {
       return list;
     }
 
