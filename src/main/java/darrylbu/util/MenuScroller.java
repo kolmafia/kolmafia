@@ -21,7 +21,6 @@ import javax.swing.Timer;
 import javax.swing.UIManager;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
-import javax.swing.event.MenuKeyListener;
 import javax.swing.event.PopupMenuEvent;
 import javax.swing.event.PopupMenuListener;
 
@@ -435,18 +434,6 @@ public class MenuScroller {
                         menu.removeMouseWheelListener( mouseWheelListener );
                         menu = null;
                 }
-        }
-
-        /**
-         * Ensures that the <code>dispose</code> method of this MenuScroller is
-         * called when there are no more refrences to it.
-         *
-         * @exception  Throwable if an error occurs.
-         * @see MenuScroller#dispose()
-         */
-        @Override
-        public void finalize() throws Throwable {
-                dispose();
         }
 
         private int getWidestItemWidth()
