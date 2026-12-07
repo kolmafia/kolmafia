@@ -290,10 +290,7 @@ public class MonsterManuelManager {
   private static boolean equivalentNames(String name1, String name2) {
     if (name1.equals(name2)) return true;
     if (StringUtilities.getEntityDecode(name1).equals(name2)) return true;
-    if (StringUtilities.getEntityEncode(name1).equals(name2)) return true;
-    if (StringUtilities.getEntityDecode(name2).equals(name1)) return true;
-    if (StringUtilities.getEntityEncode(name2).equals(name1)) return true;
-    return false;
+    return StringUtilities.getEntityDecode(name2).equals(name1);
   }
 
   public static int parseInitiative(final String initiativeString) {
