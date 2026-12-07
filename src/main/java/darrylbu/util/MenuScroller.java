@@ -437,18 +437,6 @@ public class MenuScroller {
                 }
         }
 
-        /**
-         * Ensures that the <code>dispose</code> method of this MenuScroller is
-         * called when there are no more refrences to it.
-         *
-         * @exception  Throwable if an error occurs.
-         * @see MenuScroller#dispose()
-         */
-        @Override
-        public void finalize() throws Throwable {
-                dispose();
-        }
-
         private int getWidestItemWidth()
         {
                 return Arrays.stream( menuItems )
