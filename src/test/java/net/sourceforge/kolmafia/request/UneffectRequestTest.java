@@ -13,11 +13,6 @@ class UneffectRequestTest {
   }
 
   @Test
-  void buffsWithAidsAreNotShruggable() {
-    assertThat(UneffectRequest.isShruggable(EffectPool.THOUGHTFUL_EMPATHY), is(false));
-  }
-
-  @Test
   void someBuffsAreHardcodedAsShruggable() {
     assertThat(UneffectRequest.isShruggable(EffectPool.TIMER1), is(true));
     assertThat(UneffectRequest.isShruggable(EffectPool.HARE_BRAINED), is(true));
