@@ -9002,6 +9002,7 @@ public abstract class ChoiceControl {
 
       case 1643 -> {
         // Hell's Bell Choir
+        CampgroundRequest.setCurrentWorkshedItem(ItemPool.HELLS_BELL_CHOIR);
         HellsBellChoirManager.parseChoice(text);
       }
     }
