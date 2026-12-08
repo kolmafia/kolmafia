@@ -10318,6 +10318,7 @@ public abstract class ChoiceControl {
       case 1601: // Cup of 13s
       case 1637: // The Black Rose Garden
       case 1639: // The Blood Fountain
+      case 1643: // Hell's Bell Choir
         return true;
 
       default:
