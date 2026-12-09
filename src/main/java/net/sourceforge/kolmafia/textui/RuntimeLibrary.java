@@ -664,10 +664,10 @@ public abstract class RuntimeLibrary {
             namedParam("encoded", DataTypes.BOOLEAN_TYPE));
     functions.add(new LibraryFunction("make_url", DataTypes.STRING_TYPE, params));
 
-    params = List.of(namedParam("delay", DataTypes.INT_TYPE));
+    params = List.of(namedParam("delay", DataTypes.FLOAT_TYPE));
     functions.add(new LibraryFunction("wait", DataTypes.VOID_TYPE, params));
 
-    params = List.of(namedParam("delay", DataTypes.INT_TYPE));
+    params = List.of(namedParam("delay", DataTypes.FLOAT_TYPE));
     functions.add(new LibraryFunction("waitq", DataTypes.VOID_TYPE, params));
 
     params = List.of();
