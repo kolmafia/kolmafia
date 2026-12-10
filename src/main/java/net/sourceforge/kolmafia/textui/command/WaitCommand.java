@@ -6,7 +6,6 @@ import net.sourceforge.kolmafia.utilities.PauseObject;
 import net.sourceforge.kolmafia.utilities.StringUtilities;
 
 public class WaitCommand extends AbstractCommand {
-  // Waits are rounded up to a 20 ms step, which is also the shortest wait.
   private static final long WAIT_STEP_MS = 20;
   private static final double MAX_SECONDS = Integer.MAX_VALUE;
 
@@ -14,20 +13,23 @@ public class WaitCommand extends AbstractCommand {
     this.usage = " [<seconds>] - pause script execution (default 1.00 seconds).";
   }
 
-  /** How long to wait, in milliseconds. */
-  static long parseMillis(final String parameters) {
+  static long secondsToMilliseconds(final String parameters) {
     if (parameters == null || parameters.isBlank()) {
       return 1000;
     }
 
-    double seconds = Math.min(StringUtilities.parseDouble(parameters), MAX_SECONDS);
+    double seconds = StringUtilities.parseDouble(parameters);
+    if (seconds > MAX_SECONDS) {
+      return 1000;
+    }
+
     long steps = (long) Math.ceil(seconds * 1000 / WAIT_STEP_MS);
     return Math.max(1, steps) * WAIT_STEP_MS;
   }
 
   @Override
   public void run(final String cmd, final String parameters) {
-    long millis = parseMillis(parameters);
+    long millis = secondsToMilliseconds(parameters);
 
     if (cmd.equals("waitq")) {
       PauseObject pauser = new PauseObject();

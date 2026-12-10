@@ -19,29 +19,28 @@ public class WaitCommandTest extends AbstractCommandTestBase {
   }
 
   @Nested
-  class ParseMillis {
+  class SecondsToMilliseconds {
     @ParameterizedTest
-    @CsvSource(
-        delimiter = '|',
-        value = {
-          "''|1000",
-          "3|3000",
-          "0.5|500",
-          ".5|500",
-          "1.5|1500",
-          "2.75|2760",
-          "0.01|20",
-          "0|20",
-          "-5|20",
-          "abc|20",
-        })
+    @CsvSource({
+      "'', 1000",
+      "3, 3000",
+      "0.5, 500",
+      ".5, 500",
+      "1.5, 1500",
+      "2.75, 2760",
+      "0.01, 20",
+      "0, 20",
+      "-5, 20",
+      "abc, 20",
+      "3000000000, 1000",
+    })
     void roundsUpToTwentyMilliseconds(final String input, final long expected) {
-      assertThat(WaitCommand.parseMillis(input), equalTo(expected));
+      assertThat(WaitCommand.secondsToMilliseconds(input), equalTo(expected));
     }
 
     @Test
     void noArgumentWaitsOneSecond() {
-      assertThat(WaitCommand.parseMillis(null), equalTo(1000L));
+      assertThat(WaitCommand.secondsToMilliseconds(null), equalTo(1000L));
     }
   }
 

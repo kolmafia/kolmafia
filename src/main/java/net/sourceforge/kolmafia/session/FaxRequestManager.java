@@ -126,7 +126,7 @@ public class FaxRequestManager {
               botName + " recently delivered another fax. Retrying in one minute.";
           KoLmafia.updateDisplay(FaxRequestManager.statusMessage);
           KoLmafia.forceContinue();
-          StaticEntity.executeCountdown("Countdown: ", 60 * 1000L);
+          StaticEntity.executeCountdown("Countdown: ", 60_000L);
           continue;
         }
 
