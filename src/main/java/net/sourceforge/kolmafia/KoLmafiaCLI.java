@@ -683,6 +683,7 @@ public class KoLmafiaCLI {
     new HatterCommand().register("hatter");
     new HeapDumpCommand().register("jmap").register("heapdump");
     new HeistCommand().register("heist");
+    new HellsBellsCommand().register("hellsbells");
     new HermitCommand().register("hermit");
     new HorseryCommand().register("horsery");
     new HotTubCommand().register("hottub").register("soak");

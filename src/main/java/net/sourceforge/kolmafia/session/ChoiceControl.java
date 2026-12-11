@@ -7009,6 +7009,14 @@ public abstract class ChoiceControl {
           QuestDatabase.setQuestProgress(Quest.TRAPPER, "step5");
         }
       }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        String bells = request.getFormField("bells");
+        if (bells != null) {
+          HellsBellChoirManager.setBells(StringUtilities.parseInt(bells));
+        }
+      }
     }
   }
 
@@ -8991,6 +8999,12 @@ public abstract class ChoiceControl {
           Preferences.setInteger("lastBlueVsRedNCMonster", monsterId);
         }
       }
+
+      case 1643 -> {
+        // Hell's Bell Choir
+        CampgroundRequest.setCurrentWorkshedItem(ItemPool.HELLS_BELL_CHOIR);
+        HellsBellChoirManager.parseChoice(text);
+      }
     }
   }
 
@@ -10305,6 +10319,7 @@ public abstract class ChoiceControl {
       case 1601: // Cup of 13s
       case 1637: // The Black Rose Garden
       case 1639: // The Blood Fountain
+      case 1643: // Hell's Bell Choir
         return true;
 
       default:
