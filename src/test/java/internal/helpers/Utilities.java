@@ -1,8 +1,10 @@
 package internal.helpers;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+
 import net.sourceforge.kolmafia.KoLConstants;
 
 public class Utilities {
@@ -19,9 +21,11 @@ public class Utilities {
 
   public static void verboseDelete(File deleteMe) {
     String fileName = deleteMe.toString();
+    Path deleteMePath = Paths.get(deleteMe.getAbsolutePath());
     if (deleteMe.exists()) {
       try {
-        boolean deleted = deleteMe.delete();
+        Files.delete(deleteMePath);
+        boolean deleted = !deleteMe.exists();
         if (!deleted) {
           System.out.println(
               fileName
