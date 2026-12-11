@@ -430,6 +430,11 @@ public class ApiRequest extends GenericRequest {
 
       // The best place to parse our current graft status if we are a Zootomist
       parseZootomistGrafts(json);
+
+      var hellsBells = json.getString("hellsbells");
+      if (hellsBells != null) {
+        Preferences.setString("hellsBellChoirBells", hellsBells);
+      }
     } catch (JSONException e) {
       ApiRequest.reportParseError("status", json.toString(), e);
     } finally {

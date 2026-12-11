@@ -178,4 +178,13 @@ class ApiRequestTest {
       assertThat(ConcoctionDatabase.getPullsRemaining(), is(1));
     }
   }
+
+  @Test
+  void parsesHellsBells() {
+    try (var _ = withProperty("hellsBellChoirBells")) {
+      ApiRequest.parseStatus(json(html("request/test_api_status_hellsbells.json")));
+
+      assertThat(Preferences.getString("hellsBellChoirBells"), is("1000111"));
+    }
+  }
 }

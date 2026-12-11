@@ -16,6 +16,7 @@ import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.request.ChatRequest;
 import net.sourceforge.kolmafia.session.CommandQueueManager;
 import net.sourceforge.kolmafia.session.ContactManager;
+import net.sourceforge.kolmafia.session.HellsBellChoirManager;
 import net.sourceforge.kolmafia.utilities.StringUtilities;
 
 public class ChatSender {
@@ -210,6 +211,8 @@ public class ChatSender {
     if (graf == null) {
       return;
     }
+
+    HellsBellChoirManager.parseChatCommand(graf, responseText);
 
     if (graf.equals("/listen")) {
       ChatParser.parseChannelList(newMessages, responseText);
