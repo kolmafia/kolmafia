@@ -24,7 +24,7 @@ public class Utilities {
               + Files.exists(deleteMePath));
         }
       } catch (Exception e) {
-        System.out.println(fileName + " not deleted with exception " + e);
+        System.out.println(fileName + " not deleted with exception: \n" + e.getMessage());
       }
     }
   }
@@ -47,19 +47,13 @@ public class Utilities {
     verboseDelete(dest);
   }
 
-  public static void deleteChatAndContents() {
-    Path root = Paths.get(KoLConstants.ROOT_LOCATION + "/chats/");
-    try (var walker = Files.walk(root)) {
-      walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(System.out::println);
-    } catch (IOException e) {
-      System.out.println(
-        "Unexpected exception when walking " + root + " for deletions: " + e.getMessage());
-    }
+  public static void deleteDirectoryAndContents(String topLevel) {
+    Path root = Paths.get(KoLConstants.ROOT_LOCATION + topLevel);
     try (var walker = Files.walk(root)) {
       walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(Utilities::verboseDelete);
     } catch (IOException e) {
       System.out.println(
-        "Unexpected exception when walking " + root + " for deletions: " + e.getMessage());
+        "Unexpected exception when walking " + root + " for deletions: " + e.getCause());
     }
   }
 }
