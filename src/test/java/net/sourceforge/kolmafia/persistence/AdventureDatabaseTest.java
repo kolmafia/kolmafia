@@ -3,6 +3,7 @@ package net.sourceforge.kolmafia.persistence;
 import static internal.helpers.Player.withEffect;
 import static internal.helpers.Player.withProperty;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -14,6 +15,7 @@ import internal.helpers.Cleanups;
 import net.sourceforge.kolmafia.AdventureResult;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.KoLConstants;
+import net.sourceforge.kolmafia.MonsterData;
 import net.sourceforge.kolmafia.objectpool.AdventurePool;
 import net.sourceforge.kolmafia.objectpool.EffectPool;
 import net.sourceforge.kolmafia.preferences.Preferences;
@@ -198,6 +200,48 @@ public class AdventureDatabaseTest {
         // Enter a first rift again for the first time
         runRiftAdventure(ShadowRift.CITY, true);
       }
+    }
+  }
+
+  @Nested
+  class EncounterableMonsters {
+    private void assertMonsters(String area, String... monsters) {
+      assertThat(
+          AdventureDatabase.getEncounterableMonsters(area).stream()
+              .map(MonsterData::getName)
+              .toList(),
+          contains(monsters));
+    }
+
+    @Test
+    public void includesOddAndEvenMonsters() {
+      assertMonsters(
+          "The Fungus Plains", "Blooper", "Bullet Bill", "Buzzy Beetle", "Goomba", "Koopa Troopa");
+    }
+
+    @Test
+    public void excludesWeightZeroMonsters() {
+      assertMonsters("The Batrat and Ratbat Burrow", "batrat", "ratbat");
+    }
+
+    @Test
+    public void ignoresEncounterWeights() {
+      assertMonsters(
+          "The Bugbear Pen",
+          "angry bugbear",
+          "bugged bugbear",
+          "mad bugbears",
+          "revolting bugbear",
+          "revolving bugbear",
+          "annoying spooky gravy fairy");
+      assertMonsters(
+          "The Penultimate Fantasy Airship",
+          "Burly Sidekick",
+          "Irritating Series of Random Encounters",
+          "MagiMechTech MechaMech",
+          "Protagonist",
+          "Quiet Healer",
+          "Spunky Princess");
     }
   }
 }

@@ -110,7 +110,7 @@ public class LoginRequest extends GenericRequest {
     }
 
     if (this.responseText.contains("wait fifteen minutes")) {
-      StaticEntity.executeCountdown("Login reattempt in ", 15 * 60);
+      StaticEntity.executeCountdown("Login reattempt in ", 900_000L);
       this.run();
       return;
     }
@@ -126,7 +126,7 @@ public class LoginRequest extends GenericRequest {
 
     if (this.responseText.contains("wait a minute")
         || this.responseText.contains("wait a couple of minutes")) {
-      StaticEntity.executeCountdown("Login reattempt in ", 75);
+      StaticEntity.executeCountdown("Login reattempt in ", 75_000L);
       this.run();
       return;
     }

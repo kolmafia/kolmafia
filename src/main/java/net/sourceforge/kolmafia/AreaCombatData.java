@@ -64,6 +64,7 @@ public class AreaCombatData {
   // Parallel lists: monsters and encounter weighting
   private final List<MonsterData> monsters;
   private final List<MonsterData> superlikelyMonsters;
+  private final List<MonsterData> encounterableMonsters;
   private final Map<MonsterData, Integer> baseWeightings;
   private final Map<MonsterData, Integer> currentWeightings;
   private final Map<MonsterData, Integer> rejection;
@@ -83,6 +84,7 @@ public class AreaCombatData {
     this.zone = zone;
     this.monsters = new ArrayList<>();
     this.superlikelyMonsters = new ArrayList<>();
+    this.encounterableMonsters = new ArrayList<>();
     this.baseWeightings = new HashMap<>();
     this.currentWeightings = new HashMap<>();
     this.rejection = new HashMap<>();
@@ -287,6 +289,10 @@ public class AreaCombatData {
       return false;
     }
 
+    if (weighting > 0) {
+      this.encounterableMonsters.add(monster);
+    }
+
     if (EncounterManager.isSuperlikelyMonster(monster.getName())) {
       this.superlikelyMonsters.add(monster);
     } else {
@@ -332,6 +338,10 @@ public class AreaCombatData {
 
   public int getSuperlikelyMonsterCount() {
     return this.superlikelyMonsters.size();
+  }
+
+  public List<MonsterData> getEncounterableMonsters() {
+    return this.encounterableMonsters;
   }
 
   public int getAvailableMonsterCount() {

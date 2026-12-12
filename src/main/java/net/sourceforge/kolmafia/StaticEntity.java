@@ -274,10 +274,19 @@ public abstract class StaticEntity {
     }
   }
 
-  public static final boolean executeCountdown(final String message, final int seconds) {
+  public static final boolean executeCountdown(final String message, final long millis) {
     PauseObject pauser = new PauseObject();
 
     StringBuilder actualMessage = new StringBuilder(message);
+
+    int seconds = (int) (millis / 1000);
+    long fraction = millis % 1000;
+
+    // Wait out the part of a second first, then count down whole seconds.
+    if (fraction > 0 && KoLmafia.permitsContinue()) {
+      KoLmafia.updateDisplay(message + millis / 1000.0 + " seconds...");
+      pauser.pause(fraction);
+    }
 
     for (int i = seconds; i > 0 && KoLmafia.permitsContinue(); --i) {
       boolean shouldDisplay = false;
@@ -285,7 +294,7 @@ public abstract class StaticEntity {
       // If it's the first count, then it should definitely be shown
       // for the countdown.
 
-      if (i == seconds) {
+      if (i == seconds && fraction == 0) {
         shouldDisplay = true;
       } else if (i >= 1800) {
         shouldDisplay = i % 600 == 0;
