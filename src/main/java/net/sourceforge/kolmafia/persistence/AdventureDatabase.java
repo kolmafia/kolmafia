@@ -55,6 +55,7 @@ public class AdventureDatabase {
   private static final List<Adventure> adventureTable = new ArrayList<>();
 
   private static final Map<String, AreaCombatData> areaCombatData = new HashMap<>();
+  private static final Map<String, List<MonsterData>> rawCombatMonsters = new HashMap<>();
   private static final Map<String, KoLAdventure> adventureByURL = new HashMap<>();
   private static final Map<String, KoLAdventure> adventureByName = new HashMap<>();
   private static final Map<Integer, KoLAdventure> adventureById = new HashMap<>();
@@ -312,6 +313,7 @@ public class AdventureDatabase {
 
   public static final void refreshCombatsTable() {
     AdventureDatabase.areaCombatData.clear();
+    AdventureDatabase.rawCombatMonsters.clear();
 
     try (BufferedReader reader =
         FileUtilities.getVersionedReader("combats.txt", KoLConstants.COMBATS_VERSION)) {
@@ -351,6 +353,8 @@ public class AdventureDatabase {
           }
 
           AdventureDatabase.areaCombatData.put(area, combat);
+          AdventureDatabase.rawCombatMonsters.put(
+              area, List.copyOf(combat.getEncounterableMonsters()));
         }
       }
     } catch (IOException e) {
@@ -813,6 +817,10 @@ public class AdventureDatabase {
 
     // Get the combat data
     return AdventureDatabase.areaCombatData.get(area);
+  }
+
+  public static final List<MonsterData> getEncounterableMonsters(String area) {
+    return AdventureDatabase.rawCombatMonsters.getOrDefault(area, List.of());
   }
 
   public static final ArrayList<String> getAreasWithMonster(MonsterData monster) {

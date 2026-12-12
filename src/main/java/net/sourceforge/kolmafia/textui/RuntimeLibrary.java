@@ -209,6 +209,7 @@ import net.sourceforge.kolmafia.session.GoalManager;
 import net.sourceforge.kolmafia.session.GreyYouManager;
 import net.sourceforge.kolmafia.session.GuildUnlockManager;
 import net.sourceforge.kolmafia.session.HeistManager;
+import net.sourceforge.kolmafia.session.HellsBellChoirManager;
 import net.sourceforge.kolmafia.session.InventoryManager;
 import net.sourceforge.kolmafia.session.LocketManager;
 import net.sourceforge.kolmafia.session.MallPriceManager;
@@ -2992,6 +2993,17 @@ public abstract class RuntimeLibrary {
             "get_location_monsters",
             new AggregateType(DataTypes.BOOLEAN_TYPE, DataTypes.MONSTER_TYPE),
             params));
+
+    params = List.of(namedParam("location", DataTypes.LOCATION_TYPE));
+    functions.add(
+        new LibraryFunction("hells_bells_demon_replacement", DataTypes.MONSTER_TYPE, params));
+
+    params =
+        List.of(
+            namedParam("location", DataTypes.LOCATION_TYPE),
+            namedParam("binarystring", DataTypes.STRING_TYPE));
+    functions.add(
+        new LibraryFunction("hells_bells_demon_replacement", DataTypes.MONSTER_TYPE, params));
 
     params = List.of();
     functions.add(
@@ -10312,6 +10324,20 @@ public abstract class RuntimeLibrary {
     }
 
     return value;
+  }
+
+  public static Value hells_bells_demon_replacement(
+      ScriptRuntime controller, final Value location) {
+    return hells_bells_demon_replacement(
+        controller, location, new Value(Preferences.getString("hellsBellChoirBells")));
+  }
+
+  public static Value hells_bells_demon_replacement(
+      ScriptRuntime controller, final Value location, final Value binaryString) {
+    KoLAdventure adventure = (KoLAdventure) location.rawValue();
+    MonsterData monster =
+        HellsBellChoirManager.getDemonReplacement(adventure, binaryString.toString());
+    return DataTypes.makeMonsterValue(monster);
   }
 
   public static Value get_location_monsters(ScriptRuntime controller, final Value location) {
