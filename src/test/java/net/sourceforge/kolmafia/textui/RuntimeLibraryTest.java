@@ -3507,6 +3507,71 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
   }
 
   @Nested
+  class HellsBellsDemonReplacement {
+    @Test
+    void usesConfiguredBellsByDefault() {
+      String output = execute("hells_bells_demon_replacement($location[The Fungus Plains])");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: Buzzy Beetle"));
+    }
+
+    @Test
+    void explicitBellsOverrideConfiguredBells() {
+      var cleanups = new Cleanups(withProperty("hellsBellChoirBells", "0000000"));
+
+      try (cleanups) {
+        String output =
+            execute("hells_bells_demon_replacement($location[The Fungus Plains], \"0100\")");
+
+        assertContinueState();
+        assertThat(output, containsString("Returned: Blooper"));
+      }
+    }
+
+    @Test
+    void returnsNoneWhenLocationHasNoMonsters() {
+      String output = execute("hells_bells_demon_replacement($location[The Poker Room], \"0000\")");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: none"));
+    }
+
+    @ParameterizedTest(name = "{0}: {1} -> {2}")
+    @CsvSource({
+      "The Fungus Plains, 0000, Buzzy Beetle",
+      "The Fungus Plains, 0001, Koopa Troopa",
+      "The Fungus Plains, 0010, Goomba",
+      "The Fungus Plains, 0011, Bullet Bill",
+      "The Fungus Plains, 0100, Blooper",
+      "The Fungus Plains, 1000, Bullet Bill",
+      "The Fungus Plains, 1100, Goomba",
+      "The Batrat and Ratbat Burrow, 0000, batrat",
+      "The Batrat and Ratbat Burrow, 0001, ratbat",
+      "The Batrat and Ratbat Burrow, 0010, batrat",
+      "The Bugbear Pen, 0000, mad bugbears",
+      "The Bugbear Pen, 0001, revolting bugbear",
+      "The Bugbear Pen, 0010, bugged bugbear",
+      "The Bugbear Pen, 0011, annoying spooky gravy fairy",
+      "The Bugbear Pen, 0100, revolving bugbear",
+      "The Bugbear Pen, 0101, angry bugbear",
+      "The Penultimate Fantasy Airship, 0000, Burly Sidekick",
+      "The Penultimate Fantasy Airship, 0001, Quiet Healer",
+      "The Penultimate Fantasy Airship, 0010, Irritating Series of Random Encounters",
+      "The Penultimate Fantasy Airship, 0011, MagiMechTech MechaMech",
+      "The Penultimate Fantasy Airship, 0100, Spunky Princess",
+      "The Penultimate Fantasy Airship, 0101, Protagonist",
+    })
+    void matchesSpadingData(String location, String bells, String monster) {
+      String output =
+          execute("hells_bells_demon_replacement($location[" + location + "], \"" + bells + "\")");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: " + monster));
+    }
+  }
+
+  @Nested
   class UserInterfaceCalls {
     private final List<String> balloons = new ArrayList<>();
 
