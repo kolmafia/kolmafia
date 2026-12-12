@@ -9,9 +9,22 @@ import net.sourceforge.kolmafia.KoLConstants;
 
 public class Utilities {
 
-  public static void verboseDelete(Path path) {
-    File deleteMe = path.toFile();
-    verboseDelete(deleteMe);
+  public static void verboseDelete(Path deleteMePath) {
+    String fileName = deleteMePath.toString();
+    if (Files.exists(deleteMePath)) {
+      try {
+        Files.delete(deleteMePath);
+        boolean deleted = !Files.exists(deleteMePath);
+        if (!deleted) {
+          System.out.println(
+            fileName
+              + " not deleted but no exception thrown. Still exists? "
+              + Files.exists(deleteMePath));
+        }
+      } catch (Exception e) {
+        System.out.println(fileName + " not deleted with exception " + e);
+      }
+    }
   }
 
   public static void verboseDelete(String name) {
@@ -20,22 +33,8 @@ public class Utilities {
   }
 
   public static void verboseDelete(File deleteMe) {
-    String fileName = deleteMe.toString();
     Path deleteMePath = Paths.get(deleteMe.getAbsolutePath());
-    if (deleteMe.exists()) {
-      try {
-        Files.delete(deleteMePath);
-        boolean deleted = !deleteMe.exists();
-        if (!deleted) {
-          System.out.println(
-              fileName
-                  + " not deleted but no exception thrown. Still exists? "
-                  + deleteMe.exists());
-        }
-      } catch (Exception e) {
-        System.out.println(fileName + " not deleted with exception " + e);
-      }
-    }
+    verboseDelete(deleteMePath);
   }
 
   public static void deleteSerFiles(String username) {
