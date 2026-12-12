@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia.chat;
 
 import static internal.helpers.Player.withUserInterface;
+import static internal.helpers.Utilities.deleteChatAndContents;
 import static internal.helpers.Utilities.verboseDelete;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
@@ -48,7 +49,7 @@ class ChatManagerTest {
   @AfterEach
   void afterEach() {
     ChatManager.stopTriviaGame();
-    verboseDelete(KoLConstants.ROOT_LOCATION + "/chats/");
+    deleteChatAndContents();
   }
 
   @Test

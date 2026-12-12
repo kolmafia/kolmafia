@@ -1,9 +1,11 @@
 package internal.helpers;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 
 import net.sourceforge.kolmafia.KoLConstants;
 
@@ -43,5 +45,21 @@ public class Utilities {
     verboseDelete(dest);
     dest = Paths.get(KoLConstants.ROOT_LOCATION + "/data/" + part + "_turns.ser");
     verboseDelete(dest);
+  }
+
+  public static void deleteChatAndContents() {
+    Path root = Paths.get(KoLConstants.ROOT_LOCATION + "/chats/");
+    try (var walker = Files.walk(root)) {
+      walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(System.out::println);
+    } catch (IOException e) {
+      System.out.println(
+        "Unexpected exception when walking " + root + " for deletions: " + e.getMessage());
+    }
+    try (var walker = Files.walk(root)) {
+      walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(Utilities::verboseDelete);
+    } catch (IOException e) {
+      System.out.println(
+        "Unexpected exception when walking " + root + " for deletions: " + e.getMessage());
+    }
   }
 }
