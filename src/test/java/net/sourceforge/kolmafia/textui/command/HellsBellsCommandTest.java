@@ -25,6 +25,8 @@ import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.session.ChoiceManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 public class HellsBellsCommandTest extends AbstractCommandTestBase {
   public HellsBellsCommandTest() {
@@ -190,6 +192,78 @@ public class HellsBellsCommandTest extends AbstractCommandTestBase {
   }
 
   @Test
+  void clearsBothWithNone() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("none");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0000000"));
+      assertThat(output, containsString("Hell's Bells: 0000000 (No effect / No demon)"));
+      assertChoiceSubmission(builder, 0);
+    }
+  }
+
+  @Test
+  void clearsPassiveWithNoPassive() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("nopassive");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0000010"));
+      assertThat(output, containsString("Hell's Bells: 0000010 (No effect / vibrating demon)"));
+      assertChoiceSubmission(builder, 2);
+    }
+  }
+
+  @Test
+  void clearsDemonWithNoDemon() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("nodemon");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0111000"));
+      assertThat(output, containsString("Hell's Bells: 0111000 (Restore 5 HP/MP / No demon)"));
+      assertChoiceSubmission(builder, 56);
+    }
+  }
+
+  @Test
+  void clearsBothWithNoPassiveAndNoDemon() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("nopassive nodemon");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0000000"));
+      assertThat(output, containsString("Hell's Bells: 0000000 (No effect / No demon)"));
+      assertChoiceSubmission(builder, 0);
+    }
+  }
+
+  @Test
   void printsCurrentBellsWithNoArgumentsAndDoesNotSendRequests() {
     var builder = new FakeHttpClientBuilder();
 
@@ -250,14 +324,17 @@ public class HellsBellsCommandTest extends AbstractCommandTestBase {
     }
   }
 
-  @Test
-  void rejectsTwoPassives() {
+  @ParameterizedTest
+  @CsvSource({
+    "nopassive hpmp, Unknown Hell's Bell Choir demon: hpmp",
+    "vibrating nodemon, Unknown Hell's Bell Choir passive: vibrating"
+  })
+  void rejectsOptionsInWrongPosition(final String parameters, final String message) {
     try (var _ = new Cleanups(withWorkshedItem(ItemPool.HELLS_BELL_CHOIR))) {
-      String output = execute("meat hot");
+      String output = execute(parameters);
 
       assertErrorState();
-      assertThat(output, containsString("You can only specify one passive."));
-      assertThat(output, containsString("Usage: hellsbells"));
+      assertThat(output, containsString(message));
       assertThat("hellsBellChoirBells", isSetTo("0000000"));
     }
   }

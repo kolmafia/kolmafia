@@ -12,7 +12,7 @@ import net.sourceforge.kolmafia.session.ChoiceManager;
 
 public class HellsBellsCommand extends AbstractCommand {
   private enum Passive {
-    NONE("0000", "No effect"),
+    NONE("0000", "No effect", "nopassive"),
     MUSCLE("0001", "Muscle substats", "muscle", "mus", "veiny"),
     MYSTICALITY("0010", "Mysticality substats", "mysticality", "mys", "myst", "progressive"),
     MOXIE("0011", "Moxie substats", "moxie", "mox", "graceful"),
@@ -59,7 +59,7 @@ public class HellsBellsCommand extends AbstractCommand {
   }
 
   private enum Demon {
-    NONE("000", "No demon"),
+    NONE("000", "No demon", "nodemon"),
     KNIFE_FACED(
         "001", "knife-faced demon", "knife", "knifefaced", "knife-faced", "scaler", "sharp"),
     VIBRATING("010", "vibrating demon", "vibrating", "free", "tremolo"),
@@ -101,9 +101,9 @@ public class HellsBellsCommand extends AbstractCommand {
   public HellsBellsCommand() {
     this.usage =
         " [<passive>] [<demon>] - configure your Hell's Bell Choir\n"
-            + "Passives: none, muscle, mysticality, moxie, stats, hp, mp, hpmp, meat, familiar, physical, hot, cold, spooky, stench, sleaze\n"
-            + "Demons: none, knife, vibrating, collector, boozehound, abdominous, overdressed, attentive\n"
-            + "Use \"none none\" to clear both";
+            + "Passives: nopassive, muscle, mysticality, moxie, stats, hp, mp, hpmp, meat, familiar, physical, hot, cold, spooky, stench, sleaze\n"
+            + "Demons: nodemon, knife, vibrating, collector, boozehound, abdominous, overdressed, attentive\n"
+            + "'hellsbells none' silences the bells";
   }
 
   @Override
@@ -125,49 +125,32 @@ public class HellsBellsCommand extends AbstractCommand {
 
     Passive passive = null;
     Demon demon = null;
-    int noneCount = 0;
 
-    for (var arg : args) {
+    if (args.length == 1) {
+      String arg = args[0];
       if (arg.equalsIgnoreCase("none")) {
-        noneCount++;
-        continue;
+        passive = Passive.NONE;
+        demon = Demon.NONE;
+      } else {
+        passive = Passive.find(arg);
+        demon = Demon.find(arg);
+        if (passive == null && demon == null) {
+          KoLmafia.updateDisplay(MafiaState.ERROR, "Unknown Hell's Bell Choir option: " + arg);
+          printUsage();
+          return;
+        }
       }
-
-      Passive newPassive = Passive.find(arg);
-      Demon newDemon = Demon.find(arg);
-
-      if (newPassive == null && newDemon == null) {
-        KoLmafia.updateDisplay(MafiaState.ERROR, "Unknown Hell's Bell Choir option: " + arg);
+    } else if (args.length == 2) {
+      passive = args[0].equalsIgnoreCase("none") ? Passive.NONE : Passive.find(args[0]);
+      if (passive == null) {
+        KoLmafia.updateDisplay(MafiaState.ERROR, "Unknown Hell's Bell Choir passive: " + args[0]);
         printUsage();
         return;
       }
 
-      if (newPassive != null) {
-        if (passive != null) {
-          KoLmafia.updateDisplay(MafiaState.ERROR, "You can only specify one passive.");
-          printUsage();
-          return;
-        }
-        passive = newPassive;
-      }
-
-      if (newDemon != null) {
-        if (demon != null) {
-          KoLmafia.updateDisplay(MafiaState.ERROR, "You can only specify one demon.");
-          printUsage();
-          return;
-        }
-        demon = newDemon;
-      }
-    }
-
-    for (int i = 0; i < noneCount; i++) {
-      if (passive == null) {
-        passive = Passive.NONE;
-      } else if (demon == null) {
-        demon = Demon.NONE;
-      } else {
-        KoLmafia.updateDisplay(MafiaState.ERROR, "Too many Hell's Bell Choir options.");
+      demon = args[1].equalsIgnoreCase("none") ? Demon.NONE : Demon.find(args[1]);
+      if (demon == null) {
+        KoLmafia.updateDisplay(MafiaState.ERROR, "Unknown Hell's Bell Choir demon: " + args[1]);
         printUsage();
         return;
       }
