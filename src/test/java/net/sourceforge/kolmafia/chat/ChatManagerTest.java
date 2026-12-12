@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia.chat;
 
 import static internal.helpers.Player.withUserInterface;
+import static internal.helpers.Utilities.verboseDelete;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.java.dev.spellcast.utilities.LockableListModel;
 import net.sourceforge.kolmafia.KoLCharacter;
+import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.ui.UserInterface;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -46,6 +48,7 @@ class ChatManagerTest {
   @AfterEach
   void afterEach() {
     ChatManager.stopTriviaGame();
+    verboseDelete(KoLConstants.ROOT_LOCATION + "/chats/");
   }
 
   @Test
