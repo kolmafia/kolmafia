@@ -101,8 +101,9 @@ public class HellsBellsCommand extends AbstractCommand {
   public HellsBellsCommand() {
     this.usage =
         " [<passive>] [<demon>] - configure your Hell's Bell Choir\n"
-            + "Passives: muscle, mysticality, moxie, stats, hp, mp, hpmp, meat, familiar, physical, hot, cold, spooky, stench, sleaze\n"
-            + "Demons: knife, vibrating, collector, boozehound, abdominous, overdressed, attentive";
+            + "Passives: none, muscle, mysticality, moxie, stats, hp, mp, hpmp, meat, familiar, physical, hot, cold, spooky, stench, sleaze\n"
+            + "Demons: none, knife, vibrating, collector, boozehound, abdominous, overdressed, attentive\n"
+            + "Use \"none none\" to clear both";
   }
 
   @Override
@@ -124,8 +125,14 @@ public class HellsBellsCommand extends AbstractCommand {
 
     Passive passive = null;
     Demon demon = null;
+    int noneCount = 0;
 
     for (var arg : args) {
+      if (arg.equalsIgnoreCase("none")) {
+        noneCount++;
+        continue;
+      }
+
       Passive newPassive = Passive.find(arg);
       Demon newDemon = Demon.find(arg);
 
@@ -151,6 +158,18 @@ public class HellsBellsCommand extends AbstractCommand {
           return;
         }
         demon = newDemon;
+      }
+    }
+
+    for (int i = 0; i < noneCount; i++) {
+      if (passive == null) {
+        passive = Passive.NONE;
+      } else if (demon == null) {
+        demon = Demon.NONE;
+      } else {
+        KoLmafia.updateDisplay(MafiaState.ERROR, "Too many Hell's Bell Choir options.");
+        printUsage();
+        return;
       }
     }
 

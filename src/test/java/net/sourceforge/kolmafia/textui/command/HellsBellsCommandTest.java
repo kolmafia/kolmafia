@@ -136,6 +136,60 @@ public class HellsBellsCommandTest extends AbstractCommandTestBase {
   }
 
   @Test
+  void silencesBellsWithNoneNone() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("none none");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0000000"));
+      assertThat(output, containsString("Hell's Bells: 0000000 (No effect / No demon)"));
+      assertChoiceSubmission(builder, 0);
+    }
+  }
+
+  @Test
+  void setsPassiveToNoneWithDemon() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("none vibrating");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0000010"));
+      assertThat(output, containsString("Hell's Bells: 0000010 (No effect / vibrating demon)"));
+      assertChoiceSubmission(builder, 2);
+    }
+  }
+
+  @Test
+  void setsDemonToNoneWithPassive() {
+    var builder = withWorkshedChoice();
+
+    try (var _ =
+        new Cleanups(
+            withWorkshedItem(ItemPool.HELLS_BELL_CHOIR),
+            withProperty("hellsBellChoirBells", "0111010"),
+            withHttpClientBuilder(builder))) {
+      String output = execute("hpmp none");
+
+      assertContinueState();
+      assertThat("hellsBellChoirBells", isSetTo("0111000"));
+      assertThat(output, containsString("Hell's Bells: 0111000 (Restore 5 HP/MP / No demon)"));
+      assertChoiceSubmission(builder, 56);
+    }
+  }
+
+  @Test
   void printsCurrentBellsWithNoArgumentsAndDoesNotSendRequests() {
     var builder = new FakeHttpClientBuilder();
 
