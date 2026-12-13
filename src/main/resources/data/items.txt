@@ -12441,7 +12441,7 @@
 12412	Hellish belt	249758912	hellbelt.gif	accessory	t,d	6
 12413	Hellish lip coil	367287949	hellcoil.gif	accessory	t,d	6
 12414	black sunglasses	291059952	hellglasses.gif	accessory		0
-12415
+12415	Crimbonium pickaxe	202606721	hellpick.gif	none	t	0
 12416
 12417
 12418
