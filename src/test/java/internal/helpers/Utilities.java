@@ -24,7 +24,7 @@ public class Utilities {
               + Files.exists(deleteMePath));
         }
       } catch (Exception e) {
-        System.out.println(fileName + " not deleted with exception: \n" + e.getMessage());
+        System.out.println(fileName + " not deleted with cause: \n" + e.getCause());
       }
     }
   }
@@ -50,8 +50,8 @@ public class Utilities {
   public static void deleteDirectoryAndContents(String topLevel) {
     Path root = Paths.get(KoLConstants.ROOT_LOCATION + topLevel);
     try (var walker = Files.walk(root)) {
-      walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(Utilities::verboseDelete);
-    } catch (IOException e) {
+      walker.sorted(Comparator.reverseOrder()).forEach(Utilities::verboseDelete);
+    } catch (Exception e) {
       System.out.println(
         "Unexpected exception when walking " + root + " for deletions: " + e.getCause());
     }

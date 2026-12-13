@@ -47,6 +47,7 @@ class ChatManagerTest {
   @AfterEach
   void afterEach() {
     ChatManager.stopTriviaGame();
+    ChatManager.dispose();
     deleteDirectoryAndContents("/chats/");
   }
 
@@ -89,8 +90,9 @@ class ChatManagerTest {
   void filesAPrivateMessageToMeUnderItsSender(final String recipient) {
     try (var _ = withImmediateUserInterface()) {
       ChatManager.processMessage(new ChatMessage("Other Player", recipient, recipient, false));
-
-      assertThat(ChatManager.getBuffer("other player").getContent(), containsString(recipient));
+      ChatBuffer closeMe = ChatManager.getBuffer("other player");
+      assertThat(closeMe.getContent(), containsString(recipient));
+      closeMe.dispose();
     }
   }
 
