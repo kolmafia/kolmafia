@@ -2,6 +2,7 @@ package internal.extensions;
 
 import static internal.extensions.CheckNested.isNested;
 
+import internal.helpers.Utilities;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -24,6 +25,7 @@ import net.sourceforge.kolmafia.request.StandardRequest;
 import net.sourceforge.kolmafia.session.ChoiceManager;
 import net.sourceforge.kolmafia.session.LimitMode;
 import net.sourceforge.kolmafia.textui.command.AbstractCommand;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
@@ -32,7 +34,7 @@ public class ClearSharedStateBefore implements BeforeAllCallback {
   // Prevents leakage of shared state across test classes.
 
   @Override
-  public void beforeAll(ExtensionContext context) {
+  public void beforeAll(@NonNull ExtensionContext context) {
     if (isNested(context)) return;
     restoreUserStateToNoUser();
     restoreOtherStates();
@@ -83,7 +85,10 @@ public class ClearSharedStateBefore implements BeforeAllCallback {
         if (!keepersList.contains(content) && !(content.toLowerCase().startsWith("debug"))) {
           Path pathToBeDeleted = new File(root, content).toPath();
           try (var walker = Files.walk(pathToBeDeleted)) {
-            walker.sorted(Comparator.reverseOrder()).map(Path::toFile).forEach(File::delete);
+            walker
+                .sorted(Comparator.reverseOrder())
+                .map(Path::toFile)
+                .forEach(Utilities::verboseDelete);
           } catch (IOException e) {
             System.out.println(
                 "Unexpected exception when walking root/ for deletions: " + e.getMessage());

@@ -8,6 +8,7 @@ import static internal.helpers.Player.withItem;
 import static internal.helpers.Player.withPath;
 import static internal.helpers.Player.withProperty;
 import static internal.helpers.Player.withRestricted;
+import static internal.helpers.Utilities.deleteDirectoryAndContents;
 import static internal.matchers.Preference.isSetTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
@@ -23,6 +24,7 @@ import java.util.Map;
 import net.sourceforge.kolmafia.AscensionPath.Path;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.KoLmafia;
+import net.sourceforge.kolmafia.chat.ChatBuffer;
 import net.sourceforge.kolmafia.chat.ChatManager;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.persistence.FaxBotDatabase;
@@ -51,6 +53,9 @@ class FaxRequestManagerTest {
   @AfterAll
   static void afterAll() {
     globalCleanup.close();
+    ChatBuffer closeMe = ChatManager.getBuffer("easyfax");
+    closeMe.dispose();
+    deleteDirectoryAndContents("/chats/");
   }
 
   private static Monster easyfaxMonster(final String name) {

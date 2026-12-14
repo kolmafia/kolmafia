@@ -65,7 +65,7 @@ class ChatManagerTest {
     }
 
     assertThat(ui.calls.size(), is(1));
-    assertThat(ui.calls.get(0), startsWith("Contestants for [trivia"));
+    assertThat(ui.calls.getFirst(), startsWith("Contestants for [trivia"));
   }
 
   @Test
