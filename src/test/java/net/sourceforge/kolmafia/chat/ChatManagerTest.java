@@ -15,6 +15,7 @@ import java.util.List;
 import net.java.dev.spellcast.utilities.LockableListModel;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.ui.UserInterface;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,6 +49,10 @@ class ChatManagerTest {
   void afterEach() {
     ChatManager.stopTriviaGame();
     ChatManager.dispose();
+  }
+
+  @AfterAll
+  static void afterAll() {
     deleteDirectoryAndContents("/chats/");
   }
 
@@ -98,6 +103,7 @@ class ChatManagerTest {
 
   @Test
   void filesAPrivateMessageToAPlayerWithASimilarNameUnderThatPlayer() {
+    ChatBuffer closeMe;
     try (var _ = withImmediateUserInterface()) {
       ChatManager.processMessage(
           new ChatMessage(TESTUSERNAME, TESTUSERNAME + "s", "to similar name", false));
@@ -105,9 +111,13 @@ class ChatManagerTest {
       assertThat(
           ChatManager.getBuffer("chatmanagertest users").getContent(),
           containsString("to similar name"));
+      closeMe = ChatManager.getBuffer("chatmanagertest users");
+      closeMe.dispose();
       assertThat(
           ChatManager.getBuffer("other player").getContent(),
           not(containsString("to similar name")));
+      closeMe = ChatManager.getBuffer("other player");
+      closeMe.dispose();
     }
   }
 }

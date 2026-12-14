@@ -6,26 +6,16 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Comparator;
-
 import net.sourceforge.kolmafia.KoLConstants;
 
 public class Utilities {
 
   public static void verboseDelete(Path deleteMePath) {
     String fileName = deleteMePath.toString();
-    if (Files.exists(deleteMePath)) {
-      try {
-        Files.delete(deleteMePath);
-        boolean deleted = !Files.exists(deleteMePath);
-        if (!deleted) {
-          System.out.println(
-            fileName
-              + " not deleted but no exception thrown. Still exists? "
-              + Files.exists(deleteMePath));
-        }
-      } catch (Exception e) {
-        System.out.println(fileName + " not deleted with cause: \n" + e.getCause());
-      }
+    try {
+      Files.deleteIfExists(deleteMePath);
+    } catch (IOException e) {
+      System.out.println(fileName + " not deleted, exception thrown: " + e);
     }
   }
 
@@ -51,9 +41,8 @@ public class Utilities {
     Path root = Paths.get(KoLConstants.ROOT_LOCATION + topLevel);
     try (var walker = Files.walk(root)) {
       walker.sorted(Comparator.reverseOrder()).forEach(Utilities::verboseDelete);
-    } catch (Exception e) {
-      System.out.println(
-        "Unexpected exception when walking " + root + " for deletions: " + e.getCause());
+    } catch (IOException e) {
+      System.out.println("Exception walking " + root + " " + e);
     }
   }
 }
