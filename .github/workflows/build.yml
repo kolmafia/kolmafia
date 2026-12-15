@@ -15,8 +15,11 @@ jobs:
   bin:
     if: github.repository == 'kolmafia/kolmafia'
     name: Build Binaries
+    outputs:
+      any_artifact: ${{ steps.upload.outcome == 'success' && 'true' || '' }}
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     steps:
@@ -40,6 +43,7 @@ jobs:
           ./gradlew --no-daemon jpackage
 
       - name: Upload binaries
+        id: upload
         uses: actions/upload-artifact@v7
         with:
           name: releases-${{ matrix.os }}
@@ -51,6 +55,8 @@ jobs:
   jar:
     if: github.repository == 'kolmafia/kolmafia'
     name: Build Release
+    outputs:
+      artifact: ${{ steps.upload.outcome == 'success' && 'true' || '' }}
     runs-on: ubuntu-latest
 
     steps:
@@ -72,6 +78,7 @@ jobs:
         run: ./gradlew --no-daemon shadowJar
 
       - name: Upload files
+        id: upload
         uses: actions/upload-artifact@v7
         with:
           name: dist
@@ -79,7 +86,12 @@ jobs:
 
   release:
     needs: [bin, jar]
-    if: github.repository == 'kolmafia/kolmafia'
+    if: >-
+      ${{
+        !cancelled() &&
+        github.repository == 'kolmafia/kolmafia' &&
+        (needs.bin.outputs.any_artifact == 'true' || needs.jar.outputs.artifact == 'true')
+      }}
     name: Publish Artifacts
     runs-on: ubuntu-latest
     steps:
@@ -108,6 +120,7 @@ jobs:
           target_commitish: ${{ github.sha }}
           name: ${{ env.KOLMAFIA_VERSION }}
           generate_release_notes: true
+          fail_on_unmatched_files: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
