@@ -12534,7 +12534,7 @@
 12505
 12506
 12507	Grimoire of Wrath	738117821	grimoire4.gif	usable	t	0
-12508
+12508	Grimoire of Wrath (used)	825845909	grimoire4.gif	usable		0
 12509
 12510
 12511
