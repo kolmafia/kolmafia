@@ -352,6 +352,18 @@ public class RelayRequest extends PasswordHashRequest {
   }
 
   @Override
+  protected boolean handleRawResponse(final byte[] body) {
+    var contentType = this.response.headers().firstValue("Content-Type").orElse("");
+    if (!contentType.startsWith("application/octet-stream")) {
+      return false;
+    }
+
+    this.rawByteBuffer = body;
+    this.responseText = "";
+    return true;
+  }
+
+  @Override
   public void formatResponse() {
     this.statusLine = "HTTP/1.1 200 OK";
     String path = this.getBasePath();
