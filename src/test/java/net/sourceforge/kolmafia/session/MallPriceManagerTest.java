@@ -1,14 +1,18 @@
 package net.sourceforge.kolmafia.session;
 
 import static internal.helpers.Networking.assertPostRequest;
+import static internal.helpers.Networking.getPostRequestBody;
 import static internal.helpers.Networking.html;
 import static internal.helpers.Player.withDay;
 import static internal.helpers.Player.withHttpClientBuilder;
 import static internal.helpers.Player.withMeat;
 import static internal.helpers.Player.withNextResponse;
 import static internal.helpers.Player.withProperty;
+import static internal.helpers.Player.withoutItem;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasSize;
+import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -22,6 +26,7 @@ import static org.mockito.Mockito.mockStatic;
 
 import internal.helpers.Cleanups;
 import internal.network.FakeHttpClientBuilder;
+import internal.network.FakeHttpResponse;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.Month;
@@ -46,6 +51,8 @@ import net.sourceforge.kolmafia.request.GenericRequest;
 import net.sourceforge.kolmafia.request.MallPurchaseRequest;
 import net.sourceforge.kolmafia.request.MallSearchRequest;
 import net.sourceforge.kolmafia.request.PurchaseRequest;
+import net.sourceforge.kolmafia.request.TransferItemRequest;
+import net.sourceforge.kolmafia.textui.command.BuyCommand;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -53,6 +60,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.Mockito;
 
@@ -621,17 +629,7 @@ public class MallPriceManagerTest {
   }
 
   @Test
-  public void savedSearchMustCoverOrderWithinStoreLimits() {
-    int itemId = ItemPool.BOTTLE_OF_WINE;
-    var results = List.of(makeMallItem(itemId, 19, 100, 2), makeMallItem(itemId, 7, 104));
-    MallPriceManager.saveMallSearch(itemId, results);
-
-    assertThat(MallPriceManager.getSavedSearch(itemId, 9), equalTo(results));
-    assertThat(MallPriceManager.getSavedSearch(itemId, 10), nullValue());
-  }
-
-  @Test
-  public void savedSearchUsesRemainingStockAfterPurchase() {
+  public void savedSearchCapsTheLimitAtRemainingStock() {
     int itemId = ItemPool.BOTTLE_OF_WINE;
     var store = makeMallItem(itemId, 7, 104);
     MallPriceManager.saveMallSearch(itemId, List.of(store));
@@ -965,19 +963,103 @@ public class MallPriceManagerTest {
       }
     }
 
-    @Test
-    public void countsOnlyRemainingDailyAllowance() {
+    @ParameterizedTest
+    @CsvSource({"19,3,1,2", "19,2,2,0", "19,2,3,0", "2,5,2,2", "7,0,3,7"})
+    public void countsOnlyRemainingDailyAllowance(int stock, int limit, int bought, int expected) {
+      int itemId = ItemPool.BOTTLE_OF_WINE;
       parseMallPrices(
           5,
           """
-          {"id":5990,"stores":[
-            {"id":1234,"price":100,"quantity":19,"limit":3,"bought":1}
+          {"id":%d,"stores":[
+            {"id":1234,"price":100,"quantity":%d,"limit":%d,"bought":%d}
           ]}
-          """);
+          """
+              .formatted(itemId, stock, limit, bought));
 
+      var results = MallPriceManager.getSavedSearch(itemId, expected);
+      assertThat(results, hasSize(expected == 0 ? 0 : 1));
+      if (expected > 0) {
+        assertThat(results.getFirst().getLimit(), equalTo(expected));
+      }
+      assertThat(MallPriceManager.getSavedSearch(itemId, expected + 1), nullValue());
+    }
+
+    @Test
+    public void fifthCheapestPriceAccountsForEarlierPurchases() {
       int itemId = ItemPool.BOTTLE_OF_WINE;
-      assertThat(MallPriceManager.getSavedSearch(itemId, 2).getFirst().getLimit(), equalTo(2));
-      assertThat(MallPriceManager.getSavedSearch(itemId, 3), nullValue());
+      parseMallPrices(
+          5,
+          """
+          {"id":%d,"stores":[
+            {"id":101,"price":100,"quantity":19,"limit":5,"bought":1},
+            {"id":102,"price":104,"quantity":10,"limit":0,"bought":0}
+          ]}
+          """
+              .formatted(itemId));
+
+      assertThat(MallPriceManager.getMallPrice(itemId), equalTo(104L));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {9, 10})
+    public void buySearchesOnlyWhenCachedStoresCannotFillOrder(int wanted) {
+      var builder = new FakeHttpClientBuilder();
+      int itemId = ItemPool.BOTTLE_OF_WINE;
+      try (var _ =
+          new Cleanups(withHttpClientBuilder(builder), withoutItem(itemId), withMeat(2000))) {
+        // The five cheapest stores have 26 bottles, but can only sell us nine.
+        parseMallPrices(
+            5,
+            """
+            {"id":%d,"stores":[
+              {"id":101,"price":100,"quantity":19,"limit":2,"bought":0},
+              {"id":102,"price":100,"quantity":2,"limit":0,"bought":0},
+              {"id":103,"price":104,"quantity":1,"limit":0,"bought":0},
+              {"id":104,"price":104,"quantity":2,"limit":0,"bought":0},
+              {"id":105,"price":104,"quantity":2,"limit":0,"bought":0}
+            ]}
+            """
+                .formatted(itemId));
+
+        builder.client.setResponseFunc(
+            request -> {
+              if (request.uri().getPath().equals("/mall.php")) {
+                return new FakeHttpResponse<>(html("request/test_mall_search_bottle_of_wine.html"));
+              }
+              assertThat(request.uri().getPath(), equalTo("/mallstore.php"));
+              var body = getPostRequestBody(request);
+              int shop = MallPurchaseRequest.getStoreId(body);
+              int count =
+                  GenericRequest.getNumericField(body, TransferItemRequest.QUANTITY_PATTERN);
+              assertThat(count, lessThanOrEqualTo(shop == 103 ? 1 : 2));
+              return new FakeHttpResponse<>(
+                  """
+              <table><tr><td><table class="item" rel="id=%d&n=%d"><tr><td>
+              <img onclick="descitem(931805669)"></td><td>You acquire %s</td></tr></table>
+              You spent %d Meat.</td></tr></table>
+              """
+                      .formatted(
+                          itemId,
+                          count,
+                          count == 1
+                              ? "an item: <b>bottle of wine</b>"
+                              : "<b>2 bottles of wine</b>",
+                          count * (shop <= 102 ? 100 : 104)));
+            });
+
+        BuyCommand.buy(wanted + " bottle of wine @ 104");
+
+        assertThat(InventoryManager.getCount(itemId), equalTo(wanted));
+        var requests = builder.client.getRequests();
+        assertThat(
+            requests.stream().filter(r -> r.uri().getPath().equals("/mall.php")).count(),
+            equalTo(wanted == 10 ? 1L : 0L));
+        assertThat(
+            requests.stream()
+                .filter(r -> r.uri().getPath().equals("/mallstore.php"))
+                .anyMatch(r -> MallPurchaseRequest.getStoreId(getPostRequestBody(r)) == 106),
+            equalTo(wanted == 10));
+      }
     }
 
     @Test
