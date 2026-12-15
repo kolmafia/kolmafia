@@ -200,4 +200,26 @@ class StationaryButtonDecoratorTest {
       }
     }
   }
+
+  @Nested
+  class ServerCombatBar {
+    @Test
+    void builtCombatBarHidesItselfInsideAnIframe() {
+      var html = html("request/test_choice_use_the_force.html");
+      var cleanups =
+          new Cleanups(withProperty("serverAddsCustomCombat", true), withChoice(1387, html));
+
+      try (cleanups) {
+        var buffer = new StringBuffer(html);
+        StationaryButtonDecorator.decorate("choice.php?whichchoice=1387", buffer);
+        var doc = Jsoup.parse(buffer.toString());
+
+        assertThat(doc.select("#topbar").size(), is(1));
+        var script = doc.body().child(0);
+        assertThat(script.tagName(), is("script"));
+        assertThat(script.data(), containsString("window.frameElement"));
+        assertThat(script.data(), containsString("#topbar"));
+      }
+    }
+  }
 }

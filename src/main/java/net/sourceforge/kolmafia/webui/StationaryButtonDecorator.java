@@ -220,6 +220,13 @@ public class StationaryButtonDecorator {
             urlString.startsWith("choice.php")
                 && buffer.indexOf("choice.php", buffer.indexOf("<body>") + 1) != -1;
 
+        // A page shown in an iframe, such as a point-of-interest popup, has no room for the bar
+        CAB.append("<script>if (window.frameElement && window.frameElement.tagName == 'IFRAME') {");
+        CAB.append(" var style = document.createElement('style');");
+        CAB.append(" style.textContent = '#topbar { display: none }");
+        CAB.append(" #content_ { position: static; top: 0; height: auto; overflow: visible }';");
+        CAB.append(" document.head.appendChild(style); }</script>");
+
         CAB.append("<img src='");
         CAB.append(KoLmafia.imageServerPath());
         CAB.append("itemimages/blank.gif' id='dragged'>");
