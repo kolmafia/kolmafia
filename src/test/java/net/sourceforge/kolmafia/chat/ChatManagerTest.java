@@ -93,31 +93,29 @@ class ChatManagerTest {
   @ParameterizedTest
   @ValueSource(strings = {TESTUSERNAME, "ChatManagerTest_User"})
   void filesAPrivateMessageToMeUnderItsSender(final String recipient) {
-    try (var _ = withImmediateUserInterface()) {
+    try (var _ = withImmediateUserInterface();
+        ChatBuffer closeMe = ChatManager.getBuffer("other player"); ) {
       ChatManager.processMessage(new ChatMessage("Other Player", recipient, recipient, false));
-      ChatBuffer closeMe = ChatManager.getBuffer("other player");
       assertThat(closeMe.getContent(), containsString(recipient));
-      closeMe.dispose();
     }
   }
 
   @Test
   void filesAPrivateMessageToAPlayerWithASimilarNameUnderThatPlayer() {
-    ChatBuffer closeMe;
-    try (var _ = withImmediateUserInterface()) {
+    ChatBuffer closeMeA = ChatManager.getBuffer("chatmanagertest users");
+    ChatBuffer closeMeB = ChatManager.getBuffer("other player");
+    try (var _ = withImmediateUserInterface();
+        closeMeA;
+        closeMeB) {
       ChatManager.processMessage(
           new ChatMessage(TESTUSERNAME, TESTUSERNAME + "s", "to similar name", false));
 
       assertThat(
           ChatManager.getBuffer("chatmanagertest users").getContent(),
           containsString("to similar name"));
-      closeMe = ChatManager.getBuffer("chatmanagertest users");
-      closeMe.dispose();
       assertThat(
           ChatManager.getBuffer("other player").getContent(),
           not(containsString("to similar name")));
-      closeMe = ChatManager.getBuffer("other player");
-      closeMe.dispose();
     }
   }
 }
