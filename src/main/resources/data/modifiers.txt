@@ -3307,6 +3307,9 @@ Item	heart of the volcano	HP Regen Min: 10, HP Regen Max: 20, MP Regen Min: 2, M
 Item	Heartstone	All Attributes Percent: +25, Experience: +3, HP Regen Min: 15, HP Regen Max: 20, Single Equip, Last Available: "2026-02", Conditional Skill (Equipped): "Steal Monster's Heart", Conditional Skill (Equipped): "Heartstone: %kill", Conditional Skill (Equipped): "Heartstone: %banish", Conditional Skill (Equipped): "Heartstone: %stun", Conditional Skill (Equipped): "Heartstone: %luck", Conditional Skill (Equipped): "Heartstone: %pals", Conditional Skill (Equipped): "Heartstone: %buff"
 Item	heat-resistant gloves	Hot Resistance: +4, Weapon Damage Percent: -50, Fumble: 2, Single Equip, Last Available: "2015-08"
 Item	heat-resistant necktie	Hot Resistance: +4, Spell Damage: -50, Single Equip, Last Available: "2015-08"
+Item	Helletite choker	Damage Absorption: +300, Last Available: "2026-12"
+Item	Helletite earrings	Maximum HP / MP: +250, Last Available: "2026-12"
+Item	Helletite ring	Maximum HP: +500, Single Equip, Last Available: "2026-12"
 Item	Hellish belt	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish bib	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish face-knife	Changes Your Avatar, Single Equip, Last Available: "2026-12"
@@ -5784,6 +5787,7 @@ Effect	Beer Barrel Polka	Booze Drop: +45
 Effect	Beery Cool	Muscle: +5, Muscle Percent: +50, Hot Resistance: +5
 Effect	Beginning at Home	Avatar: "Charity the Zombie Hunter"
 Effect	Behind the Green Curtain	Spooky Resistance: +9
+Effect	Being Timed	Initiative: +200
 Effect	Belch the Rainbow&trade;	Hot Damage: [min(L,11)], Cold Damage: [min(L,11)], Stench Damage: [min(L,11)], Spooky Damage: [min(L,11)], Sleaze Damage: [min(L,11)]
 Effect	Bells in the Batfry	Moxie Percent: +10
 Effect	Bendin' Hell	Hot Damage: [mod(Hot Damage)], Cold Damage: [mod(Cold Damage)], Stench Damage: [mod(Stench Damage)], Spooky Damage: [mod(Spooky Damage)], Sleaze Damage: [mod(Sleaze Damage)], Hot Spell Damage: [mod(Hot Spell Damage)], Cold Spell Damage: [mod(Cold Spell Damage)], Stench Spell Damage: [mod(Stench Spell Damage)], Spooky Spell Damage: [mod(Spooky Spell Damage)], Sleaze Spell Damage: [mod(Sleaze Spell Damage)]
@@ -5981,6 +5985,7 @@ Effect	Bugbear in Tooth and Claw	Weapon Damage: +40, Spell Damage: +40
 Effect	Buggy Flavor	Poison Chance: 25
 Effect	Built Body	Avatar: "Mr. Loathing"
 Effect	Bulging Jaw Muscles	Muscle: +25
+Effect	Bunted	Cold Resistance: +9
 Effect	Bureaucratized	Familiar Weight: +10
 Effect	Burning Ears	Hot Spell Damage: +11, Cold Resistance: +3
 Effect	Burning Hands	Hot Damage: +33, Hot Spell Damage: +33, Cold Resistance: +3
@@ -6159,6 +6164,7 @@ Effect	Consumed by Regret	Muscle Limit: 30, Mysticality Limit: 10, Moxie Limit: 
 Effect	Contagious Bad Luck	Mysticality Percent: -20
 Effect	Contemptible Emanations	Monster Level: +20
 # Cookie backup: automatically removes beaten up?
+Effect	Cool as Hell	Hot Resistance: +9
 Effect	Cool Spirit	Cold Damage: +20, Cold Spell Damage: +20
 Effect	Cool, Catlike	Cold Damage: +40, Moxie: +30
 Effect	Corona de la Salsa	Hot Damage: +5, Cold Damage: +5, Spooky Damage: +5, Stench Damage: +5, Sleaze Damage: +5
@@ -6241,6 +6247,7 @@ Effect	Cyclonic Filth	Damage Aura: 1
 Effect	D-Charged	Spell Damage Percent: +50, Initiative: +50, Experience: +3, MP Regen Min: 5, MP Regen Max: 10
 Effect	Daemon Duds	Avatar: "clean room demon"
 Effect	damage.enh	Hot Damage: +5, Cold Damage: +5, Stench Damage: +5, Spooky Damage: +5, Sleaze Damage: +5
+Effect	Damned with the Blood	Maximum HP Percent: +300
 Effect	Dance Interpreter	Item Drop: +20
 Effect	Dance of the Sugar Fairy	Item Drop: +25
 Effect	Dances with Tweedles	Meat Drop: +40
@@ -6609,6 +6616,7 @@ Effect	Force of Mayo Be With You	Sleaze Damage: [pref(mayoLevel)+10], Hot Resist
 Effect	Forearmed	Weapon Drop: +100
 # Form of...Bird!: You're a Bird
 # Form of...Cockroach!: You're a Cockroach
+Effect	Fortified Head	Damage Absorption: +300
 # Fortunate Resolve: Bonus Luck!
 Effect	Fortunate Resolve	Item Drop: +10, Meat Drop: +10, Spell Damage: +10, Initiative: +10
 # Fortunate, Son: FantasyRealm enemies drop 2-3 aditional Rubees
@@ -7147,6 +7155,7 @@ Effect	Lifting Wets	Muscle: +15, Muscle Experience Percent: +20
 # Light-Headed: Increased chance of fumbling
 Effect	Light-Headed	Mysticality Percent: -30
 Effect	Like a Fish to Walter	Fishing Skill: +5
+Effect	Like a Hippy From Hell	Stench Resistance: +9
 Effect	Like an Egyptian	Avatar: "tomb servant"
 Effect	Limber as Mortimer	Hat / Pants Drop: +100
 Effect	Limed Up	MPC Drop: +0.5
@@ -7374,6 +7383,7 @@ Effect	Neutered Nostrils	Stench Resistance: +2
 Effect	New and Improved	Initiative: +100, Critical Hit Percent: +25, Spell Critical Percent: +25, Muscle Percent: +200, Mysticality Percent: +200, Moxie Percent: +200
 Effect	New Zeal	Maximum HP: +40, Maximum MP: +20
 Effect	New, Improved	All Attributes Percent: +10
+Effect	News of Hell	Weapon Damage Percent: +300, Spell Damage Percent: +300
 Effect	Newt Gets In Your Eyes	Moxie: +25
 Effect	Nigh-Invincible	Maximum HP Percent: +100, Maximum MP Percent: +100, Spell Damage Percent: +100, Weapon Damage Percent: +100
 Effect	Night of the Nachos	Spooky Spell Damage: +50, Spell Damage Percent: +100
@@ -7723,6 +7733,7 @@ Effect	Resurrection of the Flesh	Maximum HP: +25, HP Regen Min: 10, HP Regen Max
 Effect	Retrograde Relaxation	HP Regen Min: 8, HP Regen Max: 10
 Effect	Rhinestoned	Moxie: [T]
 # Riboflavin': Pickin' Pockets like a G
+Effect	Ricketily Shackled	Monster Level: -100
 Effect	Rictus of Yeg	Weapon Damage Percent: +200
 Effect	Ringing Ears	Muscle Percent: +20, Mysticality Percent: -20
 Effect	RIP AND TEAR	Avatar: "Space Marine"
@@ -7881,6 +7892,7 @@ Effect	Simply Invisible	Combat Rate: -5
 Effect	Simply Irresistible	Combat Rate: +5
 Effect	Simply Irritable	Monster Level: +15
 Effect	Simulation Stimulation	Moxie Experience: +5
+Effect	Sinfully Perfumed	Sleaze Resistance: +9
 Effect	Singer's Faithful Ocelot	Item Drop: +10
 # Singing of your Prowess: Your Meat Shield Maiden is Singing
 Effect	Singing of your Prowess	Monster Level Percent: [20*fam(Meat Shield Maiden)]
@@ -8350,6 +8362,7 @@ Effect	Thinkin' Drunk	Mysticality: +50, MP Regen Min: 10, MP Regen Max: 20
 Effect	Third Based	Pickpocket Chance: +25
 Effect	Third Eye Blind	Moxie Percent: +50, Mysticality Percent: -50
 Effect	This Is Where You're a Viking	Cold Damage: +25, Weapon Damage Percent: +25
+Effect	Thou Art Ash	Spooky Resistance: +9
 Effect	Thou Shant Not Sing	Moxie Experience Percent: +50
 Effect	Thought	Mysticality Percent: +100
 Effect	Thoughtful Empathy	Familiar Weight: +8
@@ -8533,6 +8546,7 @@ Effect	Water Wings	Wiki Name: "Water Wings"
 Effect	Waterborne	Avatar: "giant tardigrade"
 Effect	Watermelon On The Brain	Muscle Percent: +200, Muscle Experience Percent: +25
 Effect	Watermelon Seeds of Eternity	Muscle Percent: +400, Muscle Experience Percent: +50
+Effect	Waters of Lethe	Stench Resistance: +6, Sleaze Resistance: +6
 Effect	Wax On Your Shoes	Moxie: +15, Initiative: +25
 Effect	Waxing	Maximum HP Percent: +100, Maximum MP Percent: +50, Initiative: +50
 Effect	Waxing Mystical	MP Regen Min: 3, MP Regen Max: 5
@@ -8598,6 +8612,7 @@ Effect	Wings of the Dragonfly	Initiative: +100
 Effect	Wings of the Grasshopper	Initiative: +50
 Effect	Winklered	Meat Drop: +40
 Effect	Winner, Winner, Chicken!	Item Drop: +50
+Effect	Winners Don't Submit Wrong Answers	Muscle Percent: -66, Mysticality Percent: -66, Moxie Percent: -66
 Effect	Winning Smile	Experience: +3
 Effect	Wintergreen Warmongery	Muscle: +30
 Effect	Wintry Breath	Cold Damage: +10
@@ -9582,6 +9597,7 @@ Item	3vi1 pr0n m4nic0tti	Effect: "[599]A Little Bit Evil", Effect Duration: 10
 Item	20-lb can of rice and beans	Effect: "Stuffed", Effect Duration: 100, Last Available: "2022-05"
 Item	a dance upon the palate	Last Available: "2010-04"
 Item	acceptable mayolus	Last Available: "2015-05"
+Item	accursed fruit	Last Available: "2026-12"
 Item	Affirmation Cookie	Last Available: "2017-05"
 Item	Aldebaran sardines	Effect: "Fishy", Effect Duration: 60, Last Available: "2017-04"
 Item	alien meat	Last Available: "2017-04"
@@ -9893,6 +9909,7 @@ Item	leftovers sandwich	Last Available: "2016-11"
 # licorice garrote: Weakens enemies based on how sugared-up you are
 Item	licorice garrote	Effect: "Sugar Rush", Effect Duration: 5, Last Available: "2009-12"
 Item	lihc eye pie	Effect: "Eye of the Lihc", Effect Duration: 5
+Item	Lilith's pudding	Last Available: "2026-12"
 Item	limp broccoli	Effect: "Nutrient-Rich", Effect Duration: 100, Last Available: "2014-10"
 Item	Linguini Ubriacapa	Last Available: "2026-05"
 Item	liquid bread	Effect: "Comprehensively Nourished", Effect Duration: 20, Last Available: "2013-09"
@@ -10042,12 +10059,14 @@ Item	Sheolive bread	Effect: "Hell's Bowels", Effect Duration: 66, Last Available
 Item	shoo-fish pie	Effect: "Fishy", Effect Duration: 20, Last Available: "2010-10"
 Item	shrapnel jelly donut	Effect: "Filled with Magic", Effect Duration: 30, Last Available: "2011-09"
 Item	shushed potatoes	Effect: "Noise Cancelled", Effect Duration: 100, Last Available: "2017-12"
+Item	single pomegranate seed	Last Available: "2026-12"
 Item	skeleton quiche	Last Available: "2012-10"
 Item	skull-shaped Crimboween cookie	Effect: "Carol of the Bones", Effect Duration: 10, Last Available: "2023-06"
 Item	Skully's hot chocolate	Effect: "Skull Full of Hot Chocolate", Effect Duration: 10
 Item	sleazy hi mein	Effect: "Sleazy Breath", Effect Duration: 5
 Item	slice of pizza	Last Available: "2013-02"
 Item	slick fish meat	Effect: "Fishy", Effect Duration: 5
+Item	slightly-burned popcorn	Last Available: "2026-12"
 Item	slimy sweetbreads	Effect: "Grimace", Effect Duration: 20
 Item	sly dog	Effect: "Top Dog", Effect Duration: 50
 Item	small beer brat	Last Available: "2025-03"
@@ -10124,6 +10143,7 @@ Item	toasted brie	Effect: "Refined Palate", Effect Duration: 20, Last Available:
 Item	tobiko pocky	Effect: "Pisces in the Skyces", Effect Duration: 30, Last Available: "2011-03"
 Item	toe jam toast	Last Available: "2011-01"
 Item	tombstone-shaped Crimboween cookie	Effect: "Crimbo Epiphany", Effect Duration: 10, Last Available: "2023-06"
+Item	tortured egg	Last Available: "2026-12"
 Item	toxo	Effect: "Radiated and Grodiated", Effect Duration: 40, Last Available: "2015-04"
 Item	traditional Crimbo cookie	Effect: "Yeast-Hungry", Effect Duration: 75, Last Available: "2023-06"
 Item	traditional gingerloaf	Last Available: "2025-12"
@@ -10139,6 +10159,7 @@ Item	unappetizing mayolus	Last Available: "2015-05"
 Item	unfortunate dumplings	Effect: "Really Quite Poisoned", Effect Duration: 20
 Item	unidentifiable dried fruit	Effect: "Fruited", Effect Duration: 50
 Item	uninteresting mayolus	Last Available: "2015-05"
+Item	unused birthday cupcake	Last Available: "2026-12"
 Item	Ur-Donut	Effect: "Sugar Rush", Effect Duration: 10, Last Available: "2011-09"
 Item	vanilla-frosted king cake	Last Available: "2008-03"
 Item	very hot lunch	Effect: "Inner Warmth", Effect Duration: 100, Last Available: "2015-08"
@@ -10188,6 +10209,7 @@ Item	yule gruel	Last Available: "2018-12"
 
 Item	&quot;salvaged&quot; wine	Last Available: "2025-12"
 Item	1950 Vampire Vintner wine	Effect Duration: 10, Last Available: "2021-10"
+Item	abandoned beer	Last Available: "2026-12"
 Item	Acqua Del Piatto Merlot	Last Available: "2004-10"
 Item	Acque Luride Grezze Cabernet	Last Available: "2004-10"
 Item	Aesop Daiquiri	Effect: "Bananapalooza", Effect Duration: 20, Last Available: "2026-07"
@@ -10317,6 +10339,7 @@ Item	cursed bottle of black-label rum	Effect: "Curse Magnet", Effect Duration: 1
 Item	cybeer	Effect: "Connected", Effect Duration: 40, Last Available: "2025-12"
 Item	Dad's brandy	Last Available: "2022-06"
 Item	Dark & Starry	Last Available: "2012-03"
+Item	desk flask	Last Available: "2026-12"
 Item	dew yoana lei	Effect: "Brined Liver", Effect Duration: 20
 Item	dew yoana salacious lei	Effect: "Brined Liver", Effect Duration: 30
 Item	Dinsey Whinskey	Effect: "The Dinsey Spirit", Effect Duration: 30, Last Available: "2015-04"
@@ -10621,6 +10644,7 @@ Item	shot of flower schnapps	Effect: "Flower Power", Effect Duration: 3
 Item	Shot of Kardashian Gin	Last Available: "2016-09"
 Item	shot of mescal	Effect: "Brainworm", Effect Duration: 50
 Item	shot of nepenthe schnapps	Effect: "Memento Moir&eacute;", Effect Duration: 10, Last Available: "2025-03"
+Item	shot of pomegranate schnapps	Last Available: "2026-12"
 Item	Shot of the Living Dead	Effect: "Creepypasted", Effect Duration: 15, Last Available: "2012-03"
 Item	shot of wasp venom	Last Available: "2023-02"
 Item	shroomtini	Effect: "Mushroom Samba", Effect Duration: 40, Last Available: "2017-03"
@@ -10705,6 +10729,7 @@ Item	VYKEA mead	Last Available: "2015-11"
 Item	warbear bearserker mead	Effect: "Warbear Warlust", Effect Duration: 40, Last Available: "2013-12"
 Item	warbear blizzard mead	Effect: "Warbear Blubber", Effect Duration: 40, Last Available: "2013-12"
 Item	warbear feasting mead	Effect: "Warbear Loot Lust", Effect Duration: 40, Last Available: "2013-12"
+Item	warm toilet hooch	Last Available: "2026-12"
 Item	wasabi-infused sake	Effect: "Wasabi With You", Effect Duration: 30, Last Available: "2011-03"
 Item	water purification pills	Last Available: "2012-07"
 Item	wax booze	Effect: "Waxing", Effect Duration: 30, Last Available: "2017-01"
@@ -11053,6 +11078,7 @@ Item	black tear	Effect: "Weepy, Creepy", Effect Duration: 1
 Item	blackberry polite	Effect: "Blackberry Politeness", Effect Duration: [R]
 Item	blob of Alphredo&trade;	Effect: "Blessing of the Stinking Alphredo&trade;", Effect Duration: 10, Last Available: "2013-11"
 Item	Blood 'n' Plenty	Effect: "Sugar Rush", Effect Duration: 10, Last Available: "2011-10"
+Item	blood of the damned	Effect: "Damned with the Blood", Effect Duration: 50, Last Available: "2026-12"
 Item	blood of the Wereseal	Effect: "Temporary Lycanthropy", Effect Duration: 10
 Item	bloodstain stick	Effect: "Bloodstain-Resistant", Effect Duration: 20
 Item	blooper ink	Effect: "Blooper Inked", Effect Duration: 10
@@ -11118,6 +11144,7 @@ Item	celestial olive oil	Effect: "Celestial Sheen", Effect Duration: 10, Last Av
 Item	celestial squid ink	Effect: "Celestial Camouflage", Effect Duration: 10, Last Available: "2013-03"
 Item	chakra malt	Effect: "The Power of Positive Thinking", Effect Duration: 10, Last Available: "2016-12"
 Item	charisma potion	Effect: "Amplified Fabulousness", Effect Duration: 10
+Item	charred bunting	Effect: "Bunted", Effect Duration: 50, Last Available: "2026-12"
 Item	cheap cigar butt	Effect: "Smokin'", Effect Duration: 10
 Item	cheap wind-up clock	Effect: "Ticking Clock", Effect Duration: 10
 Item	Cheer-Up soda	Effect: "Cheered Up", Effect Duration: 20, Last Available: "2017-12"
@@ -11486,6 +11513,7 @@ Item	hare brush	Effect: "Hare-o-dynamic", Effect Duration: 10, Last Available: "
 Item	Hawking's Elixir of Brilliance	Effect: "On the Shoulders of Giants", Effect Duration: [R]
 Item	healthy juice	Effect: "Juicy Health", Effect Duration: 20
 Item	heather graham cracker	Effect: "Graham Crackling", Effect Duration: 20, Last Available: "2018-02"
+Item	Hell newspaper	Effect: "News of Hell", Effect Duration: 50, Last Available: "2026-12"
 Item	Helvella Haemophilia mushroom	Effect: "Helvella Health", Effect Duration: 10, Last Available: "2014-05"
 Item	hemp candy necklace	Effect: "You Ate Some Hemp Candy", Effect Duration: 20, Last Available: "2015-12"
 Item	henna face paint	Effect: "Florid Cheeks", Effect Duration: 10
@@ -11512,6 +11540,7 @@ Item	huge mint leaf	Effect: "Mint-Condition Breath", Effect Duration: 20, Last A
 Item	humming El Vibrato drone	Effect: "El Vibrations", Effect Duration: 10
 Item	Hunger&trade; Sauce	Effect: "The Tunger&trade;", Effect Duration: 1
 Item	hyperinflated seal lung	Effect: "Really Deep Breath", Effect Duration: 20
+Item	ice cube from Hell	Effect: "Cool as Hell", Effect Duration: 50, Last Available: "2026-12"
 Item	iDrops	Effect: "Cybercrime Eyes", Effect Duration: 10
 Item	imported lemon lozenge	Effect: "Hypersoothed Throat", Effect Duration: 15, Last Available: "2020-12"
 Item	imported taffy	Effect: "Imported Strength", Effect Duration: 30, Last Available: "2024-01"
@@ -11634,6 +11663,7 @@ Item	mini kiwi-flavored aspirin-injecting lipstick	Effect: "Aspirinated Lips", E
 Item	miniature power pill	Effect: "Pill Power", Effect Duration: 30, Last Available: "2015-06"
 Item	mint	Effect: "Freshly Minted", Effect Duration: 30, Last Available: "2026-08"
 Item	mocking turtle	Effect: "Tortious", Effect Duration: 15
+Item	model fortress	Effect: "Fortified Head", Effect Duration: 50, Last Available: "2026-12"
 Item	monkey barf	Effect: "Barfpits", Effect Duration: 1, Last Available: "2014-10"
 Item	Moonds	Effect: "Moon-Eyed", Effect Duration: 50
 Item	moose thought	Effect: "Moose Wisdom", Effect Duration: 10
@@ -11863,6 +11893,7 @@ Item	resolution: be stronger	Effect: "Strong Resolve", Effect Duration: 20, Last
 Item	resolution: be wealthier	Effect: "Greedy Resolve", Effect Duration: 20, Last Available: "2012-01"
 Item	rhinestone	Effect: "Rhinestoned", Effect Duration: 1
 Item	ribbon candy	Effect: "Sugar Rush", Effect Duration: 10, Last Available: "2020-09"
+Item	rickety shackles	Effect: "Ricketily Shackled", Effect Duration: 50, Last Available: "2026-12"
 # robin's egg: When used in combat: weakens enemies by 50% and briefly stuns them
 Item	robin's egg	Effect: "Egged On", Effect Duration: 10, Last Available: "2016-12"
 Item	robot grease	Effect: "Greasy Peasy", Effect Duration: 30
@@ -11916,6 +11947,7 @@ Item	Shrieking Weasel holo-record	Effect: "Shrieking Weasel", Effect Duration: 1
 Item	shrimp cocktail	Effect: "Shrimpin' Ain't Easy", Effect Duration: 20, Last Available: "2014-05"
 Item	Shrubble Bubble	Effect: "Jawin'", Effect Duration: 10
 Item	silver face paint	Effect: "Robot Friends", Effect Duration: 1
+Item	sinful perfume	Effect: "Sinfully Perfumed", Effect Duration: 50, Last Available: "2026-12"
 Item	single of Donho's Bubbly Ballad	Effect: "Donho's Bubbly Ballad", Effect Duration: 10
 Item	single of Inigo's Incantation of Inspiration	Effect: "Inigo's Incantation of Inspiration", Effect Duration: 10, Last Available: "2010-02"
 Item	single-use dust mask	Effect: "Temporarily Filtered", Effect Duration: 20, Last Available: "2022-05"
@@ -11961,6 +11993,7 @@ Item	Stephen's secret formula	Effect: "Spookyravin'", Effect Duration: 20
 Item	sterno-flavored Hob-O	Effect: "Fire Down Below", Effect Duration: 1
 Item	sticky lava globs	Effect: "Burning Hands", Effect Duration: 20, Last Available: "2015-08"
 Item	stone wool	Effect: "Stone-Faced", Effect Duration: 5
+Item	stophenge	Effect: "Being Timed", Effect Duration: 50, Last Available: "2026-12"
 Item	strawberry supersucker	Effect: "Strawberry Alarm", Effect Duration: 30, Effect: "Sugar Rush", Effect Duration: 30, Last Available: "2011-11"
 Item	strawberry-flavored Hob-O	Effect: "Scariberi", Effect Duration: 1
 Item	STYX deodorant body spray	Effect: "Less Pervious", Effect Duration: 10
@@ -12035,9 +12068,11 @@ Item	true grit	Effect: "Truly Gritty", Effect Duration: 10
 Item	tube of dread wax	Effect: "Crusty Head", Effect Duration: 10
 Item	turtle pheromones	Effect: "Eau de Tortue", Effect Duration: 30
 Item	turtle voicebox	Effect: "Song of the Southern Turtle", Effect Duration: 15, Last Available: "2015-04"
+Item	twice-burned ashes	Effect: "Thou Art Ash", Effect Duration: 50, Last Available: "2026-12"
 Item	twinkly nuggets	Effect: "Twinkly Weapon", Effect Duration: 5
 Item	twinkly powder	Effect: "Twinklebritches", Effect Duration: 5
 Item	ultra-soft ferns	Effect: "Ultra-Soft Steps", Effect Duration: 5, Last Available: "2024-02"
+Item	ultraconcentrated patchouli oil	Effect: "Like a Hippy From Hell", Effect Duration: 50, Last Available: "2026-12"
 Item	Ultrasoldier Serum	Effect: "Army of One", Effect Duration: 50, Last Available: "2011-06"
 Item	Uncle Greenspan's Bathroom Finance Guide	Effect: "Buy!  Sell!  Buy!  Sell!", Effect Duration: 100, Last Available: "2011-11"
 Item	unfinished pleasure	Effect: "Pleasant Forecast", Effect Duration: 20, Last Available: "2019-12"
@@ -12355,6 +12390,7 @@ Item	A Guide to Safari	Skill: "Experience Safari"
 # a ten-percent bonus: Gain 1,000 points in each stat
 Item	A. W. O. L. commendation	Last Available: "2011-05"
 Item	absentee voter ballot	Last Available: "2018-11"
+Item	accursed flour	Last Available: "2026-12"
 # adder: Poisons your opponent
 Item	adventurer clone egg	Free Pull, Last Available: "2013-06"
 Item	Agent Mauve	Last Available: "2014-10"
@@ -12777,6 +12813,7 @@ Item	can of Rain-Doh	Last Available: "2012-02"
 # can of shield tenderizer: Improves your Meat Shield Maiden's "Protection"
 Item	can of shield tenderizer	Familiar Weight: +3, Last Available: "2026-09"
 # can of sterno: Deals 15-20 <font color=red>Hot Damage</font> and 10-20 more each round for the rest of the fight
+Item	can of Stinky String	Last Available: "2026-12"
 Item	candy cane candygram	Last Available: "2011-12"
 Item	candy cornucopia	Free Pull, Last Available: "2011-12"
 # candy egg deviler: Convert any candy into a deviled candy egg (3x / day)
@@ -13103,6 +13140,7 @@ Item	curious anemometer	Lasts Until Rollover, Last Available: "2019-04"
 Item	cursed microwave	Free Pull
 Item	cursed monkey glove	Free Pull, Last Available: "2023-04"
 Item	cursed pony keg	Free Pull
+Item	cursed top	Last Available: "2026-12"
 # cursed voodoo skull: Deals <font color=red>Hot Damage</font> and <font color=gray>Spooky Damage</font> based on your Mysticality
 Item	custom avatar form	Free Pull
 Item	cute meteoroid	Last Available: "2017-08"
@@ -13175,6 +13213,8 @@ Item	delectable fire ant	Last Available: "2008-06"
 # delicious shimmering moth: Restore 30-40 MP if you are a bird
 Item	delicious shimmering moth	Last Available: "2008-06"
 Item	delicious stinkbug	Last Available: "2008-06"
+# delousing powder: Instantly destroy an enemy in the Endless Hell Labyrinth
+Item	delousing powder	Last Available: "2026-12"
 Item	deluxe fax machine	Last Available: "2011-01"
 # deluxe mushroom: Heals 30 HP
 # deluxe Neverending Party favor: Contains extra-fabulous prizes!
@@ -13673,6 +13713,7 @@ Item	green slime glob	Last Available: "2018-11"
 # green smoke bomb: (Probably)
 Item	grey gosling	Free Pull, Last Available: "2022-03"
 Item	grim cellophane	Combat Rate: -5
+Item	Grimoire of Wrath	Last Available: "2026-12"
 Item	grimstone mask	Last Available: "2014-12"
 # grizzled bearskin Adds +50% Muscle to your cowboy boots
 # grody jug: Deals a Buttload of <font color=green>Stench Damage</font>
@@ -13738,7 +13779,15 @@ Item	heat particle	Hot Damage: +10, Hot Spell Damage: +10
 Item	heat-resistant sheet metal	Last Available: "2015-08"
 # hedgeturtle: Causes Bleeding
 # hedgeturtle: Deals 30-60 Physical Damage
+Item	Hell amethyst	Last Available: "2026-12"
 Item	Hell and How I Bent It	Skill: "Bend Hell", Last Available: "2016-02"
+Item	Hell diamond	Last Available: "2026-12"
+Item	Hell emerald	Last Available: "2026-12"
+Item	Hell hematite	Last Available: "2026-12"
+# Hell nostril: Acquires the scent of an enemy in the Endless Hell Labyrinth, making them appear more often
+Item	Hell nostril	Last Available: "2026-12"
+Item	Hell ruby	Last Available: "2026-12"
+Item	Hell sapphire	Last Available: "2026-12"
 Item	Hell's Bell Choir	Last Available: "2026-12"
 # hemp net: Deals 90-100 Physical Damage
 # hemp net: Weakens Enemies Somewhat
@@ -13826,6 +13875,7 @@ Item	ice house	Last Available: "2014-01"
 Item	ice sculpture	Last Available: "2014-01"
 # ice skate decoy: Put it down, and monsters will attack it instead of you
 Item	ice stein	Last Available: "2006-06"
+Item	ice-cold bath bomb	Last Available: "2026-12"
 # ice-cold Cloaca Zero: Deals 100-200 <font color=blue>Cold Damage</font> and restores up to 2,000 MP
 Item	ice-cold Cloaca Zero	Last Available: "2014-10"
 Item	iceberglet	Last Available: "2006-02"
@@ -13847,6 +13897,12 @@ Item	industrial strength anti-fungal spray	Last Available: "2014-05"
 Item	industrially-crushed ice	Last Available: "2022-12"
 Item	inert sludgepuppy	Last Available: "2015-04"
 Item	infant sandworm	Free Pull, Last Available: "2011-12"
+# infernal chisel: Improves the yield of Gem Veins in the Endless Hell Labyrinth
+Item	infernal chisel	Last Available: "2026-12"
+Item	infernal jigsaw puzzle piece	Last Available: "2026-12"
+# infernal lightning rod: Restore all of your MP (in the Endless Hell Labyrinth)
+Item	infernal lightning rod	Last Available: "2026-12"
+Item	infernal xylophone mallet	Last Available: "2026-12"
 # infinite BACON machine: Generate 100 BACON per day
 Item	infinite BACON machine	Last Available: "2016-05"
 Item	inflammable leaf	Last Available: "2023-11"
@@ -14402,6 +14458,9 @@ Item	odor extractor	Last Available: "2019-12"
 # off-white plastic oyster egg: Weakens enemies a little bit
 # oily boid: Weakens enemies a little bit as it briefly stuns them
 Item	Old Country cookbook	Skill: "Old Country Cooking"
+# old infernal key: Unlocks something found in the Endless Hell Labyrinth
+Item	old infernal key	Last Available: "2026-12"
+Item	old infernal lockbox	Last Available: "2026-12"
 # old school beer pull tab: Causes a significant amount of bleeding
 Item	old school beer pull tab	Last Available: "2013-11"
 Item	old-fashioned Crimbo Pressie	Last Available: "2007-12"
@@ -14485,6 +14544,8 @@ Item	pair of twitching claws	Last Available: "2008-12"
 # paisley spore pod: Stuns your opponent for a couple of rounds.
 # palm-frond fan: Restores 35-45 HP and MP
 # palm-frond net: Weakens enemies somewhat
+# pamphlet of banishing: Banish an enemy in the Endless Hell Labyrinth for the rest of the day
+Item	pamphlet of banishing	Last Available: "2026-12"
 Item	panicked kernel	Free Pull, Last Available: "2010-04"
 Item	pantogram	Free Pull, Last Available: "2017-11"
 Item	paperclip	Last Available: "2011-01"
@@ -14993,6 +15054,8 @@ Item	Shanty: Who's Going to Pay This Drunken Sailor? (used)	Skill: "Who's Going 
 # shard of double-ice: Deals <font color=blue>Cold Damage</font> based on your highest stat
 # shard of double-ice: (and leaves the monster permanently cold)
 Item	shard of double-ice	Last Available: "2011-04"
+# shard of Helletite: It calls out to Abuela Crimbo
+Item	shard of Helletite	Last Available: "2026-12"
 # sharpened hubcap: Deals 400-500 Physical Damage
 # shaving cream: Stops Enemy From Attacking
 Item	shaving cream	Effect: "Clean-Shaven", Effect Duration: 5
@@ -15089,6 +15152,7 @@ Item	slime shooter	Last Available: "2017-03"
 Item	slime-soaked brain	Skill: "Slimy Synapses"
 Item	slime-soaked hypophysis	Skill: "Slimy Sinews"
 Item	slime-soaked sweat gland	Skill: "Slimy Shoulders"
+Item	slimy hand	Last Available: "2026-12"
 Item	Sloppy Seconds Diner Employee Handbook	Skill: "Sloppy Secrets", Last Available: "2014-05"
 Item	Slotter	Last Available: "2018-03"
 Item	slow jam collection	Last Available: "2011-01"
@@ -15104,6 +15168,7 @@ Item	Smashmoth	Last Available: "2018-03"
 Item	smoking grass	Last Available: "2012-07"
 Item	smoking talon	Class: "Pastamancer"
 Item	smoldering bone dust	Last Available: "2025-12"
+Item	smoldering fireball	Last Available: "2026-12"
 Item	smoldering leafcutter ant egg	Last Available: "2023-11"
 # SMOOCH bottlecap: It's a collector's item!
 Item	SMOOCH bottlecap	Last Available: "2020-09"
@@ -15518,6 +15583,7 @@ Item	Too Cold to Hold: How to Be Cool - A Memoir (read)	Skill: "Too Cool"
 Item	toothbrush	Effect: "Very Clean Teeth", Effect Duration: 10
 # top: Weakens enemies a little bit
 Item	top	Last Available: "2010-12"
+Item	torment jacks	Last Available: "2026-12"
 Item	tourmalime	Last Available: "2011-11"
 # toxic globule: Can be scienced into various objects
 Item	toxic globule	Last Available: "2015-04"
