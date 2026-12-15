@@ -12520,12 +12520,12 @@
 12491
 12492
 12493
-12494
-12495
-12496
-12497
-12498
-12499
+12494	Hellforged belt buckle	742570833	hellbuckle1.gif	accessory	t	0
+12495	Hellflame belt buckle	818329932	hellbuckle2.gif	accessory	t	0
+12496	Hellfrost belt buckle	358501033	hellbuckle3.gif	accessory	t	0
+12497	Hellbarf belt buckle	865002050	hellbuckle4.gif	accessory	t	0
+12498	Hellscream belt buckle	488134327	hellbuckle5.gif	accessory	t	0
+12499	Hellsmut belt buckle	792571704	hellbuckle6.gif	accessory	t	0
 12500
 12501
 12502

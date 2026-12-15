@@ -3307,9 +3307,17 @@ Item	heart of the volcano	HP Regen Min: 10, HP Regen Max: 20, MP Regen Min: 2, M
 Item	Heartstone	All Attributes Percent: +25, Experience: +3, HP Regen Min: 15, HP Regen Max: 20, Single Equip, Last Available: "2026-02", Conditional Skill (Equipped): "Steal Monster's Heart", Conditional Skill (Equipped): "Heartstone: %kill", Conditional Skill (Equipped): "Heartstone: %banish", Conditional Skill (Equipped): "Heartstone: %stun", Conditional Skill (Equipped): "Heartstone: %luck", Conditional Skill (Equipped): "Heartstone: %pals", Conditional Skill (Equipped): "Heartstone: %buff"
 Item	heat-resistant gloves	Hot Resistance: +4, Weapon Damage Percent: -50, Fumble: 2, Single Equip, Last Available: "2015-08"
 Item	heat-resistant necktie	Hot Resistance: +4, Spell Damage: -50, Single Equip, Last Available: "2015-08"
+# Hellbarf belt buckle: Repeats your biggest stench damage each round
+Item	Hellbarf belt buckle	Single Equip, Last Available: "2026-12"
 Item	Helletite choker	Damage Absorption: +300, Last Available: "2026-12"
 Item	Helletite earrings	Maximum HP / MP: +250, Last Available: "2026-12"
 Item	Helletite ring	Maximum HP: +500, Single Equip, Last Available: "2026-12"
+# Hellflame belt buckle: Repeats your biggest hot damage each round
+Item	Hellflame belt buckle	Single Equip, Last Available: "2026-12"
+# Hellforged belt buckle: Repeats your biggest physical damage each round
+Item	Hellforged belt buckle	Single Equip, Last Available: "2026-12"
+# Hellfrost belt buckle: Repeats your biggest cold damage each round
+Item	Hellfrost belt buckle	Single Equip, Last Available: "2026-12"
 Item	Hellish belt	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish bib	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish face-knife	Changes Your Avatar, Single Equip, Last Available: "2026-12"
@@ -3317,6 +3325,10 @@ Item	Hellish lip coil	Changes Your Avatar, Single Equip, Last Available: "2026-1
 Item	Hellish pocketwatch	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish poppet	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish swizzle stick	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+# Hellscream belt buckle: Repeats your biggest spooky damage each round
+Item	Hellscream belt buckle	Single Equip, Last Available: "2026-12"
+# Hellsmut belt buckle: Repeats your biggest sleaze damage each round
+Item	Hellsmut belt buckle	Single Equip, Last Available: "2026-12"
 Item	Helps-You-Sleep	Initiative: +75, Critical Hit Percent: +10, Single Equip, Blind
 # hemp string
 Item	hewn moon-rune spoon	Experience: +3, Familiar Weight: +5, Critical Hit Percent: +10, Spell Damage: +10, Initiative: +25, Rollover Effect: "Spoon Boon", Rollover Effect Duration: 50, Muscle: +5, Mysticality: +5, Moxie: +5, Maximum HP: +25, Maximum MP: +25, Single Equip, Last Available: "2019-06", Alters Page Text, Drops Items, Conditional Skill (Equipped): "Dragoon Platoon", Conditional Skill (Equipped): "Spittoon Monsoon", Conditional Skill (Equipped): "Festoon Buffoon"

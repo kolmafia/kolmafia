@@ -2906,9 +2906,13 @@ heart of the volcano	200	Mys: 50
 Heartstone	100	none
 heat-resistant gloves	100	Mox: 35
 heat-resistant necktie	100	Mys: 35
+Hellbarf belt buckle	0	none
 Helletite choker	0	Mys: 100
 Helletite earrings	0	Mox: 100
 Helletite ring	0	Mus: 100
+Hellflame belt buckle	0	none
+Hellforged belt buckle	0	none
+Hellfrost belt buckle	0	none
 Hellish belt	66	none
 Hellish bib	66	none
 Hellish face-knife	66	none
@@ -2916,6 +2920,8 @@ Hellish lip coil	66	none
 Hellish pocketwatch	66	none
 Hellish poppet	66	none
 Hellish swizzle stick	66	none
+Hellscream belt buckle	0	none
+Hellsmut belt buckle	0	none
 Helps-You-Sleep	300	Mox: 100
 hemp string	70	Mys: 20
 hewn moon-rune spoon	200	none
