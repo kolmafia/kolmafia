@@ -35,6 +35,7 @@ import internal.helpers.RequestLoggerOutput;
 import internal.network.FakeHttpClientBuilder;
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -969,6 +970,27 @@ public class RelayRequestTest {
         assertThat(body.getLongValue("refresh"), equalTo(refresh));
         assertThat(body.getJSONArray("events").size(), equalTo(1));
         assertThat(body.getJSONArray("events").getString(0), equalTo("hello"));
+      }
+    }
+  }
+
+  @Nested
+  class BinaryResponses {
+    @Test
+    public void octetStreamBodyIsPassedThroughUntouched() {
+      var builder = new FakeHttpClientBuilder();
+      var cleanups = new Cleanups(withHttpClientBuilder(builder));
+
+      var headers = Map.of("Content-Type", List.of("application/octet-stream"));
+      builder.client.addResponse(200, headers, "chunk");
+
+      try (cleanups) {
+        var req = new RelayRequest(false);
+        req.constructURLString("crimbo26.php?action=rooms&chunk=0", false);
+        req.run();
+
+        assertThat(req.rawByteBuffer, equalTo("chunk".getBytes(StandardCharsets.UTF_8)));
+        assertThat(req.responseText, emptyOrNullString());
       }
     }
   }

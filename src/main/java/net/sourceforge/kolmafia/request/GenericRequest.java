@@ -2157,12 +2157,22 @@ public class GenericRequest implements Runnable {
     return this.getClass() == GenericRequest.class;
   }
 
+  protected boolean handleRawResponse(final byte[] body) {
+    return false;
+  }
+
   private boolean retrieveServerReply(final InputStream istream) throws IOException {
     if (this.shouldUpdateDebugLog()) {
       RequestLogger.updateDebugLog("Retrieving server reply");
     }
 
-    this.responseText = new String(ByteBufferUtilities.read(istream), StandardCharsets.UTF_8);
+    byte[] body = ByteBufferUtilities.read(istream);
+
+    if (this.handleRawResponse(body)) {
+      return true;
+    }
+
+    this.responseText = new String(body, StandardCharsets.UTF_8);
 
     if (this.responseCode == 200 && RequestLogger.isTracing()) {
       String buffer =
