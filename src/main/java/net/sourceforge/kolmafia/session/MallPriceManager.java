@@ -277,7 +277,8 @@ public abstract class MallPriceManager {
     int available = 0;
 
     for (PurchaseRequest result : filtered) {
-      int count = result.getQuantity();
+      // Stock can exceed the daily limit or fall below it after a purchase.
+      int count = Math.min(result.getQuantity(), result.getLimit());
 
       // If there is an unlimited number of this item
       // available (because this is an NPC store), that is
@@ -754,7 +755,7 @@ public abstract class MallPriceManager {
         var store = stores.getJSONObject(j);
         int quantity = store.getIntValue("quantity");
         int limit = store.getIntValue("limit");
-        boolean canPurchase = limit == 0 || store.getIntValue("bought") < limit;
+        int remaining = limit == 0 ? quantity : Math.max(0, limit - store.getIntValue("bought"));
 
         results.add(
             new MallPurchaseRequest(
@@ -763,8 +764,8 @@ public abstract class MallPriceManager {
                 store.getIntValue("id"),
                 null,
                 store.getLongValue("price"),
-                limit == 0 ? quantity : limit,
-                canPurchase));
+                remaining,
+                remaining > 0));
       }
     }
 

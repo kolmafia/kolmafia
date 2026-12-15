@@ -9,6 +9,7 @@ import static internal.helpers.Player.withNextResponse;
 import static internal.helpers.Player.withProperty;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.nullValue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -619,6 +620,26 @@ public class MallPriceManagerTest {
     }
   }
 
+  @Test
+  public void savedSearchMustCoverOrderWithinStoreLimits() {
+    int itemId = ItemPool.BOTTLE_OF_WINE;
+    var results = List.of(makeMallItem(itemId, 19, 100, 2), makeMallItem(itemId, 7, 104));
+    MallPriceManager.saveMallSearch(itemId, results);
+
+    assertThat(MallPriceManager.getSavedSearch(itemId, 9), equalTo(results));
+    assertThat(MallPriceManager.getSavedSearch(itemId, 10), nullValue());
+  }
+
+  @Test
+  public void savedSearchUsesRemainingStockAfterPurchase() {
+    int itemId = ItemPool.BOTTLE_OF_WINE;
+    var store = makeMallItem(itemId, 7, 104);
+    MallPriceManager.saveMallSearch(itemId, List.of(store));
+
+    store.setQuantity(1);
+    assertThat(MallPriceManager.getSavedSearch(itemId, 2), nullValue());
+  }
+
   // *** Need tests for getMallPrice(AdventureResult item, float maxAge)
 
   @Test
@@ -942,6 +963,21 @@ public class MallPriceManagerTest {
                 .orElseThrow();
         assertEquals(7597, clerks.getLimit());
       }
+    }
+
+    @Test
+    public void countsOnlyRemainingDailyAllowance() {
+      parseMallPrices(
+          5,
+          """
+          {"id":5990,"stores":[
+            {"id":1234,"price":100,"quantity":19,"limit":3,"bought":1}
+          ]}
+          """);
+
+      int itemId = ItemPool.BOTTLE_OF_WINE;
+      assertThat(MallPriceManager.getSavedSearch(itemId, 2).getFirst().getLimit(), equalTo(2));
+      assertThat(MallPriceManager.getSavedSearch(itemId, 3), nullValue());
     }
 
     @Test
