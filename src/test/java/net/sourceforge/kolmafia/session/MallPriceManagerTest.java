@@ -1286,4 +1286,14 @@ public class MallPriceManagerTest {
       }
     }
   }
+
+  @Test
+  public void mallSearchSummaryGroupsPurchasableQuantitiesByPrice() {
+    try (var _ = withNextResponse(200, html("request/test_mall_search_bottle_of_wine.html"))) {
+      var summary = new ArrayList<String>();
+      MallPriceManager.searchMall("bottle of wine", 0, summary);
+
+      assertThat(summary, equalTo(List.of("  4 @ 100 meat", "  7 @ 104 meat")));
+    }
+  }
 }
