@@ -6,6 +6,7 @@ import static internal.helpers.Utilities.verboseDelete;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import net.sourceforge.kolmafia.KoLConstants;
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
@@ -14,7 +15,7 @@ public class ClearSharedStateAfter implements AfterAllCallback {
   // Prevents leakage of shared state across test classes.
 
   @Override
-  public void afterAll(ExtensionContext context) {
+  public void afterAll(@NonNull ExtensionContext context) {
     if (isNested(context)) return;
     deleteDirectoriesAndContents();
   }

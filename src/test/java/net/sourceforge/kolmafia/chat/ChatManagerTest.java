@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia.chat;
 
 import static internal.helpers.Player.withUserInterface;
+import static internal.helpers.Utilities.deleteDirectoryAndContents;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
@@ -14,6 +15,7 @@ import java.util.List;
 import net.java.dev.spellcast.utilities.LockableListModel;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.ui.UserInterface;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -46,6 +48,12 @@ class ChatManagerTest {
   @AfterEach
   void afterEach() {
     ChatManager.stopTriviaGame();
+    ChatManager.dispose();
+  }
+
+  @AfterAll
+  static void afterAll() {
+    deleteDirectoryAndContents("/chats/");
   }
 
   @Test
@@ -57,7 +65,7 @@ class ChatManagerTest {
     }
 
     assertThat(ui.calls.size(), is(1));
-    assertThat(ui.calls.get(0), startsWith("Contestants for [trivia"));
+    assertThat(ui.calls.getFirst(), startsWith("Contestants for [trivia"));
   }
 
   @Test
@@ -85,16 +93,20 @@ class ChatManagerTest {
   @ParameterizedTest
   @ValueSource(strings = {TESTUSERNAME, "ChatManagerTest_User"})
   void filesAPrivateMessageToMeUnderItsSender(final String recipient) {
-    try (var _ = withImmediateUserInterface()) {
+    try (var _ = withImmediateUserInterface();
+        ChatBuffer closeMe = ChatManager.getBuffer("other player")) {
       ChatManager.processMessage(new ChatMessage("Other Player", recipient, recipient, false));
-
-      assertThat(ChatManager.getBuffer("other player").getContent(), containsString(recipient));
+      assertThat(closeMe.getContent(), containsString(recipient));
     }
   }
 
   @Test
   void filesAPrivateMessageToAPlayerWithASimilarNameUnderThatPlayer() {
-    try (var _ = withImmediateUserInterface()) {
+    ChatBuffer closeMeA = ChatManager.getBuffer("chatmanagertest users");
+    ChatBuffer closeMeB = ChatManager.getBuffer("other player");
+    try (var _ = withImmediateUserInterface();
+        closeMeA;
+        closeMeB) {
       ChatManager.processMessage(
           new ChatMessage(TESTUSERNAME, TESTUSERNAME + "s", "to similar name", false));
 

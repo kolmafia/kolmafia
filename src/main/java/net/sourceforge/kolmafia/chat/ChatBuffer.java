@@ -24,12 +24,12 @@ import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.ui.UserInterfaceManager;
 
 /**
- * A multi-purpose message buffer which stores all sorts of the messages that can either be
- * displayed or serialized in HTML form. In essence, this shifts the functionality of processing a
- * chat message from the <code>ChatPanel</code> to an object external to it, which allows more
- * object-oriented design and less complications.
+ * A multipurpose message buffer which stores all sorts of the messages that can either be displayed
+ * or serialized in HTML form. In essence, this shifts the functionality of processing a chat
+ * message from the <code>ChatPanel</code> to an object external to it, which allows more
+ * object-oriented design and fewer complications.
  */
-public class ChatBuffer {
+public class ChatBuffer implements AutoCloseable {
   private static final Pattern TAG_PATTERN = Pattern.compile("<\\s*([^\\s>]+)(.*?)>");
   private static final Pattern COMMENT_PATTERN = Pattern.compile("<!--(.*?)-->");
 
@@ -63,6 +63,11 @@ public class ChatBuffer {
    */
   public ChatBuffer(final String title) {
     this.title = title;
+  }
+
+  @Override
+  public void close() {
+    dispose();
   }
 
   /**
@@ -106,10 +111,6 @@ public class ChatBuffer {
     }
 
     String filename = f.getPath();
-
-    if (filename == null || this.title == null) {
-      return;
-    }
 
     if (ChatBuffer.ACTIVE_LOG_FILES.containsKey(filename)) {
       this.logFile = f;
@@ -220,17 +221,12 @@ public class ChatBuffer {
 
   private String getHTMLContent(final int latestEntries) {
 
-    String htmlContent =
-        "<html><head><style>"
-            + this.getStyle()
-            + "</style></head><body>"
-            + ChatBuffer.wrapEntries(
-                this.entries.stream()
-                    .skip(Math.max(0, this.entries.size() - latestEntries))
-                    .toList())
-            + "</body></html>";
-
-    return htmlContent;
+    return "<html><head><style>"
+        + this.getStyle()
+        + "</style></head><body>"
+        + ChatBuffer.wrapEntries(
+            this.entries.stream().skip(Math.max(0, this.entries.size() - latestEntries)).toList())
+        + "</body></html>";
   }
 
   private static String wrapEntries(final Iterable<String> entries) {
