@@ -8,9 +8,11 @@ import static internal.helpers.Player.withHttpClientBuilder;
 import static internal.helpers.Player.withMeat;
 import static internal.helpers.Player.withNextResponse;
 import static internal.helpers.Player.withProperty;
+import static internal.helpers.Player.withSign;
 import static internal.helpers.Player.withoutItem;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.lessThanOrEqualTo;
 import static org.hamcrest.Matchers.nullValue;
@@ -39,6 +41,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import net.sourceforge.kolmafia.AdventureResult;
 import net.sourceforge.kolmafia.KoLCharacter;
+import net.sourceforge.kolmafia.ZodiacSign;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.persistence.CoinmastersDatabase;
 import net.sourceforge.kolmafia.persistence.DateTimeManager;
@@ -629,6 +632,27 @@ public class MallPriceManagerTest {
   }
 
   @Test
+  public void onlyCountNPCStockWhenBuyingFromNPCStores() {
+    var builder = new FakeHttpClientBuilder();
+    try (var _ = new Cleanups(withSign(ZodiacSign.MONGOOSE), withHttpClientBuilder(builder))) {
+      int id = ItemPool.SPROCKET;
+      var mall = makeMallItem(id, 19, 100, 2);
+      var npc = NPCStoreDatabase.getPurchaseRequest(id);
+      MallPriceManager.saveMallSearch(id, List.of(mall, npc));
+
+      assertThat(MallPriceManager.searchMall(ItemPool.get(id, 100)), equalTo(List.of(mall, npc)));
+      assertThat(MallPriceManager.searchOnlyMall(ItemPool.get(id, 2)), equalTo(List.of(mall)));
+      assertThat(builder.client.getRequests(), hasSize(0));
+
+      builder.client.addResponse(200, html("request/test_mall_search_sprocket.html"));
+      var results = MallPriceManager.searchOnlyMall(ItemPool.get(id, 3));
+      assertThat(builder.client.getRequests(), hasSize(1));
+      assertThat(results.stream().allMatch(PurchaseRequest::isMallStore), equalTo(true));
+      assertThat(results, hasSize(greaterThan(1)));
+    }
+  }
+
+  @Test
   public void savedSearchCapsTheLimitAtRemainingStock() {
     int itemId = ItemPool.BOTTLE_OF_WINE;
     var store = makeMallItem(itemId, 7, 104);
@@ -1047,10 +1071,10 @@ public class MallPriceManagerTest {
               assertThat(count, lessThanOrEqualTo(shop == 103 ? 1 : 2));
               return new FakeHttpResponse<>(
                   """
-              <table><tr><td><table class="item" rel="id=%d&n=%d"><tr><td>
-              <img onclick="descitem(931805669)"></td><td>You acquire %s</td></tr></table>
-              You spent %d Meat.</td></tr></table>
-              """
+                  <table><tr><td><table class="item" rel="id=%d&n=%d"><tr><td>
+                  <img onclick="descitem(931805669)"></td><td>You acquire %s</td></tr></table>
+                  You spent %d Meat.</td></tr></table>
+                  """
                       .formatted(
                           itemId,
                           count,

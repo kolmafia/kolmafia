@@ -254,6 +254,10 @@ public abstract class MallPriceManager {
 
   /** Utility method used to search the mall for a specific item. */
   public static List<PurchaseRequest> getSavedSearch(Integer id, final int needed) {
+    return getSavedSearch(id, needed, false);
+  }
+
+  private static List<PurchaseRequest> getSavedSearch(Integer id, int needed, boolean mallOnly) {
     // See if we have a saved search for this id
     List<PurchaseRequest> results = MallPriceManager.mallSearches.get(id);
 
@@ -270,7 +274,7 @@ public abstract class MallPriceManager {
 
     // Filter the results to exclude stores we cannot purchase from.
     // For mall stores, that includes disabled, ignoring, and forbidden.
-    List<PurchaseRequest> filtered = filterMallSearch(results);
+    List<PurchaseRequest> filtered = filterMallSearch(results, mallOnly);
 
     // If we don't care how many are available, any saved search is
     // good enough
@@ -306,6 +310,14 @@ public abstract class MallPriceManager {
   }
 
   public static final List<PurchaseRequest> searchMall(final AdventureResult item) {
+    return searchMall(item, false);
+  }
+
+  public static final List<PurchaseRequest> searchOnlyMall(final AdventureResult item) {
+    return searchMall(item, true);
+  }
+
+  private static List<PurchaseRequest> searchMall(AdventureResult item, boolean mallOnly) {
     int itemId = item.getItemId();
     int needed = item.getCount();
 
@@ -317,7 +329,7 @@ public abstract class MallPriceManager {
     Integer id = itemId;
     String name = ItemDatabase.getItemDataName(id);
 
-    List<PurchaseRequest> results = MallPriceManager.getSavedSearch(id, needed);
+    List<PurchaseRequest> results = MallPriceManager.getSavedSearch(id, needed, mallOnly);
     if (results != null) {
       if (!Preferences.getBoolean("suppressMallPriceCacheMessages")) {
         KoLmafia.updateDisplay("Using cached search results for " + name + "...");
@@ -340,19 +352,18 @@ public abstract class MallPriceManager {
       }
     }
 
-    return filterMallSearch(results);
+    return filterMallSearch(results, mallOnly);
   }
 
   public static final List<PurchaseRequest> filterMallSearch(final List<PurchaseRequest> results) {
-    return results.stream().filter(PurchaseRequest::canPurchase).collect(Collectors.toList());
+    return filterMallSearch(results, false);
   }
 
-  public static final List<PurchaseRequest> searchOnlyMall(final AdventureResult item) {
-    // Get a potentially cached list of search request from both PC and NPC stores,
-    // Coinmaster Requests have already been filtered out
-    // Filter out NPC stores
-    return MallPriceManager.searchMall(item).stream()
-        .filter(PurchaseRequest::isMallStore)
+  private static List<PurchaseRequest> filterMallSearch(
+      List<PurchaseRequest> results, boolean mallOnly) {
+    return results.stream()
+        .filter(PurchaseRequest::canPurchase)
+        .filter(request -> !mallOnly || request.isMallStore())
         .collect(Collectors.toList());
   }
 
