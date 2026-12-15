@@ -280,6 +280,13 @@
 252
 253	Order a Kneecapping	kneecapped.gif	combat	0	0
 254	Old Country Cooking	legpasta1.gif	passive	0	0
+255	Wrath Enthusiast	sinwrath.gif	combat	0	0
+256	Greed Enthusiast	singreed.gif	passive	0	0
+257	Lust Enthusiast	sinlust.gif	nc,item	0	0
+258	Pride Enthusiast	sinpride.gif	passive	0	0
+259	Sloth Enthusiast	sinsloth.gif	passive	0	0
+260	Envy Enthusiast	sinenvy.gif	nc,effect,self	300	1
+261	Gluttony Enthusiast	singluttony.gif	passive	0	0
 
 # Skills available to Clubbers
 

@@ -214,7 +214,7 @@ public class CoinmastersFrame extends GenericFrame implements ChangeListener {
     addPanel(new TravelingTraderPanel());
     addPanel(new fdkolPanel());
     addPanel(new WarbearBoxPanel());
-    addPanel(new Crimbo25SammyPanel());
+    addPanel(new Crimbo26Panel());
 
     // Removed coinmasters
     this.selectorPanel.addSeparator();
@@ -242,6 +242,7 @@ public class CoinmastersFrame extends GenericFrame implements ChangeListener {
     addPanel(new Crimbo24BarPanel());
     addPanel(new Crimbo24CafePanel());
     addPanel(new Crimbo24FactoryPanel());
+    addPanel(new Crimbo25SammyPanel());
 
     this.selectorPanel.addChangeListener(this);
     this.selectorPanel.setSelectedIndex(Preferences.getInteger("coinMasterIndex"));
@@ -1522,6 +1523,12 @@ public class CoinmastersFrame extends GenericFrame implements ChangeListener {
   private class Crimbo25SammyPanel extends CoinmasterPanel {
     public Crimbo25SammyPanel() {
       super(Crimbo25SammyRequest.DATA);
+    }
+  }
+
+  private class Crimbo26Panel extends Crimbo24Panel {
+    public Crimbo26Panel() {
+      super(Crimbo26Request.DATA);
     }
   }
 

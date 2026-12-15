@@ -66,6 +66,7 @@ public abstract class CoinmasterRegistry {
         Crimbo24CafeRequest.DATA,
         Crimbo24FactoryRequest.DATA,
         Crimbo25SammyRequest.DATA,
+        Crimbo26Request.DATA,
         CrimboCartelRequest.CRIMBO_CARTEL,
         DedigitizerRequest.DATA,
         DimemasterRequest.HIPPY,

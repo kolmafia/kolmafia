@@ -448,6 +448,8 @@ Tammy's Offshore Platform	adventure=536	DiffLevel: unknown Env: underwater Stat:
 Tammy's Offshore Platform	adventure=537	DiffLevel: unknown Env: underwater Stat: 0	The Wreck of the H. M. S. Kringle
 Tammy's Offshore Platform	adventure=538	DiffLevel: unknown Env: underwater Stat: 0	The Impenetrable Kelp-Holly Forest
 
+Crimbo26	adventure=602	DiffLevel: mid Env: underground Stat: 0	Endless Hell Labyrinth
+
 Crimbo25	adventure=595	DiffLevel: mid Env: outdoor Stat: 0	Smoldering Bone Spikes
 Crimbo25	adventure=596	DiffLevel: mid Env: outdoor Stat: 0	Smoldering Fingerbones
 Crimbo25	adventure=597	DiffLevel: mid Env: outdoor Stat: 0	A Smoldering Pelvis
