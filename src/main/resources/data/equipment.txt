@@ -2906,6 +2906,9 @@ heart of the volcano	200	Mys: 50
 Heartstone	100	none
 heat-resistant gloves	100	Mox: 35
 heat-resistant necktie	100	Mys: 35
+Helletite choker	0	Mys: 100
+Helletite earrings	0	Mox: 100
+Helletite ring	0	Mus: 100
 Hellish belt	66	none
 Hellish bib	66	none
 Hellish face-knife	66	none

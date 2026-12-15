@@ -2961,6 +2961,34 @@ winged singed skeleton	2507	c25mobwiz8.gif	Scale: 20 Cap: ? Init: 250 P: undead 
 smoldering skeletal monstrosity	2509	noart.gif	NOCOPY NOINSTAKILL NOMANUEL Atk: [1000+1000*pref(_smolderingSkeletonsDefeated)] Def: [1000+1000*pref(_smolderingSkeletonsDefeated)] HP: [4000+1000*pref(_smolderingSkeletonsDefeated)] Init: -10000 P: undead SKELETON ED: hot	burnt rib (f48)	burnt skull (f32)
 The Unquiet Bones of Claus	2510	santa_therevenge.gif	NOCOPY NOMANUEL Atk: 500 Def: 500 HP: 3000 Init: -10000 P: undead SKELETON	Skull of Claus (n100)
 
+# Crimbo 2026
+Anti-Angel	2554	hellmoba.gif	Scale: 0 Init: 10000 P: demon Article: a
+Balor	2555	hellmobb.gif	Scale: 0 Init: 200 P: demon Article: a
+Cerebrerus	2556	hellmobc.gif	Scale: 0 Init: 100 P: weird Article: a
+Darned Soul	2557	hellmobd.gif	Scale: 0 Init: 100 P: demon Article: a
+Evisceratee	2558	hellmobe.gif	Scale: 0 Init: 100 P: demon Article: an
+Fleshpile	2559	hellmobf.gif	Scale: 0 Init: 100 P: demon Article: a
+Grasper	2560	hellmobg.gif	Scale: 0 Init: 300 P: demon Article: a
+Headstack	2561	hellmobh.gif	Scale: 0 Init: 100 P: demon Article: a
+Incubus Driver	2562	hellmobi.gif	Scale: 0 Init: 200 P: demon Article: a
+Judge of Souls	2563	hellmobj.gif	Scale: 0 Init: 100 P: demon Article: a
+Kleptocrat's Soul	2564	hellmobk.gif	Scale: 0 Init: 300 P: demon Article: a
+Liquefied Soul	2565	hellmobl.gif	Scale: 0 Init: 100 P: demon Article: a
+Manhandler	2566	hellmobm.gif	Scale: 0 Init: 200 P: demon Article: a
+Nega-Cherub	2567	hellmobn.gif	Scale: 0 Init: 10000 P: demon Article: a
+Old Soul	2568	hellmobo.gif	Scale: 0 Init: 100 P: demon Article: a
+Pitre&acirc;me	2569	hellmobp.gif	Scale: 0 Init: 300 P: demon Article: a
+Quisling Souls	2570	hellmobq.gif	Scale: 0 Init: 300 P: demon Article: some
+Roaster	2571	hellmobr.gif	Scale: 0 Init: 100 P: demon Article: a
+Succubusker	2572	hellmobs.gif	Scale: 0 Init: 300 P: demon Article: a
+Torturebot	2573	hellmobt.gif	Scale: 0 Init: 300 P: demon Article: a
+Unwashed Soul	2574	hellmobu.gif	Scale: 0 Init: 300 P: demon Article: a
+Void Cook	2575	hellmobv.gif	Scale: 0 Init: 200 P: demon Article: a
+Wretched Soul	2576	hellmobw.gif	Scale: 0 Init: 100 P: demon Article: a
+Xylophone Demon	2577	hellmobx.gif	Scale: 0 Init: 300 P: demon Article: a
+Yodeler	2578	hellmoby.gif	Scale: 0 Init: 200 P: demon Article: a
+Zippergut	2579	hellmobz.gif	Scale: 0 Init: 100 P: demon Article: a
+
 # Retired Standard Monsters
 Astronomer (obsolete)	354	astronomer.gif	Atk: 168 Def: 151 HP: 150 Init: 70 P: constellation EA: hot Article: The Manuel: "Astronomer"	star chart (100)
 possessed wine rack (obsolete)	454	winerack.gif	Atk: 158 Def: 146 HP: 165 Init: 40 P: construct ED: spooky Article: a Manuel: "possessed wine rack"

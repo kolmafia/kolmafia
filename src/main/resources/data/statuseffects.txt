@@ -3155,3 +3155,25 @@
 3152	Cocoa Sublime	coffeecup.gif	d4de0dedb0a24836a2a22f599f687047	neutral	none	use 1 sublimated cocoa
 3153	Cookie Ashes to Cookie Ashes	cookieash.gif	8fa797ee114f277f894d6c639fe6f3d1	neutral	none	use 1 cookie ashes
 3154	Peppermint Finish	candycanestain.gif	187679303621fb0499dbebf165fdc7a6	neutral	none	use 1 peppermint residue
+3155	Sinfully Perfumed	jperfume.gif	1e55c282d388888128ff25eadd6903d7	neutral	none	use 1 sinful perfume
+3156	Ricketily Shackled	cuffs.gif	300a8d713948f4f271bf34c99fa304f7	neutral	none	use 1 rickety shackles
+3157	Fortified Head	sandcastle.gif	0fc53ec7fe636ef44b9219943989da01	neutral	none	use 1 model fortress
+3158	Bunted	bunting.gif	c478e0b83e625def061f1c29a07e0c78	neutral	none	use 1 charred bunting
+3159	Being Timed	henge.gif	7df00f229d39e5a30620d9181e159a2a	neutral	none	use 1 stophenge
+3160	Cool as Hell	device6.gif	8add64f3cfe1ac6f2e9fad57a1ed0d0c	neutral	none	use 1 ice cube from Hell
+3161	News of Hell	origamimag.gif	1e5a32277891ebfd981cdcf16b7017ef	neutral	none	use 1 Hell newspaper
+3162	Thou Art Ash	cross.gif	ae0d2d7c79e2b682e982c7b8a1cd998e	neutral	none	use 1 twice-burned ashes
+3163	Like a Hippy From Hell	darkvial.gif	e03a56a10d9d990de3ca909d2ce21909	neutral	none	use 1 ultraconcentrated patchouli oil
+3164	Damned with the Blood	bloodvial.gif	b9bb6586dc18163f09ad90d2102cc900	neutral	none	use 1 blood of the damned
+3165
+3166
+3167
+3168
+3169	Waters of Lethe	blackcold.gif	6f8b91136e98416b2a231f63374eb1f0	neutral	none
+3170
+3171
+3172
+3173
+3174
+3175	Envious Spirits	envyspirits.gif	35109e706a972cac8006e482faeec370	neutral	none	cast 1 Envy Enthusiast
+3176	Winners Don't Submit Wrong Answers	sad.gif	32c58a4109834786b330ca75a9489dcf	neutral	none

@@ -12442,38 +12442,38 @@
 12413	Hellish lip coil	367287949	hellcoil.gif	accessory	t,d	6
 12414	black sunglasses	291059952	hellglasses.gif	accessory		0	pairs of black sunglasses
 12415	Crimbonium pickaxe	202606721	hellpick.gif	none	t	0
-12416
-12417
-12418
-12419
-12420
-12421
-12422
+12416	Hell diamond	345046394	hellgem1.gif	none	t	0
+12417	Hell ruby	211412558	hellgem6.gif	none	t	0
+12418	Hell sapphire	190503754	hellgem2.gif	none	t	0
+12419	Hell emerald	496783229	hellgem3.gif	none	t	0
+12420	Hell hematite	131905753	hellgem5.gif	none	t	0
+12421	Hell amethyst	822036451	hellgem4.gif	none	t	0
+12422	torment jacks	706393484	tormentjacks.gif	none, combat	t	0
 12423
 12424
 12425
 12426
-12427
+12427	smoldering fireball	932670359	firesnowball.gif	none, usable, curse	t	0
 12428
 12429
 12430
 12431
-12432
+12432	ice-cold bath bomb	314179583	snowball.gif	usable	t	0
 12433
 12434
 12435
 12436
-12437
+12437	can of Stinky String	785834007	stinkystring.gif	none, combat	t	0
 12438
 12439
 12440
 12441
-12442
+12442	cursed top	458216117	cursedtop.gif	none, combat	t	0
 12443
 12444
 12445
 12446
-12447
+12447	slimy hand	730846876	slimyhand.gif	none, usable, curse	t	0
 12448
 12449
 12450
@@ -12484,3 +12484,74 @@
 12455	sublimated cocoa	442665159	coffeecup.gif	potion, usable	t,d	25	cups of sublimated cocoa
 12456	cookie ashes	912099951	cookieash.gif	potion, usable	t,d	25	piles of cookie ashes
 12457	peppermint residue	277513585	candycanestain.gif	potion, usable	t,d	25
+12458
+12459
+12460
+12461
+12462
+12463	shard of Helletite	364854667	helletite.gif	none		0
+12464	Hell nostril	956177336	wormwoodring.gif	none, combat	t	0
+12465	sinful perfume	686132466	jperfume.gif	potion, usable, perishable	t	0
+12466	abandoned beer	935111519	zombiedrink.gif	drink, perishable	t	0
+12467	rickety shackles	169016305	cuffs.gif	potion, usable, perishable	t	0
+12468	desk flask	331455396	flask.gif	drink, perishable	t	0
+12469	model fortress	423308185	sandcastle.gif	potion, usable, perishable	t	0
+12470	charred bunting	509523302	bunting.gif	potion, usable	t	0
+12471	stophenge	175794198	henge.gif	potion, usable, perishable	t	0
+12472	ice cube from Hell	528463308	device6.gif	potion, usable	t	0
+12473	delousing powder	860538492	sack1.gif	none, combat	t	0
+12474	Hell newspaper	927151425	origamimag.gif	potion, usable, perishable	t	0
+12475	pamphlet of banishing	807611273	book5.gif	none, combat	t	0
+12476	old infernal key	652595654	towerkey.gif	none	t	0
+12477	accursed fruit	620169022	hellfruit.gif	food	t	0
+12478	unused birthday cupcake	165007116	cupcake.gif	food, perishable	t	0
+12479	warm toilet hooch	884463018	herbbag.gif	drink, perishable	t	0
+12480	infernal chisel	153332651	chisel.gif	none	t	0
+12481	tortured egg	666523813	torturedegg.gif	food, perishable	t	0
+12482	infernal lightning rod	234885344	lrod.gif	none, combat	t	0
+12483	slightly-burned popcorn	660891513	hellpopcorn.gif	food, perishable	t	0
+12484	twice-burned ashes	572156843	hotashes.gif	potion, usable, perishable	t	0
+12485	old infernal lockbox	160586887	helllockbox.gif	usable	t	0
+12486	accursed flour	437800197	disease.gif	none	t,d	25
+12487	infernal xylophone mallet	301579647	mallet.gif	none, combat	t	0
+12488	ultraconcentrated patchouli oil	232992391	darkvial.gif	potion, usable	t	0
+12489	blood of the damned	703100859	bloodvial.gif	potion, usable	t	0
+12490
+12491
+12492
+12493
+12494
+12495
+12496
+12497
+12498
+12499
+12500
+12501
+12502
+12503
+12504
+12505
+12506
+12507	Grimoire of Wrath	738117821	grimoire4.gif	usable	t	0
+12508
+12509
+12510
+12511
+12512
+12513
+12514
+12515
+12516
+12517
+12518
+12519	Lilith's pudding	947080107	lilithpudding.gif	food, perishable	t	0
+12520
+12521	infernal jigsaw puzzle piece	607258812	hotpuzz.gif	usable	t	0
+12522
+12523
+12524	single pomegranate seed	540239745	pomseed.gif	food, perishable	t	0
+12525	shot of pomegranate schnapps	536172598	pomshot.gif	drink, perishable	t	0
+12526	Helletite ring	291586388	hellering.gif	accessory	t	0
+12527	Helletite earrings	609426224	hellerings.gif	accessory	t	0
+12528	Helletite choker	291655513	hellechoker.gif	accessory	t	0
