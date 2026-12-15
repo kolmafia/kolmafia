@@ -638,6 +638,19 @@ public class MallPriceManagerTest {
     assertThat(MallPriceManager.getSavedSearch(itemId, 2), nullValue());
   }
 
+  @Test
+  public void pricesIgnoreStockAlreadyPurchased() {
+    int itemId = ItemPool.BOTTLE_OF_WINE;
+    var cheap = makeMallItem(itemId, 7, 100);
+    var results = List.of(cheap, makeMallItem(itemId, 6, 104));
+    MallPriceManager.saveMallSearch(itemId, results);
+
+    // Buying six leaves one at 100, even though the original limit was seven.
+    cheap.setQuantity(1);
+    assertThat(MallPriceManager.nthCheapestPrice(5, results), equalTo(104L));
+    assertThat(MallPriceManager.getMallPrice(ItemPool.get(itemId, 6)), equalTo(624L));
+  }
+
   // *** Need tests for getMallPrice(AdventureResult item, float maxAge)
 
   @Test

@@ -247,6 +247,11 @@ public abstract class MallPriceManager {
     MallPriceManager.mallSearches.put(itemId, results);
   }
 
+  private static int purchasableQuantity(PurchaseRequest request) {
+    // Stock can exceed the daily limit or fall below it after a purchase.
+    return Math.min(request.getQuantity(), request.getLimit());
+  }
+
   /** Utility method used to search the mall for a specific item. */
   public static List<PurchaseRequest> getSavedSearch(Integer id, final int needed) {
     // See if we have a saved search for this id
@@ -277,8 +282,7 @@ public abstract class MallPriceManager {
     int available = 0;
 
     for (PurchaseRequest result : filtered) {
-      // Stock can exceed the daily limit or fall below it after a purchase.
-      int count = Math.min(result.getQuantity(), result.getLimit());
+      int count = purchasableQuantity(result);
 
       // If there is an unlimited number of this item
       // available (because this is an NPC store), that is
@@ -414,14 +418,7 @@ public abstract class MallPriceManager {
         continue;
       }
 
-      Long currentPrice = result.getPrice();
-      Integer currentQuantity = prices.get(currentPrice);
-
-      if (currentQuantity == null) {
-        prices.put(currentPrice, result.getLimit());
-      } else {
-        prices.put(currentPrice, currentQuantity + result.getLimit());
-      }
+      prices.merge(result.getPrice(), purchasableQuantity(result), Integer::sum);
     }
 
     Long[] priceArray = new Long[prices.size()];
@@ -448,7 +445,7 @@ public abstract class MallPriceManager {
         continue;
       }
       price = req.getPrice();
-      qty -= req.getLimit();
+      qty -= purchasableQuantity(req);
       if (qty <= 0) {
         return price;
       }
@@ -574,7 +571,7 @@ public abstract class MallPriceManager {
 
     for (PurchaseRequest req : results) {
       price = req.getPrice();
-      int available = req.getLimit();
+      int available = purchasableQuantity(req);
 
       // If we are still looking for the "nth-cheapest price" ...
       if (found < NTH_CHEAPEST_COUNT) {
