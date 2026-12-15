@@ -94,7 +94,7 @@ class ChatManagerTest {
   @ValueSource(strings = {TESTUSERNAME, "ChatManagerTest_User"})
   void filesAPrivateMessageToMeUnderItsSender(final String recipient) {
     try (var _ = withImmediateUserInterface();
-        ChatBuffer closeMe = ChatManager.getBuffer("other player"); ) {
+        ChatBuffer closeMe = ChatManager.getBuffer("other player")) {
       ChatManager.processMessage(new ChatMessage("Other Player", recipient, recipient, false));
       assertThat(closeMe.getContent(), containsString(recipient));
     }
