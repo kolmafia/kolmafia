@@ -8547,7 +8547,11 @@ Effect	Water Wings	Wiki Name: "Water Wings"
 Effect	Waterborne	Avatar: "giant tardigrade"
 Effect	Watermelon On The Brain	Muscle Percent: +200, Muscle Experience Percent: +25
 Effect	Watermelon Seeds of Eternity	Muscle Percent: +400, Muscle Experience Percent: +50
+Effect	Waters of Acheron	Spooky Resistance: +6, Cold Resistance: +6
+Effect	Waters of Cocytus	Stench Resistance: +6, Hot Resistance: +6
 Effect	Waters of Lethe	Stench Resistance: +6, Sleaze Resistance: +6
+Effect	Waters of Pyriphlegethon	Hot Resistance: +6, Spooky Resistance: +6
+Effect	Waters of Styx	Sleaze Resistance: +6, Cold Resistance: +6
 Effect	Wax On Your Shoes	Moxie: +15, Initiative: +25
 Effect	Waxing	Maximum HP Percent: +100, Maximum MP Percent: +50, Initiative: +50
 Effect	Waxing Mystical	MP Regen Min: 3, MP Regen Max: 5
@@ -13718,6 +13722,7 @@ Item	green slime glob	Last Available: "2018-11"
 Item	grey gosling	Free Pull, Last Available: "2022-03"
 Item	grim cellophane	Combat Rate: -5
 Item	Grimoire of Wrath	Last Available: "2026-12"
+Item	Grimoire of Wrath (used)	Last Available: "2026-12"
 Item	grimstone mask	Last Available: "2014-12"
 # grizzled bearskin Adds +50% Muscle to your cowboy boots
 # grody jug: Deals a Buttload of <font color=green>Stench Damage</font>
