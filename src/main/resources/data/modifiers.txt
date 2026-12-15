@@ -6439,6 +6439,7 @@ Effect	Enhanced Archaeologist	Mysticality: +20, Muscle: -5, Moxie: -5
 Effect	Ennerderated	Avatar: "Kleptobrainiac"
 Effect	Enraged	Muscle Percent: +10
 Effect	Entauntauned	Cold Resistance: [pref(entauntaunedColdRes)]
+# Envious Spirits: Deals constant Spooky Damage to your enemies
 Effect	Ermahgerd, Burke	Avatar: "Special Agent Wallace Burke Corrigan"
 Effect	Ermine Eyes	Item Drop: +5
 Effect	Erudite	Mysticality Percent: +10, Spell Damage: +15, Damage Reduction: -10
@@ -8900,6 +8901,7 @@ Skill	Gift of the Scribe	Mysticality Experience: +5
 Skill	Gluteus Maximus	Muscle: +25
 Skill	Gluttony	Experience: -2, Stomach Capacity: +2
 # Gluttony duplicates Opossum's food gains
+# Gluttony Enthusiast: Recover one fullness once per day when eating a large item
 Skill	Gnefarious Pickpocketing	Meat Drop: +10
 Skill	Gnomish Hardigness	Maximum HP Percent: +5
 Skill	Golgi Apparatus	Absorb Stats: +25
@@ -8910,6 +8912,7 @@ Skill	Gorgonzola's Guile	Item Drop: +25
 # Gravitational Compression: +100% Item Drops from Monsters (Scales with your Mysticality)
 Skill	Gravitational Compression	Item Drop: [min(ceil(basemys/5),100)]
 Skill	Greed	Meat Drop: +50, Item Drop: -15
+Skill	Greed Enthusiast	Item Drop: +5
 # Hammer Throw: Level 1: Briefly stun your foe and reduce their stats by 10%
 # Hammer Throw: Level 2: Reduction increased to 15%
 # Hammer Throw: Level 3: Reduction increased to 20%
@@ -9074,6 +9077,7 @@ Skill	Powers of Observatiogn	Item Drop: +10
 Skill	Precision of the Penguin	Critical Hit Percent: [Y]
 Skill	Preternatural Strength	Floor Buffed Muscle: "Mysticality", Maximum HP: -15
 Skill	Pride	Experience: +4, Stomach Capacity: -1
+# Pride Enthusiast: +20% stat gains against Stench-aligned enemies
 # Pride lowers food gains
 Skill	Procgen Ribaldry	Sleaze Damage: +10
 Skill	Prodigious Appetite	Stomach Capacity: +5

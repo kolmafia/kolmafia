@@ -3175,5 +3175,5 @@
 3172
 3173
 3174
-3175
+3175	Envious Spirits	envyspirits.gif	35109e706a972cac8006e482faeec370	neutral	none	cast 1 Envy Enthusiast
 3176	Winners Don't Submit Wrong Answers	sad.gif	32c58a4109834786b330ca75a9489dcf	neutral	none
