@@ -138,6 +138,7 @@ Eager Rice Burrows	100	chocolate hare	chocolate-cherry prairie dog	Rock Pop weas
 Easter Island	100	chocolate chicken	feral bunny	moai	Easter Island Bunny: 0
 El Vibrato Island	100	bizarre construct	hulking construct	industrious construct	lonely construct	menacing construct	towering construct
 Elf Alley	100	Hobelf	Uncle Hobo: 0
+Endless Hell Labyrinth	-1
 Engineering	100	Battlesuit Bugbear Type	bugbear drone	liquid metal bugbear
 Exposure Esplanade	-1	Cold hobo	Frosty: 0
 Fastest Adventurer Contest	100	Cheetahman	Microwave Magus	Kung-Fu Hustler	Tasmanian Dervish: 0

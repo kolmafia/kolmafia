@@ -9,6 +9,7 @@
 5-hour acrimony	5	1	awesome	0	0	0	0	+10 PvP fights
 1950 Vampire Vintner wine	1	1	awesome	5	0	0	0	Unspaded, WINE
 a little sump'm sump'm	4	4	good	10-14	0	25-27	8-10
+abandoned beer	1	1	EPIC	0	0	0	0	Unspaded
 acceptable vodka	3	1	decent	4-5	0	20-30	10-20
 accidental cider	3	1	decent	3-6	0	0	0
 Acqua Del Piatto Merlot	1	10	super ultra mega turbo EPIC	3-10	60	60	60	WINE
@@ -212,6 +213,7 @@ Das Sauerlager	3	1	decent	4-5	0	20-30	10-20
 day-old beer	1	1	crappy	1	0	0	0	BEER, CANNED
 decanter of fine Scotch	4	9	awesome	18-22	5-10	5-10	50-80
 Desert Island Iced Tea	5	1	good	12-13	0	0	0	15 Castaway Physique (+25% Muscle)
+desk flask	1	1	EPIC	0	0	0	0	Unspaded
 dew yoana lei	3	4	decent	5-6	0	34-80	0	20 Brined Liver
 dew yoana salacious lei	4	8	good	10-14	0	60-115	0	30 Brined Liver
 Dinsey Whinskey	2	5	EPIC	9-12	10-20	10-20	10-20	30 The Dinsey Spirit (+40% Item Drop)
@@ -658,6 +660,7 @@ shot of nepenthe schnapps	2	2	awesome	5-8	0	12-18	0	10 Memento Moir&eacute; (+3 
 shot of orange schnapps	1	1	decent	2	3-5	0	0
 shot of peach schnapps	2	8	good	4-8	0	0	14-20
 shot of pear schnapps	2	8	good	4-8	0	14-20	0
+shot of pomegranate schnapps	3	1	super ultra mega turbo EPIC	0	0	0	0	Unspaded
 shot of rotgut	1	1	good	2-3	10-12	10-12	10-12	lose 20-28 HP
 Shot of the Living Dead	2	8	awesome	8-9	30-40	0	0	15 Creepypasted (+50 Spooky Dam)
 shot of tomato schnapps	1	1	decent	2	1-2	1-2	1-2
@@ -788,6 +791,7 @@ VYKEA mead	2	7	awesome	8-10	5-10	5-10	20-40
 warbear bearserker mead	3	1	awesome	12-15	5-10	5-10	5-10	40 Warbear Warlust (+60 WarBear Armor Penetration), WINE
 warbear blizzard mead	3	1	awesome	12-15	5-10	5-10	5-10	40 Warbear Blubber (Serious Supercold resistance), WINE
 warbear feasting mead	3	1	awesome	12-15	5-10	5-10	5-10	40 Warbear Loot Lust (+15% Items from WarBears), WINE
+warm toilet hooch	1	1	EPIC	0	0	0	0	Unspaded
 wasabi-infused sake	3	1	good	6-8	6-8	8-8	6-8	30 Wasabi With You (+150% weapon dmg), WINE
 water purification pills	3	1	decent	6	25-35	25-35	25-35
 wax booze	2	1	awesome	8-9	20-25	20-25	20-25	30 Waxing (+100% HP, +50% MP, +50 Init)
