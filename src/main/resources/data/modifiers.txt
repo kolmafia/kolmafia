@@ -7248,6 +7248,7 @@ Effect	Marinated	Muscle: +15, Mysticality: +15
 Effect	Mark of Candy Cain	Critical Hit Percent: +20, Spell Critical Percent: +20
 Effect	Martially-Minded	Weapon Damage: +50, Weapon Damage Percent: +25
 Effect	Matador Nemesis	Avatar: "raging bull"
+Effect	Material Puzzler	Weapon Damage: +25, Spell Damage: +25, Damage Absorption: +200, Damage Reduction: 10, Monster Level: -10
 Effect	Material Witness	Meat Drop: +10
 Effect	Materiel Intel	Item Drop: +100
 Effect	Mathematically Precise	Combat Item Damage Percent: 50
