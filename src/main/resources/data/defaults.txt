@@ -2103,6 +2103,7 @@ user	_cheerleaderSteam	200
 user	_chestXRayUsed	0
 user	_chibiAdventures	0
 user	_chibiChanged	false
+user	_chickenVaporUsed	false
 user	_chipBags	0
 user	_chocolateCigarsUsed	0
 user	_chocolateCoveredPingPongBallsUsed	0
