@@ -3307,9 +3307,17 @@ Item	heart of the volcano	HP Regen Min: 10, HP Regen Max: 20, MP Regen Min: 2, M
 Item	Heartstone	All Attributes Percent: +25, Experience: +3, HP Regen Min: 15, HP Regen Max: 20, Single Equip, Last Available: "2026-02", Conditional Skill (Equipped): "Steal Monster's Heart", Conditional Skill (Equipped): "Heartstone: %kill", Conditional Skill (Equipped): "Heartstone: %banish", Conditional Skill (Equipped): "Heartstone: %stun", Conditional Skill (Equipped): "Heartstone: %luck", Conditional Skill (Equipped): "Heartstone: %pals", Conditional Skill (Equipped): "Heartstone: %buff"
 Item	heat-resistant gloves	Hot Resistance: +4, Weapon Damage Percent: -50, Fumble: 2, Single Equip, Last Available: "2015-08"
 Item	heat-resistant necktie	Hot Resistance: +4, Spell Damage: -50, Single Equip, Last Available: "2015-08"
+# Hellbarf belt buckle: Repeats your biggest stench damage each round
+Item	Hellbarf belt buckle	Single Equip, Last Available: "2026-12"
 Item	Helletite choker	Damage Absorption: +300, Last Available: "2026-12"
 Item	Helletite earrings	Maximum HP / MP: +250, Last Available: "2026-12"
 Item	Helletite ring	Maximum HP: +500, Single Equip, Last Available: "2026-12"
+# Hellflame belt buckle: Repeats your biggest hot damage each round
+Item	Hellflame belt buckle	Single Equip, Last Available: "2026-12"
+# Hellforged belt buckle: Repeats your biggest physical damage each round
+Item	Hellforged belt buckle	Single Equip, Last Available: "2026-12"
+# Hellfrost belt buckle: Repeats your biggest cold damage each round
+Item	Hellfrost belt buckle	Single Equip, Last Available: "2026-12"
 Item	Hellish belt	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish bib	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish face-knife	Changes Your Avatar, Single Equip, Last Available: "2026-12"
@@ -3317,6 +3325,10 @@ Item	Hellish lip coil	Changes Your Avatar, Single Equip, Last Available: "2026-1
 Item	Hellish pocketwatch	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish poppet	Changes Your Avatar, Single Equip, Last Available: "2026-12"
 Item	Hellish swizzle stick	Changes Your Avatar, Single Equip, Last Available: "2026-12"
+# Hellscream belt buckle: Repeats your biggest spooky damage each round
+Item	Hellscream belt buckle	Single Equip, Last Available: "2026-12"
+# Hellsmut belt buckle: Repeats your biggest sleaze damage each round
+Item	Hellsmut belt buckle	Single Equip, Last Available: "2026-12"
 Item	Helps-You-Sleep	Initiative: +75, Critical Hit Percent: +10, Single Equip, Blind
 # hemp string
 Item	hewn moon-rune spoon	Experience: +3, Familiar Weight: +5, Critical Hit Percent: +10, Spell Damage: +10, Initiative: +25, Rollover Effect: "Spoon Boon", Rollover Effect Duration: 50, Muscle: +5, Mysticality: +5, Moxie: +5, Maximum HP: +25, Maximum MP: +25, Single Equip, Last Available: "2019-06", Alters Page Text, Drops Items, Conditional Skill (Equipped): "Dragoon Platoon", Conditional Skill (Equipped): "Spittoon Monsoon", Conditional Skill (Equipped): "Festoon Buffoon"
@@ -6951,6 +6963,7 @@ Effect	I Am the Slaw!	Monster Level: +20
 Effect	I See Everything Thrice!	Item Drop: +33
 Effect	I'll Have the Soup	Maximum HP Percent: +300, Damage Reduction: 20, Damage Absorption: +100
 Effect	I'm Smarter Than a Drunken Sailor	Mysticality Experience: +2
+Effect	Ice In Your Blood In Your Veins	Maximum HP Percent: +100
 Effect	Ice Packed	HP Regen Min: 10, HP Regen Max: 15
 Effect	Icebergled	Avatar: "Iceberglar"
 Effect	Iced and Tainted	Sprinkle Drop: +25, Cold Damage: +15, Spell Critical Percent: +5
@@ -7117,6 +7130,7 @@ Effect	L'instinct F&eacute;lin	Moxie: +30
 Effect	La Bamba	Item Drop: +3
 Effect	La Oscuridad Adentro	Spooky Spell Damage: +13, Spooky Damage: +13, Mysticality Experience: +3
 Effect	Lack of Body-Building	Muscle Percent: +50, Weapon Damage Percent: +25
+Effect	Lacryma Diaboli	Hot Resistance: +3, Cold Resistance: +3, Stench Resistance: +3, Spooky Resistance: +3, Sleaze Resistance: +3
 Effect	Lantern-Charged	Spell Damage Percent: +50, Initiative: +50, Experience: +3, Item Drop: +100, MP Regen Min: 5, MP Regen Max: 10
 Effect	Lapdog	Initiative: +30, Stench Damage: +25, Monster Level: +20
 Effect	Larger	Muscle Percent: +100, Mysticality Percent: +100, Moxie Percent: +100
@@ -7234,6 +7248,7 @@ Effect	Marinated	Muscle: +15, Mysticality: +15
 Effect	Mark of Candy Cain	Critical Hit Percent: +20, Spell Critical Percent: +20
 Effect	Martially-Minded	Weapon Damage: +50, Weapon Damage Percent: +25
 Effect	Matador Nemesis	Avatar: "raging bull"
+Effect	Material Puzzler	Weapon Damage: +25, Spell Damage: +25, Damage Absorption: +200, Damage Reduction: 10, Monster Level: -10
 Effect	Material Witness	Meat Drop: +10
 Effect	Materiel Intel	Item Drop: +100
 Effect	Mathematically Precise	Combat Item Damage Percent: 50
@@ -9161,6 +9176,7 @@ Skill	Slimy Sinews	Maximum HP: [pref(skillLevel46)*2]
 Skill	Slimy Synapses	Maximum MP: [pref(skillLevel47)]
 # Sloppy Secrets: You get more bang (huh huh) for your buck at the diner
 Skill	Sloth	Damage Reduction: 8, Initiative: -25
+Skill	Sloth Enthusiast	Free Rests: 5
 Skill	Small Intestine	Absorb Adventures: +2
 Skill	Small Left Kidney	Maximum HP Percent: +40
 Skill	Snow-Cooling System	Cold Damage: +15
@@ -9604,6 +9620,7 @@ Item	&quot;meat&quot; stick	Effect: "Empty Inside", Effect Duration: 50, Last Av
 Item	3vi1 pr0n m4nic0tti	Effect: "[599]A Little Bit Evil", Effect Duration: 10
 Item	20-lb can of rice and beans	Effect: "Stuffed", Effect Duration: 100, Last Available: "2022-05"
 Item	a dance upon the palate	Last Available: "2010-04"
+Item	absent turkey	Last Available: "2026-12"
 Item	acceptable mayolus	Last Available: "2015-05"
 Item	accursed fruit	Last Available: "2026-12"
 Item	Affirmation Cookie	Last Available: "2017-05"
@@ -9647,6 +9664,8 @@ Item	black forest cake	Effect: "Sugar Rush", Effect Duration: 5
 Item	black pudding	Wiki Name: "black pudding (food)"
 Item	black rose bowl	Last Available: "2026-10"
 Item	blob-shaped Crimbo cookie	Effect: "Amorphous Cheer", Effect Duration: 10, Last Available: "2023-06"
+# bloodsicle: Tastes much better in December
+Item	bloodsicle	Effect: "Ice In Your Blood In Your Veins", Effect Duration: 50, Last Available: "2026-12"
 Item	blueberry muffin	Effect: "All Blued Up", Effect Duration: 25
 Item	blueberry-frosted king cake	Last Available: "2008-12"
 Item	blunt cat claw	Effect: "Feline Ferocity", Effect Duration: 30, Last Available: "2011-09"
@@ -9750,6 +9769,8 @@ Item	Deep Dish of Legend	Effect: "In the Depths", Effect Duration: 100, Last Ava
 Item	denastified haunch	Effect: "Faerie Fortune", Effect Duration: 30, Last Available: "2018-04"
 Item	devil dog	Effect: "Devil Inside", Effect Duration: 30
 Item	deviled egg	Last Available: "2013-11"
+# deviled ham: Tastes much better in December
+Item	deviled ham	Last Available: "2026-12"
 Item	diabolic pizza	Lasts Until Rollover, Last Available: "2019-11"
 # dinner roll: Selling Price: <b>1 Meat.</b><p><center><b><font color=blue>Deals Physical Damage based on your Muscle when used as a combat item
 Item	dinner roll	Last Available: "2013-11"
@@ -10275,6 +10296,8 @@ Item	bottle of Evermore	Effect: "The Dark Lord Rides in Force Tonight", Effect D
 Item	bottle of extra-dark rhum	Last Available: "2019-04"
 Item	bottle of Fishhead 900-Day IPA	Effect: "A Real Head for Fish", Effect Duration: 50, Last Available: "2016-04"
 Item	bottle of Greedy Dog	Effect: "Covetin' Drunk", Effect Duration: 20, Last Available: "2013-09"
+# bottle of Lacryma Diaboli: Tastes much better in December
+Item	bottle of Lacryma Diaboli	Effect: "Lacryma Diaboli", Effect Duration: 50, Last Available: "2026-12"
 Item	bottle of Lambada Lambic	Effect: "Dancin' Drunk", Effect Duration: 20, Last Available: "2013-09"
 Item	bottle of norwhiskey	Effect: "Norwhalloped", Effect Duration: 50, Last Available: "2015-11"
 Item	bottle of Old Pugilist	Effect: "Fightin' Drunk", Effect Duration: 20, Last Available: "2013-09"
@@ -10727,6 +10750,7 @@ Item	Velvet Veil	Last Available: "2024-01"
 Item	vesper	Last Available: "2004-12"
 Item	Vesperebus	Effect: "Hell of a Hangover", Effect Duration: 66, Last Available: "2026-12"
 Item	vintage smart drink	Effect: "Smart Drunk", Effect Duration: 1
+Item	virgin sex on the beach	Last Available: "2026-12"
 Item	vodka barracuda	Effect: "Mer-kinkiness", Effect Duration: 40, Last Available: "2017-03"
 Item	vodka cranberry sauce	Effect: "Cranberry Cordiality", Effect Duration: 5, Last Available: "2025-11"
 Item	Vodka Matryoshka	Last Available: "2011-12"
@@ -12883,6 +12907,8 @@ Item	chewable paper	Free Pull, Last Available: "2014-08"
 Item	Chewsick Copperbottom's notes	Lasts Until Rollover, Last Available: "2018-04"
 Item	ChibiBuddy&trade; (off)	Last Available: "2012-12"
 Item	ChibiBuddy&trade; (on)	Last Available: "2012-12"
+# chicken vapor: Grants 5 adventures (once per day)
+Item	chicken vapor	Last Available: "2026-12"
 # Chinese curse words: Stuns your opponent for a few rounds
 Item	Chinese curse words	Last Available: "2013-12"
 # chipotle wasabi cilantro aioli: Deals 30-40 Physical Damage and 8-10 Prismatic Damage
@@ -14785,6 +14811,14 @@ Item	pressed black garden rose	Last Available: "2026-10"
 # print screen button: Copies a Monster
 Item	print screen button	Last Available: "2016-05"
 Item	pristine piranha seed	Last Available: "2020-03"
+# Proclamation of Hell's Bleakest Expanses: Grants a Name Decoration
+Item	Proclamation of Hell's Bleakest Expanses	Last Available: "2026-12"
+# Proclamation of Hell's Depraved Depths: Grants a Name Decoration
+Item	Proclamation of Hell's Depraved Depths	Last Available: "2026-12"
+# Proclamation of Hell's Foulest Pits: Grants a Name Decoration
+Item	Proclamation of Hell's Foulest Pits	Last Available: "2026-12"
+# Proclamation of Hell's Toasty Fire: Grants a Name Decoration
+Item	Proclamation of Hell's Toasty Fire	Last Available: "2026-12"
 # procrastination potion: Causes Enemy to Put Off Attacking You
 Item	Procrastinator locker key	Last Available: "2017-04"
 Item	profane eye patch	Sleaze Damage: +3
