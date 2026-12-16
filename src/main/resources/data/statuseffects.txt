@@ -3165,8 +3165,8 @@
 3162	Thou Art Ash	cross.gif	ae0d2d7c79e2b682e982c7b8a1cd998e	neutral	none	use 1 twice-burned ashes
 3163	Like a Hippy From Hell	darkvial.gif	e03a56a10d9d990de3ca909d2ce21909	neutral	none	use 1 ultraconcentrated patchouli oil
 3164	Damned with the Blood	bloodvial.gif	b9bb6586dc18163f09ad90d2102cc900	neutral	none	use 1 blood of the damned
-3165
-3166
+3165	Ice In Your Blood In Your Veins	bloodcicle.gif	cac6295fd895a6d99ed99c4ebb4c95cc	neutral	none	eat 1 bloodsicle
+3166	Lacryma Diaboli	wine2.gif	2b1670822af3bfa9c170f262d8e0a50c	neutral	none	drink 1 bottle of Lacryma Diaboli
 3167
 3168	Waters of Acheron	blackfire.gif	072ac4a34b4fc77e6e1a2bf1b0535648	neutral	none
 3169	Waters of Lethe	blackcold.gif	6f8b91136e98416b2a231f63374eb1f0	neutral	none
@@ -3177,3 +3177,4 @@
 3174
 3175	Envious Spirits	envyspirits.gif	35109e706a972cac8006e482faeec370	neutral	none	cast 1 Envy Enthusiast
 3176	Winners Don't Submit Wrong Answers	sad.gif	32c58a4109834786b330ca75a9489dcf	neutral	none
+3177	Material Puzzler	float_rock.gif	08ebf886b68b073b637f79219823e314	neutral	none

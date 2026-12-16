@@ -1,15 +1,22 @@
 package internal.helpers;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Comparator;
 import net.sourceforge.kolmafia.KoLConstants;
 
 public class Utilities {
 
-  public static void verboseDelete(Path path) {
-    File deleteMe = path.toFile();
-    verboseDelete(deleteMe);
+  public static void verboseDelete(Path deleteMePath) {
+    String fileName = deleteMePath.toString();
+    try {
+      Files.deleteIfExists(deleteMePath);
+    } catch (IOException e) {
+      System.out.println(fileName + " not deleted, exception thrown: " + e);
+    }
   }
 
   public static void verboseDelete(String name) {
@@ -18,20 +25,8 @@ public class Utilities {
   }
 
   public static void verboseDelete(File deleteMe) {
-    String fileName = deleteMe.toString();
-    if (deleteMe.exists()) {
-      try {
-        boolean deleted = deleteMe.delete();
-        if (!deleted) {
-          System.out.println(
-              fileName
-                  + " not deleted but no exception thrown. Still exists? "
-                  + deleteMe.exists());
-        }
-      } catch (Exception e) {
-        System.out.println(fileName + " not deleted with exception " + e);
-      }
-    }
+    Path deleteMePath = Paths.get(deleteMe.getAbsolutePath());
+    verboseDelete(deleteMePath);
   }
 
   public static void deleteSerFiles(String username) {
@@ -40,5 +35,14 @@ public class Utilities {
     verboseDelete(dest);
     dest = Paths.get(KoLConstants.ROOT_LOCATION + "/data/" + part + "_turns.ser");
     verboseDelete(dest);
+  }
+
+  public static void deleteDirectoryAndContents(String topLevel) {
+    Path root = Paths.get(KoLConstants.ROOT_LOCATION + topLevel);
+    try (var walker = Files.walk(root)) {
+      walker.sorted(Comparator.reverseOrder()).forEach(Utilities::verboseDelete);
+    } catch (IOException e) {
+      System.out.println("Exception walking " + root + " " + e);
+    }
   }
 }

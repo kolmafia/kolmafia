@@ -6415,6 +6415,10 @@ public class UseItemRequest extends GenericRequest {
         }
         Preferences.setBoolean("_blackRoseGardenToday", true);
         break;
+
+      case ItemPool.CHICKEN_VAPOR:
+        Preferences.setBoolean("_chickenVaporUsed", true);
+        return;
     }
 
     if (CampgroundRequest.isWorkshedItem(itemId)) {

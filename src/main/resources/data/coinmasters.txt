@@ -1841,3 +1841,9 @@ A Demonic Store	ROW1772	ice-cold bath bomb	Hell sapphire
 A Demonic Store	ROW1777	can of Stinky String	Hell emerald
 A Demonic Store	ROW1782	cursed top	Hell hematite
 A Demonic Store	ROW1787	slimy hand	Hell amethyst
+A Demonic Store	ROW1763	deviled ham	Hell diamond (10)
+A Demonic Store	ROW1768	chicken vapor	Hell ruby (10)
+A Demonic Store	ROW1773	bloodsicle	Hell sapphire (10)
+A Demonic Store	ROW1778	bottle of Lacryma Diaboli	Hell emerald (10)
+A Demonic Store	ROW1783	absent turkey	Hell hematite (10)
+A Demonic Store	ROW1788	virgin sex on the beach	Hell amethyst (10)
