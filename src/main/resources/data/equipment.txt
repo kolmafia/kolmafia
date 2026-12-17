@@ -87,6 +87,7 @@ crappy Mer-kin mask	200	Mox: 85
 crepe paper phrygian cap	50	none
 Crimbo hat	100	Mox: 35
 Crimbuccaneer tricorn	50	none
+crown of Hell	250	Mox: 200
 Crown of the Goblin King	70	Mox: 20
 crown of thorns	10	none
 Crown of Thrones	100	none
@@ -97,6 +98,7 @@ cursed tricorn hat	200	Mox: 50
 cybervisor	100	none
 Daylight Shavings Helmet	100	none
 demon-horned hat	70	Mox: 20
+demonhorn cap	66	none
 depleted Crimbonium football helmet	100	Mus: 30
 depleted Grimacite ninja mask	100	Mox: 35
 devilbone helmet	120	Mox: 40
@@ -1992,6 +1994,7 @@ Chalice of the Malkovich Prince	0	none
 chalk chalice	50	none
 charged druidic orb	10	none
 charged magnet	30	none
+charred marionette	0	none
 chiffon chamberpot	50	none
 chipped coffee mug	50	none
 chocolate and nylons detector	10	Mys: 20
@@ -2020,6 +2023,7 @@ Crimbuccaneer lantern	100	none
 Crimbuccaneer war standard	50	none
 crumbling rabbit's foot	50	none
 crumbling skull	0	none
+crusty sock monkey	0	none
 cuddly teddy bear	125	Mys: 47
 Cup of 13s	100	none
 cup of infinite pencils	150	Mus: 175
@@ -2059,6 +2063,7 @@ Elf Guard safety bear	10	none
 Elf Guard war standard	50	none
 Elizabeth's Dollie	120	Mys: 45
 Ellsbury's skull	100	Mys: 35
+Emetize-Me Emily	0	none
 enchanted brass knuckles	50	Mys: 10
 enchanted fire extinguisher	0	Mys: 200
 encrypted micro-cassette recorder	10	none
@@ -2070,6 +2075,7 @@ faded red protest sign	0	none
 fake hand	10	none
 fake washboard	200	Mus: 50	shield: 13
 familiar scrapbook	100	none
+familiar shackle	0	none
 fancy marzipan briefcase	100	Mys: 10
 fancy opera glasses	50	Mys: 10
 fiberglass fetish	120	Mus: 40
@@ -2193,6 +2199,7 @@ LOV Elephant	100	Mus: 25	shield: 6
 low-budget shield	60	none	shield: 3
 lucky lighter	35	Mys: 2
 mad scientist's sock monkey	110	Mys: 40
+Madness Ball	0	none
 magic lamp	30	none
 magical ice cubes	30	none
 makeshift castanets	160	Mox: 150
@@ -2331,6 +2338,7 @@ rusty old lantern	200	Mys: 85
 rxr shield	100	Mus: 35	shield: 6
 SalesCo sample kit	50	none
 sawblade shield	180	Mus: 75	shield: 11
+scepter of Hell	0	none
 Scepter of Loathing	200	Mys: 150
 Sceptre of the Torremolinos Prince	0	none
 Science Notebook	0	Mys: 11
@@ -2364,6 +2372,7 @@ smirking shrunken head	170	Mys: 70
 snake shield	115	Mus: 42	shield: 7
 snapdragon pistil	70	Mys: 20
 snarling wolf shield	115	Mus: 42	shield: 7
+snow devil	0	none
 snow mobile	100	none
 snowstick	225	Mys: 200
 sock monkey	110	Mys: 40

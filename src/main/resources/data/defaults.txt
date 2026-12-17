@@ -2349,6 +2349,7 @@ user	_gnomePart	false
 user	_godLobsterFights	0
 user	_goldenMoneyCharge	0
 user	_gongDrops	0
+user	_goreFoeUsed	0
 user	_gothKidCharge	0
 user	_gothKidFights	0
 user	_governmentPerDiemUsed	false

@@ -117,6 +117,7 @@ Cast	Fix Jukebox	_peteJukeboxFixed	3
 Cast	Generate Irony	_generateIronyUsed	[pref(skillLevel245)]
 Cast	Gingerbread Mob Hit	_gingerbreadMobHitUsed
 Cast	Give Your Opponent the Stinkeye	_stinkyCheeseBanisherUsed
+Cast	Gore Your Foe	_goreFoeUsed	11
 Cast	Grab a Cold One	_coldOne
 Cast	Gulp Latte	_latteDrinkUsed
 Cast	Heartstone: %kill	_heartstoneKillUsed	5

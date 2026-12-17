@@ -1190,6 +1190,7 @@
 7603	Chiasso de los Muertos	cdlm.gif	combat	8	0
 7604	Juvenile Refrain	bawdyrefrain.gif	combat	11	0
 7605	Line of Zydeco	line.gif	combat	15	0
+7606	Gore Your Foe	1hornhat.gif	combat	30	0
 
 # Skills granted by books on your Mystical Bookshelf
 # These skills were renumbered.  This section kept for historical purposes only.
