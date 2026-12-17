@@ -12464,7 +12464,7 @@
 12435
 12436
 12437	can of Stinky String	785834007	stinkystring.gif	none, combat	t	0	cans of Stinky String
-12438	bottle of Lacryma Diaboli	998371412	wine2.gif	drink	t	0
+12438	bottle of Lacryma Diaboli	998371412	wine2.gif	drink	t	0	bottles of Lacryma Diaboli
 12439	Emetize-Me Emily	112720723	barfdoll.gif	offhand	t	0
 12440
 12441
@@ -12474,7 +12474,7 @@
 12445
 12446
 12447	slimy hand	730846876	slimyhand.gif	none, usable, curse	t	0
-12448	virgin sex on the beach	282877659	chamfluteu.gif	drink	t	0
+12448	virgin sex on the beach	282877659	chamfluteu.gif	drink	t	0	virgin sexes on the beach
 12449	crusty sock monkey	788479439	crustmonkey.gif	offhand	t	0
 12450
 12451
