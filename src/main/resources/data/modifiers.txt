@@ -173,6 +173,7 @@ Item	crappy Mer-kin mask	Stench Resistance: +3, Item Drop: -25, Initiative: -50,
 Item	crepe paper phrygian cap	Muscle: +10, Stench Damage: +10, Stench Spell Damage: +10, Last Available: "2025-12", Conditional Skill (Equipped): "Pull down your crepe paper phrygian cap"
 Item	Crimbo hat	Spooky Resistance: +1, Last Available: "2004-10", Familiar Effect: "1.75xVolley, 1.75xLep, cap 25"
 Item	Crimbuccaneer tricorn	Last Available: "2023-12"
+Item	crown of Hell	All Resistance: +2, Spooky Damage: +20, Stench Damage: +20, Hot Damage: +20, Cold Damage: +20, Sleaze Damage: +20, Last Available: "2026-12"
 Item	Crown of the Goblin King	Muscle: +10, Familiar Effect: "2xBarrr, 1xGhuol, cap 17"
 Item	crown of thorns	Thorns: 1
 # Crown of Thrones: Put a Familiar In It!
@@ -186,6 +187,8 @@ Item	cybervisor	RAM: +3, Last Available: "2025-12"
 # Daylight Shavings Helmet: Keeps your facial hair stylish at all times
 Item	Daylight Shavings Helmet	Experience: +3, Adventures: +5, Familiar Weight: +5, Last Available: "2021-11"
 Item	demon-horned hat	Moxie: +4, Familiar Effect: "hot atk, 1xLep, cap 17"
+# demonhorn cap: Gore your foe eleven times per day
+Item	demonhorn cap	Weapon Damage Percent: +66, Conditional Skill (Equipped): "Gore Your Foe", Last Available: "2026-12"
 # depleted Crimbonium football helmet: Reduce all damage taken from monster attacks by 50%
 Item	depleted Crimbonium football helmet	Initiative: -50, Last Available: "2021-12"
 Item	depleted Grimacite ninja mask	Moxie Percent: [5*G], PvP Fights: [G], Last Available: "2011-12", Familiar Effect: "1xBarrr, 1xFairy, cap 25"
@@ -2270,6 +2273,8 @@ Item	chalk chalice	Maximum MP: +15, Hot Spell Damage: +20, Last Available: "2019
 Item	charged druidic orb	Lasts Until Rollover, Last Available: "2018-04"
 # charged magnet: Radiates a Strange Energy
 Item	charged magnet	Maximum MP: +5, MP Regen Min: 1, MP Regen Max: 2, Last Available: "2009-09"
+# charred marionette: Damages and staggers your enemies at the start of combat
+Item	charred marionette	Last Available: "2026-12"
 Item	chiffon chamberpot	Mysticality: +10, Sleaze Damage: +10, Sleaze Spell Damage: +10, Last Available: "2023-12", Damage Aura: 1
 Item	chipped coffee mug	Maximum HP: +30, Maximum MP: +15, Last Available: "2020-04"
 # chocolate and nylons detector: Helps you find chocolates and nylons
@@ -2298,6 +2303,8 @@ Item	Crimbo tree flocker	Cold Damage: +10, Last Available: "2012-12"
 Item	Crimbuccaneer lantern	Hat / Pants Drop: +50, Weapon Drop: +50, Accessory Drop: +50, Last Available: "2023-12"
 Item	Crimbuccaneer war standard	Pirate Warfare Effectiveness: +50, Initiative: +25, Last Available: "2023-12"
 Item	crumbling rabbit's foot	Meat Drop: +30, Last Available: "2020-04"
+# crusty sock monkey: Damages and staggers your enemies at the start of combat
+Item	crusty sock monkey	Last Available: "2026-12"
 Item	cuddly teddy bear	Monster Level: +10, Last Available: "2014-10", Conditional Skill (Equipped): "Overload Teddy Bear"
 # Cup of 13s: Find random booze lying around after fights
 # Cup of 13s: Mix your own drinks, out of almost anything
@@ -2346,6 +2353,8 @@ Item	Elf Guard safety bear	Last Available: "2023-12"
 Item	Elf Guard war standard	Elf Warfare Effectiveness: +50, MP Regen Min: 4, MP Regen Max: 8, Last Available: "2023-12"
 Item	Elizabeth's Dollie	Cold Resistance: +4, Spooky Spell Damage: +25
 Item	Ellsbury's skull	Meat Drop: +10, Item Drop: +10, Last Available: "2010-09"
+# Emetize-Me Emily: Damages and staggers your enemies at the start of combat
+Item	Emetize-Me Emily	Last Available: "2026-12"
 Item	enchanted brass knuckles	Critical Hit Percent: +5
 Item	enchanted fire extinguisher	All Spells Cast Are Cold, Spell Damage Percent: +100, Cold Spell Damage: +30, Last Available: "2012-07"
 # encrypted micro-cassette recorder: Optimized for Pun-Recording
@@ -2359,6 +2368,8 @@ Item	faded red protest sign	Last Available: "2015-12"
 Item	fake hand	Weapon Damage: -1, Last Available: "2006-04"
 Item	fake washboard	Muscle Experience Percent: +25, Damage Absorption: +50, Accessory Drop: +75, Last Available: "2015-04"
 Item	familiar scrapbook	HP Regen Min: [4+min(30,pref(scrapbookCharges)/10)], HP Regen Max: [6+min(30,pref(scrapbookCharges)/10)], MP Regen Min: [2+min(30,pref(scrapbookCharges)/10)], MP Regen Max: [3+min(30,pref(scrapbookCharges)/10)], Muscle Experience Percent: [5+min(10,pref(scrapbookCharges)/10)], Mysticality Experience Percent: [5+min(10,pref(scrapbookCharges)/10)], Moxie Experience Percent: [5+min(10,pref(scrapbookCharges)/10)], Familiar Weight: +5, Familiar Experience: +1, Moxie: [gte(pref(scrapbookCharges),1111)], Last Available: "2021-06", Conditional Skill (Equipped): "Show Your Boring Familiar Pictures"
+# familiar shackle: Your Familiars Are Not Going To Like This
+Item	familiar shackle	Familiar Weight: +25, Last Available: "2026-12"
 Item	fancy marzipan briefcase	MP Regen Min: 4, MP Regen Max: 8, Combat Rate: -10, Lasts Until Rollover, Last Available: "2016-12"
 Item	fancy opera glasses	Meat Drop: +5, Item Drop: +5
 # fiberglass fetish: A Seal Spirit will accompany you in combat
@@ -2496,6 +2507,8 @@ Item	Loathing Legion tape measure	Critical Hit Percent: +10, Softcore Only, Last
 Item	LOV Elephant	Damage Reduction: 10, Last Available: "2017-02"
 Item	lucky lighter	Hot Damage: +6, Critical Hit Percent: +5
 Item	mad scientist's sock monkey	Moxie: +3, Last Available: "2006-12"
+# Madness Ball: Damages and staggers your enemies at the start of combat
+Item	Madness Ball	Last Available: "2026-12"
 Item	magic lamp	Mysticality: +5
 Item	magical ice cubes	Cold Damage: +1
 Item	makeshift castanets	DB Combat Damage: +10, Class: "Disco Bandit"
@@ -2656,6 +2669,7 @@ Item	rusty kettle bell	Muscle Percent: +50, Last Available: "2020-04"
 Item	rxr shield	Damage Absorption: +10, Last Available: "2010-06"
 Item	SalesCo sample kit	Meat Drop: [30*event(December)], Last Available: "2020-12"
 Item	sawblade shield	Weapon Damage: +11
+Item	scepter of Hell	Muscle: +6, Mysticality: +6, Moxie: +6, Last Available: "2026-12"
 Item	Scepter of Loathing	Critical Hit Percent: +15, Spell Critical Percent: +15, Spooky Resistance: +5, Cloathing
 Item	Sceptre of the Torremolinos Prince	Mysticality Percent: +12, Last Available: "2011-10"
 # Science Notebook: Allows you to collect data about Tentacles
@@ -2689,6 +2703,8 @@ Item	smirking shrunken head	Damage Aura: 1
 Item	snake shield	Muscle: +6, Synergetic
 Item	snapdragon pistil	All Spells Cast Are Hot, Spell Critical Percent: +5, Last Available: "2010-03"
 Item	snarling wolf shield	Maximum HP: +40, Synergetic
+# snow devil: Damages and staggers your enemies at the start of combat
+Item	snow devil	Last Available: "2026-12"
 Item	snow mobile	Maximum MP: +20, Lasts Until Rollover, Last Available: "2014-01", Lantern: 1, Lantern Element: "Cold"
 Item	snowstick	Cold Spell Damage: +80
 Item	sock monkey	Moxie: +3, Last Available: "2005-12"
@@ -6206,6 +6222,7 @@ Effect	Crepe Paper Pedestrian Cacophony	Combat Rate: +5
 Effect	Crepe Paper Puzzled	Experience: +5
 Effect	Crepe Paper Rainbow	Hot Spell Damage: +10, Cold Spell Damage: +10, Spooky Spell Damage: +10, Stench Spell Damage: +10, Sleaze Spell Damage: +10
 Effect	Crimbeau'd	Familiar Weight: +10, Item Drop: +25, Meat Drop: +50
+Effect	Crimbo Crystal	Maximum HP Percent: +100, Maximum MP Percent: +100
 Effect	Crimbo Epiphany	Mysticality Percent: +10
 Effect	Crimbo Flavor	Spell Damage: +30
 Effect	Crimbo Nostalgia	Experience: +5
@@ -8492,6 +8509,7 @@ Effect	Uncaged Power	Maximum MP: +50, MP Regen Min: 5, MP Regen Max: 8
 Effect	Uncanny Shot	Ranged Damage: +30
 # Uncertain: Muscle and Moxie +/- ???
 Effect	Uncucumbered	Mysticality Percent: +200, Item Drop: +25
+Effect	Underworld Connections	Weapon Damage: +6, Hot Damage: +6, Cold Damage: +6, Spooky Damage: +6, Stench Damage: +6, Sleaze Damage: +6, Maximum HP: +6, Maximum MP: +6, Initiative: +6
 # Unmotivated: You're feeling really unmotivated.
 Effect	Unmuffled	Combat Rate: +15
 Effect	Unpopular	Monster Level: +30
@@ -11242,6 +11260,7 @@ Item	Crimbo peppermint bark	Effect: "Peppermint Bite", Effect Duration: 5, Effec
 Item	Crimbot battery	Effect: "Batteries Included", Effect Duration: 50, Last Available: "2014-12"
 Item	crude crudit&eacute;s	Effect: "Crud&eacute;", Effect Duration: 10
 Item	crunchy brush	Effect: "Crunchy Steps", Effect Duration: 5, Last Available: "2024-02"
+Item	crystal cocoa	Effect: "Crimbo Crystal", Effect Duration: 20, Last Available: "2026-12"
 Item	crystallized pumpkin spice	Effect: "Spiced Out", Effect Duration: 50, Last Available: "2024-12"
 Item	CSA bravery badge	Effect: "Standard Issue Bravery", Effect Duration: 20, Last Available: "2012-07"
 Item	cube of billiard chalk	Effect: "Chalked Weapon", Effect Duration: 10
@@ -14817,6 +14836,8 @@ Item	Proclamation of Hell's Bleakest Expanses	Last Available: "2026-12"
 Item	Proclamation of Hell's Depraved Depths	Last Available: "2026-12"
 # Proclamation of Hell's Foulest Pits: Grants a Name Decoration
 Item	Proclamation of Hell's Foulest Pits	Last Available: "2026-12"
+# Proclamation of Hell's Frigid Wastes: Grants a Name Decoration
+Item	Proclamation of Hell's Frigid Wastes	Last Available: "2026-12"
 # Proclamation of Hell's Toasty Fire: Grants a Name Decoration
 Item	Proclamation of Hell's Toasty Fire	Last Available: "2026-12"
 # procrastination potion: Causes Enemy to Put Off Attacking You
