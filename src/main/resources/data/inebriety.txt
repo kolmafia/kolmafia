@@ -94,7 +94,7 @@ bottle of fruity &quot;wine&quot;	2	5	good	4-5	2-5	2-5	2-5	KOLHS, WINE
 bottle of gin	3	1	crappy	3	0	0	0
 bottle of Greedy Dog	3	11	EPIC	18-20	40-60	40-60	40-60	20 Covetin' Drunk (+200% Meat Drop), BEER
 bottle of Jorge Sinsonte	3	2	decent	4-8	0	0	0
-bottle of Lacryma Diaboli	2	1	awesome	14-18	0	10-60	0	50 Lacryma Diaboli (+3 all res)
+bottle of Lacryma Diaboli	2	1	awesome	14-18	0	10-60	0	50 Lacryma Diaboli (+3 all res), WINE
 bottle of Lambada Lambic	3	11	EPIC	18-20	40-60	40-60	40-60	20 Dancin' Drunk (+100% Item Drop), BEER
 bottle of laundry sherry	2	11	awesome	7-8	0	50-80	0	WINE
 bottle of Lieutenant Freeman	3	2	decent	4-8	0	0	0
