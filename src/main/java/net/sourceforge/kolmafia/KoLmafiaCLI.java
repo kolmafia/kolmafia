@@ -940,21 +940,30 @@ public class KoLmafiaCLI {
       return matches;
     }
 
-    return findScriptFile(filename, matches);
+    // Search for scripts, ignoring relay folder
+    findScriptFile(filename, true, matches);
+
+    if (matches.isEmpty()) {
+      // Last resort, look in relay folder
+      findScriptFile(filename, false, matches);
+    }
+
+    return matches;
   }
 
-  private static List<File> findScriptFile(final String filename, List<File> matches) {
-    KoLmafiaCLI.findScriptFile(KoLConstants.ROOT_LOCATION, filename, matches, false);
+  private static List<File> findScriptFile(
+      final String filename, final boolean skipRelayFolder, List<File> matches) {
+    if (skipRelayFolder) {
+      KoLmafiaCLI.findScriptFile(KoLConstants.ROOT_LOCATION, filename, matches, false);
 
-    if (KoLConstants.SCRIPT_LOCATION.exists()) {
-      KoLmafiaCLI.findScriptFile(KoLConstants.SCRIPT_LOCATION, filename, matches, true);
-    }
+      if (KoLConstants.SCRIPT_LOCATION.exists()) {
+        KoLmafiaCLI.findScriptFile(KoLConstants.SCRIPT_LOCATION, filename, matches, true);
+      }
 
-    if (KoLConstants.PLOTS_LOCATION.exists()) {
-      KoLmafiaCLI.findScriptFile(KoLConstants.PLOTS_LOCATION, filename, matches, false);
-    }
-
-    if (KoLConstants.RELAY_LOCATION.exists()) {
+      if (KoLConstants.PLOTS_LOCATION.exists()) {
+        KoLmafiaCLI.findScriptFile(KoLConstants.PLOTS_LOCATION, filename, matches, false);
+      }
+    } else if (KoLConstants.RELAY_LOCATION.exists()) {
       KoLmafiaCLI.findScriptFile(KoLConstants.RELAY_LOCATION, filename, matches, true);
     }
 
@@ -963,10 +972,10 @@ public class KoLmafiaCLI {
     // Stop recursion once an extension has been added (alternatively, don't even try if an
     // extension was specified in the first place)
     if (matches.size() == 0 && !filename.contains(".")) {
-      findScriptFile(filename + ".ash", matches);
-      findScriptFile(filename + ".js", matches);
-      findScriptFile(filename + ".cli", matches);
-      findScriptFile(filename + ".txt", matches);
+      findScriptFile(filename + ".ash", skipRelayFolder, matches);
+      findScriptFile(filename + ".js", skipRelayFolder, matches);
+      findScriptFile(filename + ".cli", skipRelayFolder, matches);
+      findScriptFile(filename + ".txt", skipRelayFolder, matches);
     }
 
     return matches;
