@@ -1761,30 +1761,31 @@
 1761	unclep	Crimbonium pickaxe	1,000,000 Meat
 1762	crimbo26	torment jacks	Hell diamond
 1763	crimbo26	deviled ham	Hell diamond (10)
-1764
+1764	crimbo26	familiar shackle	Hell diamond (100)
 1765
 1766
 1767	crimbo26	smoldering fireball	Hell ruby
 1766
 1767
 1768	crimbo26	chicken vapor	Hell ruby (10)
-1769
+1769	crimbo26	charred marionette	Hell ruby (100)
 1770
 1771
 1772	crimbo26	ice-cold bath bomb	Hell sapphire
 1773	crimbo26	bloodsicle	Hell sapphire (10)
-1774
+1774	crimbo26	snow devil	Hell sapphire (100)
 1775
 1776
 1777	crimbo26	can of Stinky String	Hell emerald
 1778	crimbo26	bottle of Lacryma Diaboli	Hell emerald (10)
-1779
+1779	crimbo26	Emetize-Me Emily	Hell emerald (100)
 1780
 1781
 1782	crimbo26	cursed top	Hell hematite
 1783	crimbo26	absent turkey	Hell hematite (10)
-1784
+1784	crimbo26	Madness Ball	Hell hematite (100)
 1785
 1786
 1787	crimbo26	slimy hand	Hell amethyst
 1788	crimbo26	virgin sex on the beach	Hell amethyst (10)
+1789	crimbo26	crusty sock monkey	Hell amethyst (100)

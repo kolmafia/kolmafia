@@ -12450,32 +12450,32 @@
 12421	Hell amethyst	822036451	hellgem4.gif	none	t	0
 12422	torment jacks	706393484	tormentjacks.gif	none, combat	t	0	sets of torment jacks
 12423	deviled ham	504979459	deviledham.gif	food	t	0
-12424
+12424	familiar shackle	917495057	famshackle.gif	offhand	t	0
 12425
 12426
 12427	smoldering fireball	932670359	firesnowball.gif	none, usable, curse	t	0
 12428	chicken vapor	405902145	beefvapor.gif	usable	t	0
-12429
+12429	charred marionette	812956799	charmarion.gif	offhand	t	0
 12430
 12431
 12432	ice-cold bath bomb	314179583	snowball.gif	usable	t	0
 12433	bloodsicle	674244410	bloodcicle.gif	food	t	0
-12434
+12434	snow devil	830073917	snowdevil.gif	offhand	t	0
 12435
 12436
 12437	can of Stinky String	785834007	stinkystring.gif	none, combat	t	0	cans of Stinky String
 12438	bottle of Lacryma Diaboli	998371412	wine2.gif	drink	t	0
-12439
+12439	Emetize-Me Emily	112720723	barfdoll.gif	offhand	t	0
 12440
 12441
 12442	cursed top	458216117	cursedtop.gif	none, combat	t	0
 12443	absent turkey	152067930	noturkey.gif	food	t	0
-12444
+12444	Madness Ball	868365144	madball.gif	offhand	t	0
 12445
 12446
 12447	slimy hand	730846876	slimyhand.gif	none, usable, curse	t	0
 12448	virgin sex on the beach	282877659	chamfluteu.gif	drink	t	0
-12449
+12449	crusty sock monkey	788479439	crustmonkey.gif	offhand	t	0
 12450
 12451
 12452	Cinnabite&trade;	952807074	cinnabite.gif	potion	t,d	6
@@ -12516,7 +12516,7 @@
 12487	infernal xylophone mallet	301579647	mallet.gif	none, combat	t	0
 12488	ultraconcentrated patchouli oil	232992391	darkvial.gif	potion, usable	t	0	vials of ultraconcentrated patchouli oil
 12489	blood of the damned	703100859	bloodvial.gif	potion, usable	t	0	vials of the blood of the damned
-12490
+12490	crystal cocoa	716930828	coffeecup.gif	potion, usable	t	0	mugs of crystal cocoa
 12491
 12492
 12493
@@ -12526,7 +12526,7 @@
 12497	Hellbarf belt buckle	865002050	hellbuckle4.gif	accessory	t	0
 12498	Hellscream belt buckle	488134327	hellbuckle5.gif	accessory	t	0
 12499	Hellsmut belt buckle	792571704	hellbuckle6.gif	accessory	t	0
-12500
+12500	crown of Hell	654185428	hellcrown.gif	hat	t	0
 12501
 12502
 12503
@@ -12541,7 +12541,7 @@
 12512
 12513
 12514	Proclamation of Hell's Toasty Fire	369883745	hellproc.gif	usable	t	0
-12515
+12515	Proclamation of Hell's Frigid Wastes	904474922	hellproc.gif	usable	t	0
 12516	Proclamation of Hell's Foulest Pits	202498663	hellproc.gif	usable	t	0
 12517	Proclamation of Hell's Bleakest Expanses	698621653	hellproc.gif	usable	t	0
 12518	Proclamation of Hell's Depraved Depths	286367443	hellproc.gif	usable	t	0
@@ -12549,9 +12549,10 @@
 12520
 12521	infernal jigsaw puzzle piece	607258812	hotpuzz.gif	multiple	t	0
 12522
-12523
+12523	scepter of Hell	593560724	hellscepter.gif	offhand	t	0
 12524	single pomegranate seed	540239745	pomseed.gif	food, perishable	t	0	pomegranate seeds
 12525	shot of pomegranate schnapps	536172598	pomshot.gif	drink, perishable	t	0	shots of pomegranate schnapps
 12526	Helletite ring	291586388	hellering.gif	accessory	t	0
 12527	Helletite earrings	609426224	hellerings.gif	accessory	t	0
 12528	Helletite choker	291655513	hellechoker.gif	accessory	t	0
+12529	demonhorn cap	801871174	1hornhat.gif	hat	t	0

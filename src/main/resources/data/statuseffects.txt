@@ -3173,8 +3173,8 @@
 3170	Waters of Pyriphlegethon	blackstench.gif	0b0a353c7e3398e5a1236d762eca3b03	neutral	none
 3171	Waters of Cocytus	blackwink.gif	154ef4d0f7b2c9afe62e4bb2db4a9b76	neutral	none
 3172	Waters of Styx	blackskull.gif	66f231996f32ae7f2ad69854fce28597	neutral	none
-3173
-3174
+3173	Crimbo Crystal	helletite.gif	2864d5dcd5e16156a03347781daa5f10	neutral	none	use 1 crystal cocoa
+3174	Underworld Connections	hellscepter.gif	3a46d5bbb56ac1ac44055a8adb682c06	neutral	none
 3175	Envious Spirits	envyspirits.gif	35109e706a972cac8006e482faeec370	neutral	none	cast 1 Envy Enthusiast
 3176	Winners Don't Submit Wrong Answers	sad.gif	32c58a4109834786b330ca75a9489dcf	neutral	none
 3177	Material Puzzler	float_rock.gif	08ebf886b68b073b637f79219823e314	neutral	none
