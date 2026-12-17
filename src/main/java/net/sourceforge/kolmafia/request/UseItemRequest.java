@@ -6417,8 +6417,12 @@ public class UseItemRequest extends GenericRequest {
         break;
 
       case ItemPool.CHICKEN_VAPOR:
+        if (responseText.contains("you've already")) {
+          // not consumed
+          return;
+        }
         Preferences.setBoolean("_chickenVaporUsed", true);
-        return;
+        break;
     }
 
     if (CampgroundRequest.isWorkshedItem(itemId)) {
