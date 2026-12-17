@@ -2989,19 +2989,20 @@ public class Player {
   }
 
   public static Cleanups withSessionFile(String fileName, String contents) {
-    File sessionFile = new File(KoLConstants.SESSIONS_LOCATION, fileName);
-    File parent = sessionFile.getParentFile();
-    if (parent != null) {
-      parent.mkdirs();
-    }
+    return withFile(KoLConstants.SESSIONS_LOCATION, fileName, contents);
+  }
+
+  public static Cleanups withFile(File directory, String fileName, String contents) {
+    File file = new File(directory, fileName);
+    file.getParentFile().mkdirs();
 
     try {
-      Files.writeString(sessionFile.toPath(), contents);
+      Files.writeString(file.toPath(), contents);
     } catch (IOException e) {
-      throw new RuntimeException("Unable to create session file " + sessionFile, e);
+      throw new RuntimeException("Unable to create file " + file, e);
     }
 
-    return new Cleanups(sessionFile::delete);
+    return new Cleanups(file::delete);
   }
 
   public static Cleanups withGzippedSessionFile(String fileName, String contents) {
