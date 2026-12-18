@@ -12526,7 +12526,7 @@
 12497	Hellbarf belt buckle	865002050	hellbuckle4.gif	accessory	t	0
 12498	Hellscream belt buckle	488134327	hellbuckle5.gif	accessory	t	0
 12499	Hellsmut belt buckle	792571704	hellbuckle6.gif	accessory	t	0
-12500	crown of Hell	654185428	hellcrown.gif	hat	t	0
+12500	crown of Hell	654185428	hellcrown.gif	hat	t	0	crowns of Hell
 12501
 12502
 12503
@@ -12540,11 +12540,11 @@
 12511
 12512
 12513
-12514	Proclamation of Hell's Toasty Fire	369883745	hellproc.gif	usable	t	0
-12515	Proclamation of Hell's Frigid Wastes	904474922	hellproc.gif	usable	t	0
-12516	Proclamation of Hell's Foulest Pits	202498663	hellproc.gif	usable	t	0
-12517	Proclamation of Hell's Bleakest Expanses	698621653	hellproc.gif	usable	t	0
-12518	Proclamation of Hell's Depraved Depths	286367443	hellproc.gif	usable	t	0
+12514	Proclamation of Hell's Toasty Fire	369883745	hellproc.gif	usable	t	0	Proclamations of Hell's Toasty Fire
+12515	Proclamation of Hell's Frigid Wastes	904474922	hellproc.gif	usable	t	0	Proclamations of Hell's Frigid Wastes
+12516	Proclamation of Hell's Foulest Pits	202498663	hellproc.gif	usable	t	0	Proclamations of Hell's Foulest Pits
+12517	Proclamation of Hell's Bleakest Expanses	698621653	hellproc.gif	usable	t	0	Proclamations of Hell's Bleakest Expanses
+12518	Proclamation of Hell's Depraved Depths	286367443	hellproc.gif	usable	t	0	Proclamations of Hell's Depraved Depths
 12519	Lilith's pudding	947080107	lilithpudding.gif	food, perishable	t	0
 12520	encoded tattoo	762701853	qrtat.gif	usable	t	0
 12521	infernal jigsaw puzzle piece	607258812	hotpuzz.gif	multiple	t	0
