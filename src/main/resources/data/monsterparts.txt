@@ -2364,3 +2364,30 @@
 2551	abdominous demon	arm	head	leg	torso
 2552	overdressed demon	arm	head	leg	torso
 2553	attentive demon	arm	head	leg	torso
+2554	Anti-Angel	arm	head	leg	torso	wing
+2555	Balor	arm	head	leg	tail	torso
+2556	Cerebrerus	brainstem	corpus callosum	left hemisphere	right hemisphere
+2557	Darned Soul	arm	facehole	head	leg	torso
+2558	Evisceratee	arm	bowels	guts	head	intestines	leg	torso
+2559	Fleshpile	arm	head	leg	other head	other torso	torso
+2560	Grasper	middle finger	pinky	pointer finger	ring finger	thumb
+2561	Headstack	head
+2562	Incubus Driver	arm	head	leg	torso
+2563	Judge of Souls	arm	blank face	head	leg	torso
+2564	Kleptocrat's Soul	arm	head	leg	torso
+2565	Liquefied Soul	face	fluid	liquid
+2566	Manhandler	arm	head	leg	talon	torso
+2567	Nega-Cherub	arm	head	leg	torso	wing
+2568	Old Soul	arm	bun	head	leg	torso
+2569	Pitre&acirc;me	arm	head	leg	torso
+2570	Quisling Souls	arm	head	leg	second head	torso
+2571	Roaster	arm	beard	head	leg	torso
+2572	Succubusker	arm	head	horn	leg	torso
+2573	Torturebot	arm	chassis	leg	radar dish
+2574	Unwashed Soul	arm	head	leg	torso
+2575	Void Cook	arm	head	horn	leg	torso
+2576	Wretched Soul	arm	head	leg	torso
+2577	Xylophone Demon	bar	foot	horn	rail
+2578	Yodeler	arm	head	leg	maw	torso	uvula
+2579	Zippergut	arm	gullet	head	leg	torso	zipper
+2580	1-Horned Demon	arm	head	leg	torso
