@@ -156,6 +156,11 @@ DESC_EFFECT	Heartstone Attunement		heartstoneAttunementMods=mods
 DESC_EFFECT	Milk of Familiar Cruelty		zootMilkCrueltyMods=mods
 DESC_EFFECT	Milk of Familiar Kindness		zootMilkKindnessMods=mods
 DESC_EFFECT	Savage Beast		_savageBeastMods=mods
+DESC_EFFECT	Waters of Acheron	Resistance \(\+(\d+)\)	watersOfAcheron=$1
+DESC_EFFECT	Waters of Cocytus	Resistance \(\+(\d+)\)	watersOfCocytus=$1
+DESC_EFFECT	Waters of Lethe	Resistance \(\+(\d+)\)	watersOfLethe=$1
+DESC_EFFECT	Waters of Pyriphlegethon	Resistance \(\+(\d+)\)	watersOfPyriphlegethon=$1
+DESC_EFFECT	Waters of Styx	Resistance \(\+(\d+)\)	watersOfStyx=$1
 
 DESC_EFFECT	Wine-Fortified	\+(\d+) .*? Damage	vintnerWineLevel=[$1/3]
 DESC_EFFECT	Wine-Hot	\+(\d+) .*? Damage	vintnerWineLevel=[$1/3]

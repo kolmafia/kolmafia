@@ -484,7 +484,7 @@ user	chibiIntelligence	0
 user	chibiLastVisit	-1	roa
 user	chibiName		roa
 user	chibiSocialization	0	roa
-user	chilledToTheBone	0
+user	chilledToTheBone	0	roa
 user	choiceAdventureScript
 user	chosenTrip
 user	cinchoSaltAndLime	0	roa
@@ -1842,6 +1842,11 @@ user	walfordBucketProgress	0
 user	warProgress	unstarted
 user	warehouseProgress	0
 user	watchedPreferences
+user	watersOfAcheron	0	roa
+user	watersOfCocytus	0	roa
+user	watersOfLethe	0	roa
+user	watersOfPyriphlegethon	0	roa
+user	watersOfStyx	0	roa
 user	waxMonster		roa
 user	welcomeBackAdv	0
 user	wereProfessorAdvancedResearch		roa

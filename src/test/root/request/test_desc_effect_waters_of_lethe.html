@@ -1,0 +1,31 @@
+
+<html><head>
+<title>Effect Description</title>
+</head>
+<body bgcolor=white text=black link=black alink=black vlink=black>
+<div id="description">
+
+<font face=Arial,Helvetica size=2><!-- effectid: 3169 --><center><img src="https://images.kingdomofloathing.com/itemimages/blackcold.gif" width=30 height=30><p><b>Waters of Lethe</b><p></center><blockquote>You've bathed in the frigid waters of a river whose name you forget.  Fortunately, you've also forgotten all of the embarrassing things you said in junior high and also what the locker room in the junior high gymnasium smelled like.</blockquote><center><font color=blue><b>Supreme Stench  Resistance (+8)<br>Supreme Sleaze Resistance (+8)</b></font></center></font></font>
+</div>
+<script type="text/javascript">
+<!--
+var resizetries = 0;
+var fsckinresize;
+setTimeout(fsckinresize = function ()  {
+	var desch = document.getElementById('description').offsetHeight;
+	if (desch < 100 && resizetries < 5) {
+		setTimeout(fsckinresize, 100);
+		resizetries++;
+	}
+	if (desch < 100) desch = 200; 
+	//alert('resizing on try #' + resizetries);
+	if (self.resizeTo && window.outerHeight) { 
+		self.resizeTo(400, desch + (window.outerHeight - window.innerHeight) + 50); 
+	}
+	else if (self.resizeTo ) { self.resizeTo(400, desch+130); }
+	else { window.innerHeight = newh; }
+}, 100);
+//-->
+</script>
+</body>
+</html>

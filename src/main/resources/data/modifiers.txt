@@ -8580,11 +8580,11 @@ Effect	Water Wings	Wiki Name: "Water Wings"
 Effect	Waterborne	Avatar: "giant tardigrade"
 Effect	Watermelon On The Brain	Muscle Percent: +200, Muscle Experience Percent: +25
 Effect	Watermelon Seeds of Eternity	Muscle Percent: +400, Muscle Experience Percent: +50
-Effect	Waters of Acheron	Spooky Resistance: +6, Cold Resistance: +6
-Effect	Waters of Cocytus	Stench Resistance: +6, Hot Resistance: +6
-Effect	Waters of Lethe	Stench Resistance: +6, Sleaze Resistance: +6
-Effect	Waters of Pyriphlegethon	Hot Resistance: +6, Spooky Resistance: +6
-Effect	Waters of Styx	Sleaze Resistance: +6, Cold Resistance: +6
+Effect	Waters of Acheron	Spooky Resistance: [pref(watersOfAcheron)], Cold Resistance: [pref(watersOfAcheron)]
+Effect	Waters of Cocytus	Stench Resistance: [pref(watersOfCocytus)], Hot Resistance: [pref(watersOfCocytus)]
+Effect	Waters of Lethe	Stench Resistance: [pref(watersOfLethe)], Sleaze Resistance: [pref(watersOfLethe)]
+Effect	Waters of Pyriphlegethon	Hot Resistance: [pref(watersOfPyriphlegethon)], Spooky Resistance: [pref(watersOfPyriphlegethon)]
+Effect	Waters of Styx	Sleaze Resistance: [pref(watersOfStyx)], Cold Resistance: [pref(watersOfStyx)]
 Effect	Wax On Your Shoes	Moxie: +15, Initiative: +25
 Effect	Waxing	Maximum HP Percent: +100, Maximum MP Percent: +50, Initiative: +50
 Effect	Waxing Mystical	MP Regen Min: 3, MP Regen Max: 5
