@@ -387,7 +387,12 @@ public class ResultProcessor {
             EffectPool.BLESSING_MENTAL_SHIELD,
             EffectPool.BLESSING_PRIVACY_SHIELD,
             EffectPool.BLESSING_TAX_SHIELD,
-            EffectPool.BLESSING_WIND_SHIELD ->
+            EffectPool.BLESSING_WIND_SHIELD,
+            EffectPool.WATERS_OF_ACHERON,
+            EffectPool.WATERS_OF_COCYTUS,
+            EffectPool.WATERS_OF_LETHE,
+            EffectPool.WATERS_OF_PYRIPHLEGETHON,
+            EffectPool.WATERS_OF_STYX ->
             DebugDatabase.readEffectDescriptionText(effectId);
       }
 

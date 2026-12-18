@@ -1,0 +1,31 @@
+
+<html><head>
+<title>Effect Description</title>
+</head>
+<body bgcolor=white text=black link=black alink=black vlink=black>
+<div id="description">
+
+<font face=Arial,Helvetica size=2><!-- effectid: 3171 --><center><img src="https://images.kingdomofloathing.com/itemimages/blackwink.gif" width=30 height=30><p><b>Waters of Cocytus</b><p></center><blockquote>You've soaked in the waters of Cocytus, and you can't stop giggling about the name long enough to notice that you're about to fall into a pit of boiling sewage.</blockquote><center><font color=blue><b> Stench  Resistance (+11)<br> Hot Resistance (+11)</b></font></center></font></font>
+</div>
+<script type="text/javascript">
+<!--
+var resizetries = 0;
+var fsckinresize;
+setTimeout(fsckinresize = function ()  {
+	var desch = document.getElementById('description').offsetHeight;
+	if (desch < 100 && resizetries < 5) {
+		setTimeout(fsckinresize, 100);
+		resizetries++;
+	}
+	if (desch < 100) desch = 200; 
+	//alert('resizing on try #' + resizetries);
+	if (self.resizeTo && window.outerHeight) { 
+		self.resizeTo(400, desch + (window.outerHeight - window.innerHeight) + 50); 
+	}
+	else if (self.resizeTo ) { self.resizeTo(400, desch+130); }
+	else { window.innerHeight = newh; }
+}, 100);
+//-->
+</script>
+</body>
+</html>

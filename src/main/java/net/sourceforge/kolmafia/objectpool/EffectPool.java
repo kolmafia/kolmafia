@@ -491,6 +491,11 @@ public class EffectPool {
   public static final int BLESSING_PRIVACY_SHIELD = 3138;
   public static final int BLESSING_TAX_SHIELD = 3139;
   public static final int BLESSING_WIND_SHIELD = 3140;
+  public static final int WATERS_OF_ACHERON = 3168;
+  public static final int WATERS_OF_LETHE = 3169;
+  public static final int WATERS_OF_PYRIPHLEGETHON = 3170;
+  public static final int WATERS_OF_COCYTUS = 3171;
+  public static final int WATERS_OF_STYX = 3172;
 
   public static final AdventureResult CURSE1_EFFECT = EffectPool.get(EffectPool.ONCE_CURSED);
   public static final AdventureResult CURSE2_EFFECT = EffectPool.get(EffectPool.TWICE_CURSED);

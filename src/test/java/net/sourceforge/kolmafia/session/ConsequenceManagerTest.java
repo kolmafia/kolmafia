@@ -23,6 +23,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 public class ConsequenceManagerTest {
@@ -270,5 +271,31 @@ public class ConsequenceManagerTest {
         ModifierDatabase.getNumericModifier(
             ModifierType.ITEM, ItemPool.BASEBALL_DIAMOND, DoubleModifier.HOT_DAMAGE),
         equalTo(10.0));
+  }
+
+  @ParameterizedTest
+  @CsvSource({
+    "Acheron, SPOOKY_RESISTANCE, 16",
+    "Cocytus, STENCH_RESISTANCE, 11",
+    "Lethe, SLEAZE_RESISTANCE, 8",
+    "Pyriphlegethon, HOT_RESISTANCE, 19",
+    "Styx, COLD_RESISTANCE, 7",
+  })
+  void parsesTubWaters(String river, DoubleModifier modifier, int resistance) {
+    var pref = "watersOf" + river;
+    var cleanups = new Cleanups(withProperty(pref));
+
+    try (cleanups) {
+      int effectId = EffectDatabase.getEffectId("Waters of " + river);
+      var descId = EffectDatabase.getDescriptionId(effectId);
+      var responseText =
+          html("request/test_desc_effect_waters_of_" + river.toLowerCase() + ".html");
+
+      ConsequenceManager.parseEffectDesc(descId, responseText);
+      assertThat(pref, isSetTo(resistance));
+      assertThat(
+          ModifierDatabase.getNumericModifier(ModifierType.EFFECT, effectId, modifier),
+          equalTo((double) resistance));
+    }
   }
 }

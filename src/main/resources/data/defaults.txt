@@ -1842,6 +1842,11 @@ user	walfordBucketProgress	0
 user	warProgress	unstarted
 user	warehouseProgress	0
 user	watchedPreferences
+user	watersOfAcheron	0
+user	watersOfCocytus	0
+user	watersOfLethe	0
+user	watersOfPyriphlegethon	0
+user	watersOfStyx	0
 user	waxMonster		roa
 user	welcomeBackAdv	0
 user	wereProfessorAdvancedResearch		roa
