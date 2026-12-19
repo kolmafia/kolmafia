@@ -10320,7 +10320,19 @@ public abstract class ChoiceControl {
       case 1637: // The Black Rose Garden
       case 1639: // The Blood Fountain
       case 1643: // Hell's Bell Choir
-      case 1649: // Endless Hell Labyrinth
+      case 1646: // A <Element> Tub / A Meat Mound
+      case 1647: // A Gem Vein
+      case 1648: // A Damned Elf
+      case 1649: // A Sober Demon
+      case 1650: // Road Closed
+      case 1651: // A Tear in the World
+      case 1652: // A Pile of <Element> Gems
+      case 1653: // A Whiteboard
+      case 1654: // A Cardboard Box
+      case 1655: // <Demon> Tower
+      case 1658: // A Giant Vein of Gems
+      case 1659: // An Accursed Oven
+      case 1661: // The Helletype Terminal
         return true;
 
       default:
