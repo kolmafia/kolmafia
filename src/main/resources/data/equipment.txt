@@ -2338,7 +2338,7 @@ rusty old lantern	200	Mys: 85
 rxr shield	100	Mus: 35	shield: 6
 SalesCo sample kit	50	none
 sawblade shield	180	Mus: 75	shield: 11
-scepter of Hell	0	none
+scepter of Hell	66	none
 Scepter of Loathing	200	Mys: 150
 Sceptre of the Torremolinos Prince	0	none
 Science Notebook	0	Mys: 11
