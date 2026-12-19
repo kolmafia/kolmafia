@@ -10320,6 +10320,7 @@ public abstract class ChoiceControl {
       case 1637: // The Black Rose Garden
       case 1639: // The Blood Fountain
       case 1643: // Hell's Bell Choir
+      case 1649: // Endless Hell Labyrinth
         return true;
 
       default:
