@@ -21,8 +21,6 @@ import org.mozilla.javascript.ScriptableObject;
 public class EnumeratedWrapper extends ScriptableObject {
   private static final long serialVersionUID = 1L;
 
-  // Module scopes share their invocation's global. Keeping the map there makes every
-  // wrapper local to that invocation, including when scripts run concurrently or reenter.
   private record Registry(Scriptable scope, Map<Value, EnumeratedWrapper> values) {}
 
   private static Registry registry(Scriptable scope) {
