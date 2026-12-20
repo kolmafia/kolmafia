@@ -43,8 +43,8 @@ public class ScriptMRUList implements Listener {
   protected void init() {
     synchronized (this) {
       maxMRU = Preferences.getInteger(prefLen);
+      mruList.clear();
       if (maxMRU <= 0) {
-        mruList.clear();
         return;
       }
 
@@ -85,9 +85,6 @@ public class ScriptMRUList implements Listener {
   }
 
   public void addItem(String script) {
-    if (maxMRU == 0) {
-      return;
-    }
     // don't add empty or null names
     if ((script == null) || (script.equals(""))) {
       return;
@@ -95,6 +92,11 @@ public class ScriptMRUList implements Listener {
 
     StringBuilder pref = new StringBuilder();
     synchronized (this) {
+      if (maxMRU <= 0) {
+        mruList.clear();
+        return;
+      }
+
       // delete item if it is currently in list
       // note - as implemented this is a case sensitive compare
       while (mruList.contains(script)) {
@@ -104,7 +106,7 @@ public class ScriptMRUList implements Listener {
       mruList.addFirst(script);
       // delete excess
       while (mruList.size() > maxMRU) {
-        mruList.removeLast();
+        mruList.pollLast();
       }
 
       // save the new list as a preference

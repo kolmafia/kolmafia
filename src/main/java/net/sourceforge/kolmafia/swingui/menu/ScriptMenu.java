@@ -19,6 +19,8 @@ import net.sourceforge.kolmafia.swingui.GenericFrame;
 
 /** A special class which renders the list of available scripts. */
 public class ScriptMenu extends JMenu implements Listener {
+  private MenuScroller scroller;
+
   public ScriptMenu() {
     super("Scripts");
 
@@ -53,6 +55,10 @@ public class ScriptMenu extends JMenu implements Listener {
     boolean useCascadingMenus = Preferences.getBoolean("scriptCascadingMenus");
 
     removeAll();
+    if (this.scroller != null) {
+      this.scroller.dispose();
+      this.scroller = null;
+    }
 
     int headers = 3;
     add(new InvocationMenuItem("Refresh menu", this, "refresh"));
@@ -76,7 +82,7 @@ public class ScriptMenu extends JMenu implements Listener {
     add(new JSeparator());
     headers += 2;
 
-    MenuScroller.setScrollerFor(this, 25, 150, headers, 0);
+    this.scroller = MenuScroller.setScrollerFor(this, 25, 150, headers, 0);
 
     for (File file : files) {
       add(useMRUList ? new LoadScriptMenuItem(file) : constructMenuItem(file, "scripts"));
@@ -84,6 +90,10 @@ public class ScriptMenu extends JMenu implements Listener {
   }
 
   public void dispose() {
+    if (this.scroller != null) {
+      this.scroller.dispose();
+      this.scroller = null;
+    }
     PreferenceListenerRegistry.unregisterPreferenceListener("scriptMRUList", this);
     PreferenceListenerRegistry.unregisterPreferenceListener("scriptMRULength", this);
     PreferenceListenerRegistry.unregisterPreferenceListener("scriptCascadingMenus", this);
