@@ -42,13 +42,11 @@ import org.mozilla.javascript.Function;
 import org.mozilla.javascript.JavaScriptException;
 import org.mozilla.javascript.NativeArray;
 import org.mozilla.javascript.NativeJavaObject;
-import org.mozilla.javascript.NativeObject;
 import org.mozilla.javascript.NativePromise;
 import org.mozilla.javascript.ScriptRuntime;
 import org.mozilla.javascript.Scriptable;
 import org.mozilla.javascript.ScriptableObject;
 import org.mozilla.javascript.WrappedException;
-import org.mozilla.javascript.commonjs.module.Require;
 
 public class JavascriptRuntime extends AbstractRuntime {
   public static final String DEFAULT_RUNTIME_LIBRARY_NAME = "__runtimeLibrary__";
@@ -235,11 +233,11 @@ public class JavascriptRuntime extends AbstractRuntime {
 
       setState(State.NORMAL);
       if (ScriptRuntime.hasTopCall(cx)) {
-        return executeRun(functionName, arguments, scope, true);
+        return executeRun(functionName, arguments, scope);
       } else {
         return (Value)
             ScriptRuntime.doTopCall(
-                (_, _, _, _) -> executeRun(functionName, arguments, scope, true),
+                (_, _, _, _) -> executeRun(functionName, arguments, scope),
                 cx,
                 scope,
                 null,
@@ -404,11 +402,7 @@ public class JavascriptRuntime extends AbstractRuntime {
         .toArray();
   }
 
-  private Value executeRun(
-      final String functionName,
-      final Object[] arguments,
-      Scriptable scope,
-      final boolean executeTopLevel) {
+  private Value executeRun(final String functionName, final Object[] arguments, Scriptable scope) {
     Context cx = Context.getCurrentContext();
     Object[] argumentsNonNull = arguments != null ? arguments : new Object[] {};
     Object[] runArguments = wrapMonsterArguments(scope, argumentsNonNull);
@@ -416,45 +410,41 @@ public class JavascriptRuntime extends AbstractRuntime {
     return executeFunction(
         scope,
         () -> {
-          Scriptable exports = null;
-
-          if (executeTopLevel) {
-            Require require = new SafeRequire(cx, scope, currentStdLib);
-            if (scriptFile != null) {
-              exports = require.requireMain(cx, scriptFile.toURI().toString());
-            } else {
-              var commandScope = ScopeIsolationScript.newScriptScope(scope);
-              require.install(commandScope);
-              return cx.evaluateString(commandScope, scriptString, "command line", 1, null);
-            }
-          }
-          if (functionName != null && exports != null) {
-            Object defaultExport = getValidDefaultExport(exports);
-            Object mainFunction =
-                (defaultExport != Scriptable.NOT_FOUND)
-                    ? defaultExport
-                    : ScriptableObject.getProperty(exports, functionName);
-
-            if (mainFunction instanceof Function) {
-              return ((Function) mainFunction).call(cx, scope, cx.newObject(scope), runArguments);
-            }
+          var require = new SafeRequire(cx, scope, currentStdLib);
+          if (scriptFile == null) {
+            var commandScope = ScopeIsolationScript.newScriptScope(scope);
+            require.install(commandScope);
+            return cx.evaluateString(commandScope, scriptString, "command line", 1, null);
           }
 
+          var exports =
+              AbortException.duringModuleLoad(
+                  () -> require.requireMain(cx, scriptFile.toURI().toString()));
+          if (functionName == null || exports == null) return null;
+
+          boolean main = functionName.equals("main");
+          boolean useDefault =
+              main
+                  && AbortException.duringModuleLoad(
+                      () ->
+                          ScriptableObject.hasProperty(exports, "default")
+                              && Boolean.TRUE.equals(
+                                  ScriptableObject.getProperty(exports, "__esModule")));
+          String selected = useDefault ? "default" : functionName;
+          Object target =
+              AbortException.duringModuleLoad(
+                  () -> ScriptableObject.getProperty(exports, selected));
+          if (target instanceof Function function) {
+            return function.call(cx, scope, exports, runArguments);
+          }
+          if (main && target == Scriptable.NOT_FOUND && require.declaresMain()) {
+            KoLmafia.updateDisplay(
+                KoLConstants.MafiaState.ERROR,
+                "Warning: You defined 'main' in this script, but did not export it. "
+                    + "You may want to set module.exports.main = main in order for it to run.");
+          }
           return null;
         });
-  }
-
-  public static Object getValidDefaultExport(Object exports) {
-    if (!(exports instanceof NativeObject e)) return null;
-    if (e.containsKey("default") && e.containsKey("__esModule")) {
-      Object esm = e.get("__esModule");
-
-      if (esm instanceof Boolean b && b) {
-        return ScriptableObject.getProperty(e, "default");
-      }
-    }
-
-    return Scriptable.NOT_FOUND;
   }
 
   public static void interruptAll() {

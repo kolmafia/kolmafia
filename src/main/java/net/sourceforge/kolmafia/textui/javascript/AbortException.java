@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
 import java.io.Serial;
+import java.util.function.Supplier;
 import net.sourceforge.kolmafia.KoLConstants.MafiaState;
 import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.StaticEntity;
@@ -36,9 +37,27 @@ public class AbortException extends RuntimeException {
     this.scriptStackTrace = new EvaluatorException(message).getScriptStackTrace();
   }
 
+  // A return in a JS finally block can suppress the thrown exception. Keep the
+  // abort until module initialization or an export getter returns to Java.
+  private static final class Pending {
+    AbortException abort;
+  }
+
+  private static final ScopedValue<Pending> pending = ScopedValue.newInstance();
+
+  static <T> T duringModuleLoad(Supplier<T> action) {
+    var state = new Pending();
+    try {
+      return ScopedValue.where(pending, state).call(action::get);
+    } finally {
+      if (state.abort != null) throw state.abort;
+    }
+  }
+
   /** Moves the pending abort out of the global continuation state, into the returned exception. */
   static AbortException suspend() {
     AbortException abort = new AbortException(KoLmafia.getLastMessage());
+    if (pending.isBound()) pending.get().abort = abort;
     KoLmafia.forceContinue();
     return abort;
   }

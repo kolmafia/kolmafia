@@ -27,6 +27,23 @@ public class SafeRequire extends Require {
   private static final long serialVersionUID = 1L;
 
   private final Scriptable stdLib;
+  private boolean mainDeclared;
+
+  boolean declaresMain() {
+    return mainDeclared;
+  }
+
+  // The module's local scope is available here only. Inspect declarations without
+  // evaluating export getters, including when a dependency has its own main.
+  private static Object recordMain(Context cx, Scriptable scope, Scriptable receiver) {
+    if (scope.has("main", scope)
+        && ScriptableObject.getProperty(scope, "require") instanceof SafeRequire loader
+        && loader.get("main", loader) instanceof Scriptable entry
+        && entry == ScriptableObject.getProperty(scope, "module")) {
+      loader.mainDeclared = true;
+    }
+    return null;
+  }
 
   public SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib) {
     super(
@@ -34,7 +51,7 @@ public class SafeRequire extends Require {
         nativeScope,
         new SoftCachingModuleScriptProvider(new KoLmafiaUrlModuleSourceProvider()),
         new ScopeIsolationScript(nativeScope),
-        new MainWarningScript(),
+        SafeRequire::recordMain,
         true);
     this.stdLib = stdLib;
   }
