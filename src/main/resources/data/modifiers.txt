@@ -6474,7 +6474,7 @@ Effect	Enhanced Archaeologist	Mysticality: +20, Muscle: -5, Moxie: -5
 Effect	Ennerderated	Avatar: "Kleptobrainiac"
 Effect	Enraged	Muscle Percent: +10
 Effect	Entauntauned	Cold Resistance: [pref(entauntaunedColdRes)]
-# Envious Spirits: Deals constant Spooky Damage to your enemies
+Effect	Envious Spirits	Damage Aura: 1, Lantern: 1, Lantern Element: "Spooky"
 Effect	Ermahgerd, Burke	Avatar: "Special Agent Wallace Burke Corrigan"
 Effect	Ermine Eyes	Item Drop: +5
 Effect	Erudite	Mysticality Percent: +10, Spell Damage: +15, Damage Reduction: -10
