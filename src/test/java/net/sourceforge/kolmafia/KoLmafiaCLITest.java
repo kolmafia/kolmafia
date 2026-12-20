@@ -218,6 +218,11 @@ class KoLmafiaCLITest {
     }
 
     @Test
+    void aSeparatorCanFollowAnEntity() {
+      assertThat(executeLine("echo a&amp;; js 'a;b'.length;;").trim(), is("a&\nReturned: 3"));
+    }
+
+    @Test
     void anUnterminatedEntityIsLeftAlone() {
       assertThat(executeLine("echo a&amp   b").trim(), is("a&amp b"));
     }

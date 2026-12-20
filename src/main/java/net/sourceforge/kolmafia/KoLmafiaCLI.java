@@ -236,22 +236,6 @@ public class KoLmafiaCLI {
     }
   }
 
-  private static String collapseSpaces(String text) {
-    StringBuilder result = new StringBuilder(text.length());
-    boolean space = false;
-    for (int i = 0; i < text.length(); i++) {
-      char ch = text.charAt(i);
-      if (ch == ' ' || ch == '\t') {
-        if (!space) result.append(' ');
-        space = true;
-      } else {
-        result.append(ch);
-        space = false;
-      }
-    }
-    return result.toString();
-  }
-
   private static int skipSpaces(String text, int index) {
     while (index < text.length() && (text.charAt(index) == ' ' || text.charAt(index) == '\t')) {
       index++;
@@ -260,7 +244,7 @@ public class KoLmafiaCLI {
   }
 
   private static String normalize(String text) {
-    return CharacterEntities.unescape(collapseSpaces(text));
+    return CharacterEntities.unescape(text.replaceAll("[ \t]+", " "));
   }
 
   // Normalize the CLI syntax only. In an inline script even a tab, a second space or
@@ -290,8 +274,10 @@ public class KoLmafiaCLI {
 
       if (handler != null && handler.flags == ParameterHandling.FULL_LINE) {
         if (handler instanceof JavaScriptCommand || handler instanceof AshSingleLineCommand) {
-          int source = skipSpaces(line, nameEnd);
-          return normalize(line.substring(0, source)).concat(line.substring(source));
+          int scriptStart = skipSpaces(line, nameEnd);
+          var command = line.substring(0, scriptStart);
+          var script = line.substring(scriptStart);
+          return normalize(command) + script;
         }
         // A full-line command like "set" owns any later semicolons.
         break;
