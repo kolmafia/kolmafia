@@ -1,16 +1,22 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class Storage {
-  private final HashMap<String, String> values = new HashMap<>();
-  private final ArrayList<String> keys = new ArrayList<>();
+  private final LinkedHashMap<String, String> values = new LinkedHashMap<>();
 
   Storage() {}
 
   public String key(final Integer index) {
-    return index >= 0 && index < keys.size() ? keys.get(index) : null;
+    if (index < 0 || index >= values.size()) {
+      return null;
+    }
+
+    var keys = values.keySet().iterator();
+    for (int i = 0; i < index; i++) {
+      keys.next();
+    }
+    return keys.next();
   }
 
   public String getItem(final String key) {
@@ -18,21 +24,16 @@ public class Storage {
   }
 
   public String setItem(final String key, final String value) {
-    if (!values.containsKey(key)) {
-      keys.add(key);
-    }
     values.put(key, value);
     return value;
   }
 
   public void removeItem(final String key) {
     values.remove(key);
-    keys.remove(key);
   }
 
   public void clear() {
     values.clear();
-    keys.clear();
   }
 
   public Integer getLength() {
