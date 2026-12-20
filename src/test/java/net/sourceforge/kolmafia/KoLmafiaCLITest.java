@@ -193,7 +193,7 @@ class KoLmafiaCLITest {
     }
 
     @Test
-    void inlineAshUsesTheSameRules() {
+    void inlineAshKeepsLiteralWhitespaceAndEntities() {
       assertThat(executeLine("ASH length(\"&amp;  x\")").trim(), is("Returned: 8"));
     }
 
@@ -210,6 +210,27 @@ class KoLmafiaCLITest {
         executeLine("set cliSourceProbe = a   b; js x    y");
         assertThat(Preferences.getString("cliSourceProbe"), is("a b; js x y"));
       }
+    }
+
+    @Test
+    void aBareAmpersandDoesNotSwallowTheSeparator() {
+      assertThat(executeLine("echo a &; js 'a  b'.length").trim(), is("a &\nReturned: 4"));
+    }
+
+    @Test
+    void anUnterminatedEntityIsLeftAlone() {
+      assertThat(executeLine("echo a&amp   b").trim(), is("a&amp b"));
+    }
+
+    @Test
+    void aScriptWithNoSourceReturnsUndefined() {
+      assertThat(executeLine("echo a  b; js").trim(), is("a b\nReturned: undefined"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   ", ";", " ; ;\t;"})
+    void aLineWithNoCommandsDoesNothing(String line) {
+      assertThat(executeLine(line), is(""));
     }
   }
 }
