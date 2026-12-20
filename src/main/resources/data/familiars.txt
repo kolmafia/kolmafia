@@ -368,3 +368,8 @@
 331	Gross Prophet	prophet.gif	combat1	gross prophet chrysalis	cast entrails	0	0	0	0	sentient,organic,animal,haseyes,sleaze,cantalk
 332	Meat Shield Maiden	msm.gif	stat1,meat0	meat shield toddler	can of shield tenderizer	0	0	0	0	sentient,humanoid,hasbones,haseyes,hashands,cantalk
 333	Weeping Cherub Statue	cherubawake.gif	meat0,combat1	wide-eyed cherub statue	tiny stone harp	0	0	0	0	cute,spooky,good,evil,hard,haswings,mineral,object
+334	Flame-Broiled Soul	soul1.gif	combat1	flame-broiled sinner	sizzling soul shackles	0	0	0	0
+335	Flash-Frozen Soul	soul2.gif	combat1	flash-frozen sinner	freezing soul shackles	0	0	0	0
+336	Bile-Drowned Soul	soul3.gif	combat1	bile-drowned sinner	stinking soul shackles	0	0	0	0
+337	Oblivion-Haunted Soul	soul4.gif	combat1	oblivion-haunted sinner	eerie soul shackles	0	0	0	0
+338	Lard-Bound Soul	soul5.gif	combat1	lard-bound sinner	greasy soul shackles	0	0	0	0

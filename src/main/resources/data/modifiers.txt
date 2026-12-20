@@ -1038,6 +1038,7 @@ Item	extra-see-thru nightie	Moxie Percent: +15, Last Available: "2011-10"
 Item	extra-thick Crimbo sweater	Maximum HP: +60, Last Available: "2025-12"
 Item	eXtreme Bi-Polar Fleece Vest	Cold Resistance: +2
 Item	extremely wet T-shirt	Moxie Percent: +10, Sleaze Damage: +25, HP / MP Regen Min: 5, HP / MP Regen Max: 10, Last Available: "2014-05"
+Item	eye-crossing Crimbo sweater	All Resistance: +5, Last Available: "2026-12"
 Item	famous blue raincoat	All Resistance: +2, Item Drop: +10, Initiative: +40, Lasts Until Rollover
 Item	filthy hippy poncho	Mysticality: +3
 Item	First Post shirt - Cir Senam	Spooky Damage: +1, Stench Damage: +1, Hot Damage: +1, Cold Damage: +1, Sleaze Damage: +1, Monster Level: +15, PvP Fights: +5, Last Available: "2016-05"
@@ -12649,6 +12650,7 @@ Item	big leaf	Last Available: "2011-12"
 # big red button: Deals 2000-3000 Physical Damage
 Item	big tun	Last Available: "2015-09"
 Item	bike rental broupon	Last Available: "2014-05"
+Item	bile-drowned sinner	Last Available: "2026-12"
 # Bird-a-Day calendar: Receive a blessing from a different bird each day
 Item	Bird-a-Day calendar	Last Available: "2020-01"
 Item	birthday candle	Effect: "Light!", Effect Duration: 3
@@ -13359,6 +13361,7 @@ Item	E.M.U. joystick	Last Available: "2011-06"
 Item	E.M.U. rocket thrusters	Last Available: "2011-06"
 # ear poison: Briefly stuns and less briefly poisons your opponent
 Item	eaves droppers	Last Available: "2018-02"
+Item	eerie soul shackles	Familiar Weight: +10
 Item	eggman noodles	Last Available: "2010-03"
 # Egnaro berry: Restores MP and energizes you for a while
 Item	Egnaro berry	Effect: "Berry Experiential", Effect Duration: 20, Last Available: "2018-03"
@@ -13540,9 +13543,11 @@ Item	fixodent	Last Available: "2023-08"
 # flagellate soup: Add a pound and increase the activation rate of your familiar
 # flame orb: Burn up an enemy and none of its items
 Item	flame orb	Last Available: "2020-09"
+Item	flame-broiled sinner	Last Available: "2026-12"
 # flaming feather: Deals 80-120 <font color=red>Hot Damage</font>
 Item	Flan	Last Available: "2018-03"
 # flaregun: Deals Various Kinds of Naval Damage
+Item	flash-frozen sinner	Last Available: "2026-12"
 Item	flask of holy water	Lasts Until Rollover, Last Available: "2018-04"
 Item	flavored foot massage oil	Last Available: "2008-04"
 Item	Fleek&trade; mascara	Last Available: "2026-03", Effect: "Eyebrows on Fleek", Effect Duration: 50
@@ -13580,6 +13585,7 @@ Item	Fourth of May Cosplay Saber kit	Free Pull
 Item	fragile Christmas ornament	Last Available: "2024-12"
 Item	fragment of Jarlsberg's soul	Free Pull, Last Available: "2013-06"
 Item	free-range mushroom	Last Available: "2020-03"
+Item	freezing soul shackles	Familiar Weight: +10
 Item	fresh can of paint	Free Pull, Last Available: "2021-12"
 # frightful feather: Deals 80-120 <font color=gray>Spooky Damage</font>
 Item	frigid fudgepuck	Last Available: "2011-11"
@@ -13743,6 +13749,7 @@ Item	Gratitude chocolate (octopus-filled)	Last Available: "2016-02"
 Item	Gratitude chocolate (thyme-filled)	Last Available: "2016-02"
 Item	gravy skin	Last Available: "2024-12"
 Item	greasy desk bell	Last Available: "2020-09"
+Item	greasy soul shackles	Familiar Weight: +10
 Item	Great Ball of Frozen Fire	Last Available: "2007-01"
 # great big capacitor: Deals 25-35 Physical Damage and briefly stuns your foe
 Item	great big capacitor	Last Available: "2013-12"
@@ -13856,6 +13863,7 @@ Item	Hell nostril	Last Available: "2026-12"
 Item	Hell ruby	Last Available: "2026-12"
 Item	Hell sapphire	Last Available: "2026-12"
 Item	Hell's Bell Choir	Last Available: "2026-12"
+Item	Hellish tattoo	Last Available: "2026-12"
 # hemp net: Deals 90-100 Physical Damage
 # hemp net: Weakens Enemies Somewhat
 Item	hermit factoid	Last Available: "2015-07"
@@ -14069,6 +14077,7 @@ Item	Kramco Industries packing carton	Free Pull, Last Available: "2019-01"
 Item	kumquartz	Last Available: "2011-11"
 Item	lab-grown blood cubic zirconia	Free Pull, Last Available: "2025-10"
 Item	Lapis Lazuli	Last Available: "2023-06"
+Item	lard-bound sinner	Last Available: "2026-12"
 Item	large pile of sand	Last Available: "2019-07"
 Item	LARP membership card	Last Available: "2008-10"
 Item	Lars the Cyberian	Last Available: "2011-04"
@@ -14518,6 +14527,7 @@ Item	nugget of ticksilver	Last Available: "2016-02"
 Item	nugget of wicksilver	Last Available: "2016-02"
 Item	Nursine	Last Available: "2018-03"
 Item	O	Last Available: "2017-10"
+Item	oblivion-haunted sinner	Last Available: "2026-12"
 Item	obnoxious riddle	Last Available: "2011-04"
 Item	odd silver coin	Last Available: "2014-12"
 # odor extractor: Capture a monster's smell so you can track down similar monsters
@@ -15198,6 +15208,7 @@ Item	sinistral homunculus	Free Pull, Last Available: "2020-04"
 # Sitrep berry: Restores HP and energizes you for a while
 Item	Sitrep berry	Effect: "Berry Experiential", Effect Duration: 20, Last Available: "2018-03"
 Item	sizzling desk bell	Last Available: "2020-09"
+Item	sizzling soul shackles	Familiar Weight: +10
 # skate skates: Deals 150-300 Physical Damage and briefly stuns your opponent
 # skeletal skiff: <b>Allows Travel to The Mysterious Island of Mystery</b>
 Item	skeletal skiff	Last Available: "2012-10"
@@ -15418,6 +15429,7 @@ Item	stick of firewood	Last Available: "2019-08"
 Item	stick-on-a-string	Last Available: "2006-12"
 # sticky clay homunculus: Makes a copy of a monster to fight later
 Item	still grill	Free Pull, Last Available: "2014-06"
+Item	stinking soul shackles	Familiar Weight: +10
 Item	stinky cheese ball	Last Available: "2010-01"
 Item	Stock Certificate	Last Available: "2025-08"
 Item	stocking full of bones	Free Pull, Last Available: "2025-12"
