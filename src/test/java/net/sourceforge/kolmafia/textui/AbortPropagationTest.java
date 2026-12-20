@@ -27,6 +27,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.mozilla.javascript.JavaScriptException;
 
 /**
@@ -243,6 +244,61 @@ public class AbortPropagationTest {
 
   @Nested
   class Situation3Aborts {
+    @Test
+    void ashFinallyCannotReturnPastAHardAbort() {
+      var run =
+          runAsh(
+              """
+                int stop() {
+                  try { abort("Nested abort"); }
+                  finally {
+                    print("Finally ran");
+                    return 42;
+                  }
+                }
+                print(stop());
+                print("After abort");
+                """);
+
+      assertThat(run.output(), containsString("Nested abort"));
+      assertThat(run.output(), containsString("Finally ran"));
+      assertThat(run.output(), not(containsString("After abort")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void anErrorInAshCleanupCannotDowngradeAnAbort() {
+      var run =
+          runAsh(
+              """
+                try { abort("Nested abort"); }
+                finally { session_logs(-1); }
+                print("After abort");
+                """);
+
+      assertThat(run.output(), containsString("Nested abort"));
+      assertThat(run.output(), not(containsString("After abort")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void ashFinallyCanStillReplaceANormalReturn() {
+      var run =
+          runAsh(
+              """
+                int replace() {
+                  try { return 1; }
+                  finally { return 42; }
+                }
+                print("Replaced with " + replace());
+                """);
+
+      assertThat(run.output(), containsString("Replaced with 42"));
+      assertThat(run.stateDuringRun(), is(MafiaState.CONTINUE));
+    }
+
     @Test
     void ashHaltsWhenANestedAshScriptAborts() {
       var run =
@@ -525,6 +581,27 @@ public class AbortPropagationTest {
    */
   @Nested
   class Checkpoints {
+    @Test
+    void ashCaptureCannotClearANewerAbort() {
+      var interpreter = new AshRuntime();
+      KoLmafia.updateDisplay(MafiaState.ERROR, "Failed call");
+      // Publish an abort just after captureValue reads the earlier soft error.
+      try (var entity = Mockito.mockStatic(StaticEntity.class, Mockito.CALLS_REAL_METHODS)) {
+        entity
+            .when(StaticEntity::getContinuationState)
+            .thenAnswer(
+                invocation -> {
+                  var state = (MafiaState) invocation.callRealMethod();
+                  if (state == MafiaState.ERROR)
+                    StaticEntity.setContinuationState(MafiaState.ABORT);
+                  return state;
+                });
+        interpreter.captureValue(new Value(false));
+        assertThat(interpreter.getState(), is(ScriptRuntime.State.EXIT));
+      }
+      assertThat(StaticEntity.getContinuationState(), is(MafiaState.ABORT));
+    }
+
     @Test
     void javascriptCheckpointClearsASoftStopAndThrows() {
       KoLmafia.updateDisplay(MafiaState.ERROR, "Soft failure, situation 2");
