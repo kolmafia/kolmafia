@@ -6,7 +6,14 @@ import org.mozilla.javascript.ContextFactory;
 public class ObservingContextFactory extends ContextFactory {
   @Override
   protected Context makeContext() {
-    Context cx = super.makeContext();
+    Context cx =
+        new Context(this) {
+          @Override
+          public void enqueueMicrotask(Runnable job) {
+            // Rhino drains its entire queue at once, including jobs after an aborted one.
+            super.enqueueMicrotask(JavascriptRuntime.guardMicrotask(job));
+          }
+        };
     // Break every 10,000 instructions to check if we have been interrupted.
     cx.setInstructionObserverThreshold(10000);
     return cx;
