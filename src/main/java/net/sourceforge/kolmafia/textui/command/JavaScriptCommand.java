@@ -18,7 +18,7 @@ public class JavaScriptCommand extends AbstractCommand {
     JavascriptRuntime runtime = new JavascriptRuntime(parameters);
     Value returnValue = runtime.execute("main", new String[] {});
 
-    if (cmd.endsWith("q")) {
+    if (cmd.endsWith("q") || !KoLmafia.permitsContinue()) {
       return;
     }
 
