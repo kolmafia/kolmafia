@@ -5136,6 +5136,7 @@ Throne	Baby Z-Rex	Muscle Experience: +2
 Throne	Bad Vibe	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
 Throne	Bark Scorpion	Monster Level: +10
 Throne	Barrrnacle	Familiar Weight: +5
+Throne	Bile-Drowned Soul
 Throne	Black Cat	All Attributes: -10, Drops Meat
 Throne	Blavious Kloop	Maximum HP / MP: +10
 Throne	Blood-Faced Volleyball	Moxie Experience: +2
@@ -5189,9 +5190,11 @@ Throne	Fancypants Scarecrow	none
 Throne	Feather Boa Constrictor	Initiative: +20
 Throne	Feral Kobold	Item Drop: +15, Drops Meat
 Throne	Fist Turkey	Weapon Damage: +20
+Throne	Flame-Boiled Soul
 Throne	Flaming Face	Cold Resistance: +3
 Throne	Flaming Gravy Fairy	Hot Damage: +20, Drops Items
 Throne	Flaming Leafcutter Ant	Hot Damage: +5
+Throne	Flash-Frozen Soul
 Throne	Foul Ball	Stench Damage: +33
 Throne	Frozen Gravy Fairy	Cold Damage: +20, Drops Items
 Throne	Frumious Bandersnatch	Experience: +2
@@ -5242,6 +5245,7 @@ Throne	Jitterbug	Meat Drop: +20
 Throne	Jumpsuited Hound Dog	Weapon Damage: +20
 Throne	Killer Bee	Muscle Experience: +2
 Throne	Knob Goblin Organ Grinder	Meat Drop: +25, Drops Meat
+Throne	Lard-Bound Soul
 Throne	Left-Hand Man	All Attributes Percent: 10
 Throne	Leprechaun	Meat Drop: +20, Drops Meat
 Throne	Levitating Potato	Initiative: +20
@@ -5278,6 +5282,7 @@ Throne	Ninja Pirate Zombie Robot	All Attributes: +10
 Throne	Ninja Snowflake	Moxie Percent: +15
 Throne	Nosy Nose	Moxie Percent: 15
 Throne	O.A.F.	All Attributes: -10
+Throne	Oblivion-Haunted Soul
 Throne	Observer	Item Drop: 10
 Throne	Obtuse Angel	Meat Drop: +20
 Throne	Oily Woim	Item Drop: +10, Drops Meat
