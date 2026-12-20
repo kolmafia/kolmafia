@@ -33,8 +33,6 @@ public class SafeRequire extends Require {
     return mainDeclared;
   }
 
-  // The module's local scope is available here only. Inspect declarations without
-  // evaluating export getters, including when a dependency has its own main.
   private static Object recordMain(Context cx, Scriptable scope, Scriptable receiver) {
     if (scope.has("main", scope)
         && ScriptableObject.getProperty(scope, "require") instanceof SafeRequire loader

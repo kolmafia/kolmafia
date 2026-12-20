@@ -37,8 +37,6 @@ public class AbortException extends RuntimeException {
     this.scriptStackTrace = new EvaluatorException(message).getScriptStackTrace();
   }
 
-  // A return in a JS finally block can suppress the thrown exception. Keep the
-  // abort until module initialization or an export getter returns to Java.
   private static final class Pending {
     AbortException abort;
   }
