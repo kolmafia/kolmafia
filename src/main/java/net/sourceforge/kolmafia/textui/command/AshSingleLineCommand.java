@@ -47,8 +47,7 @@ public class AshSingleLineCommand extends AbstractCommand {
     switch (StaticEntity.getContinuationState()) {
       case CONTINUE -> KoLmafia.updateDisplay("Returned: " + rv);
       case ERROR -> {
-        // Some library functions return a fallback on error. Show it without
-        // clearing the error or replacing the original message for the caller.
+        // updateDisplay would clear the error
         if (rv == null || rv.getType().equals(DataTypes.VOID_TYPE)) return;
         RequestLogger.printLine("Returned: " + rv);
       }
