@@ -8,7 +8,6 @@ import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Stack;
 import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.KoLConstants.MafiaState;
 import net.sourceforge.kolmafia.KoLmafia;
@@ -35,7 +34,13 @@ public class AshRuntime extends AbstractRuntime {
 
   // Variables used during execution
 
-  private static final Stack<AshRuntime> interpreterStack = new Stack<>();
+  // An adventure can leave a pending result for its ASH caller. Nested calls get
+  // their own result, and all exits (including exceptions) restore the caller's.
+  private static final class Invocation {
+    boolean pending;
+  }
+
+  private static final ScopedValue<Invocation> current = ScopedValue.newInstance();
 
   private boolean exiting = false;
   public Profiler profiler;
@@ -47,9 +52,6 @@ public class AshRuntime extends AbstractRuntime {
   private String fileName;
   private int lineNumber;
 
-  // For use in LibraryFunction return values
-  private boolean hadPendingState;
-
   // For ASH stack traces.
   private final ArrayList<CallFrame> frameStack;
   // Limit object churn across function calls.
@@ -60,7 +62,6 @@ public class AshRuntime extends AbstractRuntime {
   public AshRuntime() {
     this.parser = new Parser();
     this.scope = new Scope(new VariableList(), Parser.getExistingFunctionScope());
-    this.hadPendingState = false;
     this.frameStack = new ArrayList<>();
     this.unusedCallFrames = new ArrayList<>();
   }
@@ -93,37 +94,15 @@ public class AshRuntime extends AbstractRuntime {
   }
 
   public static void rememberPendingState() {
-    if (AshRuntime.interpreterStack.isEmpty()) {
-      return;
-    }
-
-    AshRuntime current = AshRuntime.interpreterStack.peek();
-
-    current.hadPendingState = true;
+    if (current.isBound()) current.get().pending = true;
   }
 
   public static void forgetPendingState() {
-    if (AshRuntime.interpreterStack.isEmpty()) {
-      return;
-    }
-
-    AshRuntime current = AshRuntime.interpreterStack.peek();
-
-    current.hadPendingState = false;
+    if (current.isBound()) current.get().pending = false;
   }
 
   public static boolean getContinueValue() {
-    if (!KoLmafia.permitsContinue()) {
-      return false;
-    }
-
-    if (AshRuntime.interpreterStack.isEmpty()) {
-      return true;
-    }
-
-    AshRuntime current = AshRuntime.interpreterStack.peek();
-
-    return !current.hadPendingState;
+    return KoLmafia.permitsContinue() && (!current.isBound() || !current.get().pending);
   }
 
   public void setLineAndFile(final String fileName, final int lineNumber) {
@@ -190,8 +169,10 @@ public class AshRuntime extends AbstractRuntime {
   @Override
   public Value execute(
       final String functionName, final Object[] parameters, final boolean executeTopLevel) {
+    int callerDepth = this.frameStack.size();
     try {
-      return this.executeScope(this.scope, functionName, parameters, executeTopLevel);
+      return ScopedValue.where(current, new Invocation())
+          .call(() -> executeScope(this.scope, functionName, parameters, executeTopLevel));
     } catch (ScriptException e) {
       KoLmafia.updateDisplay(MafiaState.ERROR, e.getMessage());
     } catch (StackOverflowError _) {
@@ -204,6 +185,9 @@ public class AshRuntime extends AbstractRuntime {
       StaticEntity.printStackTrace(e, lineAndFile, true);
       KoLmafia.updateDisplay(
           MafiaState.ERROR, "Script execution aborted (" + e.getMessage() + "): " + lineAndFile);
+    } finally {
+      // A canceled prompt or an exception can bypass the normal return from several calls.
+      while (this.frameStack.size() > callerDepth) this.popFrame();
     }
     return DataTypes.VOID_VALUE;
   }
@@ -215,8 +199,6 @@ public class AshRuntime extends AbstractRuntime {
       final boolean executeTopLevel) {
     Function main;
     Value result = null;
-
-    AshRuntime.interpreterStack.push(this);
 
     setState(ScriptRuntime.State.NORMAL);
     this.exiting = false;
@@ -253,7 +235,6 @@ public class AshRuntime extends AbstractRuntime {
       if (ScriptRuntime.isTracing()) {
         this.trace("Executing main function");
       }
-      // push to interpreter stack
       this.pushFrame("main");
 
       Object[] values = new Object[main.getVariableReferences().size() + 1];
@@ -266,7 +247,6 @@ public class AshRuntime extends AbstractRuntime {
       result = main.execute(this, values);
       this.popFrame();
     }
-    AshRuntime.interpreterStack.pop();
 
     return result;
   }
