@@ -27,17 +27,7 @@ public class JSONValueConverter extends ValueConverter<Object> {
   protected Object asJavaObject(MapValue mapValue) {
     JSONObject result = new JSONObject();
     for (Value key : mapValue.keys()) {
-      Value value = mapValue.aref(key);
-      if (key.getType().equals(DataTypes.STRING_TYPE)
-          || DataTypes.enumeratedTypes.contains(key.getType()) && key.contentString.length() > 0) {
-        result.put(key.contentString, asJava(value));
-      } else if (key.getType().equals(DataTypes.INT_TYPE)
-          || DataTypes.enumeratedTypes.contains(key.getType()) && key.contentLong > 0) {
-        result.put(String.valueOf(key.contentLong), asJava(value));
-      } else {
-        throw new ValueConverterException(
-            "Maps may only have keys of type string, int or an enumerated type.");
-      }
+      result.put(propertyName(key), asJava(mapValue.aref(key)));
     }
     return result;
   }
