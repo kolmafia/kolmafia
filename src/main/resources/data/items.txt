@@ -12452,32 +12452,32 @@
 12423	deviled ham	504979459	deviledham.gif	food	t	0
 12424	familiar shackle	917495057	famshackle.gif	offhand	t	0
 12425	Grimoire of Greed	492228108	grimoire1.gif	usable	t	0	Grimoires of Greed
-12426
+12426	Hellish tattoo	408033503	c26tat.gif	usable	t	0
 12427	smoldering fireball	932670359	firesnowball.gif	none, usable, curse	t	0
 12428	chicken vapor	405902145	beefvapor.gif	usable	t	0
 12429	charred marionette	812956799	charmarion.gif	offhand	t	0
 12430	Grimoire of Lust	210290215	grimoire2.gif	usable	t	0	Grimoires of Lust
-12431
+12431	flame-broiled sinner	784928766	sinner1.gif	grow	t	0
 12432	ice-cold bath bomb	314179583	snowball.gif	usable	t	0
 12433	bloodsicle	674244410	bloodcicle.gif	food	t	0
 12434	snow devil	830073917	snowdevil.gif	offhand	t	0
 12435	Grimoire of Pride	129720870	grimoire3.gif	usable	t	0	Grimoires of Pride
-12436
+12436	flash-frozen sinner	263639005	sinner2.gif	grow	t	0
 12437	can of Stinky String	785834007	stinkystring.gif	none, combat	t	0	cans of Stinky String
 12438	bottle of Lacryma Diaboli	998371412	wine2.gif	drink	t	0	bottles of Lacryma Diaboli
 12439	Emetize-Me Emily	112720723	barfdoll.gif	offhand	t	0
 12440	Grimoire of Sloth	559411258	grimoire7.gif	usable	t	0	Grimoires of Sloth
-12441
+12441	bile-drowned sinner	611262962	sinner3.gif	grow	t	0
 12442	cursed top	458216117	cursedtop.gif	none, combat	t	0
 12443	absent turkey	152067930	noturkey.gif	food	t	0
 12444	Madness Ball	868365144	madball.gif	offhand	t	0
 12445	Grimoire of Envy	804786260	grimoire5.gif	usable	t	0	Grimoires of Envy
-12446
+12446	oblivion-haunted sinner	784125530	sinner4.gif	grow	t	0
 12447	slimy hand	730846876	slimyhand.gif	none, usable, curse	t	0
 12448	virgin sex on the beach	282877659	chamfluteu.gif	drink	t	0	virgin sexes on the beach
 12449	crusty sock monkey	788479439	crustmonkey.gif	offhand	t	0
 12450	Grimoire of Gluttony	612836991	grimoire6.gif	usable	t	0	Grimoires of Gluttony
-12451
+12451	lard-bound sinner	728033671	sinner5.gif	grow	t	0
 12452	Cinnabite&trade;	952807074	cinnabite.gif	potion	t,d	6
 12453	black sunglasses case	128542701	blackglassescase.gif	usable	t	0
 12454
@@ -12517,7 +12517,7 @@
 12488	ultraconcentrated patchouli oil	232992391	darkvial.gif	potion, usable	t	0	vials of ultraconcentrated patchouli oil
 12489	blood of the damned	703100859	bloodvial.gif	potion, usable	t	0	vials of the blood of the damned
 12490	crystal cocoa	716930828	coffeecup.gif	potion, usable	t	0	mugs of crystal cocoa
-12491
+12491	eye-crossing Crimbo sweater	658532809	c26sweater.gif	shirt, perishable		0
 12492
 12493
 12494	Hellforged belt buckle	742570833	hellbuckle1.gif	accessory	t	0
@@ -12535,11 +12535,11 @@
 12506	Grimoire of Gluttony (used)	481919121	grimoire6.gif	usable		0	Grimoires of Gluttony (used)
 12507	Grimoire of Wrath	738117821	grimoire4.gif	usable	t	0	Grimoires of Wrath
 12508	Grimoire of Wrath (used)	825845909	grimoire4.gif	usable		0	Grimoires of Wrath (used)
-12509
-12510
-12511
-12512
-12513
+12509	sizzling soul shackles	772900281	soulshackles.gif	familiar	t,d	75
+12510	freezing soul shackles	170842069	soulshackles.gif	familiar	t,d	75
+12511	stinking soul shackles	354437263	soulshackles.gif	familiar	t,d	75
+12512	eerie soul shackles	677276988	soulshackles.gif	familiar	t,d	75
+12513	greasy soul shackles	336073934	soulshackles.gif	familiar	t,d	75
 12514	Proclamation of Hell's Toasty Fire	369883745	hellproc.gif	usable	t	0	Proclamations of Hell's Toasty Fire
 12515	Proclamation of Hell's Frigid Wastes	904474922	hellproc.gif	usable	t	0	Proclamations of Hell's Frigid Wastes
 12516	Proclamation of Hell's Foulest Pits	202498663	hellproc.gif	usable	t	0	Proclamations of Hell's Foulest Pits

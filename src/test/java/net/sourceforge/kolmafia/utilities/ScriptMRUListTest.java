@@ -76,6 +76,48 @@ class ScriptMRUListTest {
     }
 
     @Test
+    void ignoresNegativeLength() {
+      try (var _ = withEmptyList(-1)) {
+        var list = new ScriptMRUList("testMRUList", "testMRULength");
+
+        list.addItem("a.ash");
+
+        assertThat(list.getItems(), empty());
+        assertThat(list.getFirst(), is("Unknown"));
+        assertThat("testMRUList", isSetTo(""));
+      }
+    }
+
+    @Test
+    void clearingLengthClearsExistingEntries() {
+      try (var _ = withEmptyList(2)) {
+        var list = new ScriptMRUList("testMRUList", "testMRULength");
+        list.addItem("a.ash");
+        list.addItem("b.ash");
+
+        Preferences.setInteger("testMRULength", -1);
+        list.update();
+
+        assertThat(list.getItems(), empty());
+        list.addItem("c.ash");
+        assertThat(list.getItems(), empty());
+      }
+    }
+
+    @Test
+    void reloadDoesNotDuplicateEntries() {
+      try (var _ = withEmptyList(3)) {
+        var list = new ScriptMRUList("testMRUList", "testMRULength");
+        list.addItem("a.ash");
+        list.addItem("b.ash");
+
+        list.update();
+
+        assertThat(list.getItems(), contains("b.ash", "a.ash"));
+      }
+    }
+
+    @Test
     void loadsEntriesFromThePreference() {
       var cleanups =
           new Cleanups(
