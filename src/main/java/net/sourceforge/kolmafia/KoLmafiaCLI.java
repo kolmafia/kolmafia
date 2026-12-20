@@ -30,6 +30,8 @@ public class KoLmafiaCLI {
   private static final Pattern HEAD_PATTERN = Pattern.compile("<head>.*?</head>", Pattern.DOTALL);
   private static final Pattern COMMENT_PATTERN = Pattern.compile("<!--.*?-->", Pattern.DOTALL);
 
+  private static final Pattern COMMAND_START = Pattern.compile("(?:^|;)[ \t]*([^; \t]+)[ \t]*");
+
   private final LinkedList<String> queuedLines = new LinkedList<>();
   private final CommandRetrieverThread retriever = new CommandRetrieverThread();
   private final CommandProcessorThread processor = new CommandProcessorThread();
@@ -236,6 +238,56 @@ public class KoLmafiaCLI {
     }
   }
 
+  private static String collapseSpaces(String text) {
+    StringBuilder result = new StringBuilder(text.length());
+    boolean space = false;
+    for (int i = 0; i < text.length(); i++) {
+      char ch = text.charAt(i);
+      if (ch == ' ' || ch == '\t') {
+        if (!space) result.append(' ');
+        space = true;
+      } else {
+        result.append(ch);
+        space = false;
+      }
+    }
+    return result.toString();
+  }
+
+  // Normalize the CLI syntax only. In an inline script even a tab, a second space or
+  // an HTML entity can be part of a string, template or regular expression.
+  private static String prepareLine(String input) {
+    String line = input.trim();
+    boolean spaces = line.contains("  ") || line.contains("\t");
+    if (!spaces && !line.contains("&")) return line;
+
+    int start = 0;
+    int end = line.length();
+    var commands = COMMAND_START.matcher(line);
+    while (commands.find()) {
+      String name = commands.group(1).toLowerCase();
+      if (name.endsWith("?")) name = name.substring(0, name.length() - 1);
+      var handler = AbstractCommand.lookup.get(name);
+      if (handler == null || handler.flags != ParameterHandling.FULL_LINE) continue;
+      // The semicolon terminating an entity such as &amp; belongs to the previous argument.
+      if (commands.start() > 0
+          && !CharacterEntities.unescape(line.substring(start, commands.start() + 1))
+              .endsWith(";")) {
+        start = commands.start() + 1;
+        continue;
+      }
+      // A full-line command like "set" owns any later semicolons.
+      if (handler instanceof JavaScriptCommand || handler instanceof AshSingleLineCommand) {
+        end = commands.end();
+      }
+      break;
+    }
+
+    String prefix = line.substring(0, end);
+    if (spaces) prefix = collapseSpaces(prefix);
+    return CharacterEntities.unescape(prefix).concat(line.substring(end));
+  }
+
   public void executeLine(String line) {
     this.executeLine(line, null);
   }
@@ -247,14 +299,9 @@ public class KoLmafiaCLI {
 
     String origLine = line;
 
-    line = line.replaceAll("[ \t]+", " ").trim();
-    if (line.length() == 0) {
+    line = prepareLine(line);
+    if (line.isEmpty()) {
       return;
-    }
-
-    // Pass through escaped character entities to ASH and JS
-    if (!(line.startsWith("ash") || line.startsWith("js"))) {
-      line = CharacterEntities.unescape(line);
     }
 
     // First, handle all the aliasing that may be
@@ -301,8 +348,9 @@ public class KoLmafiaCLI {
       String command;
 
       if (splitIndex == -1) {
-        // Single word command. No parameters.
+        // A full-line command may start its source with a semicolon.
         command = trimmed;
+        parameters = "";
         trimmed = "";
       } else if (AbstractCommand.lookup.get(lcommand) != null
           && AbstractCommand.lookup.getKeyType(lcommand) == KeyType.EXACT_KEY) {
