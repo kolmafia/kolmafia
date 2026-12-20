@@ -952,11 +952,10 @@ public class DataTypes {
   }
 
   public static final Value makeSlotValue(final int num, final boolean returnDefault) {
-    String name = Slot.byOrdinal(num).name;
-    if (name == null) {
+    if (num < 0 || num >= Slot.values().length) {
       return returnDefault ? DataTypes.SLOT_INIT : null;
     }
-    return new Value(DataTypes.SLOT_TYPE, num, name);
+    return new Value(DataTypes.SLOT_TYPE, num, Slot.byOrdinal(num).name);
   }
 
   public static final Value makeElementValue(Element elem) {

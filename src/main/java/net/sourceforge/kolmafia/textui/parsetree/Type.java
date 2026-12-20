@@ -225,8 +225,10 @@ public class Type extends Symbol {
     };
   }
 
-  public Value makeValue(final Integer idval, final boolean returnDefault) {
-    int id = idval;
+  public Value makeValue(final long idval, final boolean returnDefault) {
+    // ASH integers are 64-bit. An ID outside the database range must never alias another entry.
+    int id = (int) idval;
+    if (id != idval) return returnDefault ? initialValue() : null;
     return switch (this.type) {
       case BOOLEAN -> DataTypes.makeBooleanValue(id);
       case INT -> DataTypes.makeIntValue(id);

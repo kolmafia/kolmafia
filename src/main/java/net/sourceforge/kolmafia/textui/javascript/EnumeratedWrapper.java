@@ -11,7 +11,6 @@ import net.sourceforge.kolmafia.textui.parsetree.CompositeValue;
 import net.sourceforge.kolmafia.textui.parsetree.ProxyRecordValue;
 import net.sourceforge.kolmafia.textui.parsetree.Type;
 import net.sourceforge.kolmafia.textui.parsetree.Value;
-import org.mozilla.javascript.ConsString;
 import org.mozilla.javascript.Context;
 import org.mozilla.javascript.EvaluatorException;
 import org.mozilla.javascript.Function;
@@ -126,12 +125,11 @@ public class EnumeratedWrapper extends ScriptableObject {
 
   private static EnumeratedWrapper getOne(Scriptable scope, Type type, Object key) {
     Value rawValue = type.initialValue();
-    if (key instanceof String || key instanceof ConsString) {
-      rawValue = type.parseValue(key.toString(), false);
-    } else if (key instanceof Float || key instanceof Double) {
-      rawValue = type.makeValue((int) Math.round((Double) key), false);
-    } else if (key instanceof Number) {
-      rawValue = type.makeValue(((Number) key).intValue(), false);
+    if (key instanceof CharSequence name) {
+      rawValue = type.parseValue(name.toString(), false);
+    } else if (key instanceof Number id) {
+      double number = id.doubleValue();
+      rawValue = Double.isFinite(number) ? type.makeValue(Math.round(number), false) : null;
     }
 
     if (rawValue == null) {

@@ -4980,7 +4980,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_item(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeItemValue((int) value.intValue(), true);
+      return DataTypes.ITEM_TYPE.makeValue(value.intValue(), true);
     }
 
     String s1 = value.toString();
@@ -5005,7 +5005,8 @@ public abstract class RuntimeLibrary {
   }
 
   public static Value path_id_to_name(ScriptRuntime controller, final Value value) {
-    Path path = AscensionPath.idToPath((int) value.intValue());
+    long id = value.intValue();
+    Path path = (int) id == id ? AscensionPath.idToPath((int) id) : Path.NONE;
     return DataTypes.makeStringValue(path.getName());
   }
 
@@ -5013,10 +5014,10 @@ public abstract class RuntimeLibrary {
     String name = null;
 
     if (value.getType().equals(DataTypes.INT_TYPE)) {
-      int num = (int) value.intValue();
+      long num = value.intValue();
 
-      if (num >= 0) {
-        return DataTypes.makeClassValue(AscensionClass.find(num), true);
+      if (num >= 0 && num <= Integer.MAX_VALUE) {
+        return DataTypes.makeClassValue(AscensionClass.find((int) num), true);
       }
     } else {
       name = value.toString();
@@ -5031,7 +5032,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_skill(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeSkillValue((int) value.intValue(), true);
+      return DataTypes.SKILL_TYPE.makeValue(value.intValue(), true);
     }
 
     if (value.getType().equals(TypeSpec.EFFECT)) {
@@ -5058,7 +5059,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_effect(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeEffectValue((int) value.intValue(), true);
+      return DataTypes.EFFECT_TYPE.makeValue(value.intValue(), true);
     }
 
     if (value.getType().equals(TypeSpec.SKILL)) {
@@ -5087,7 +5088,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_location(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.parseLocationValue((int) value.intValue(), true);
+      return DataTypes.LOCATION_TYPE.makeValue(value.intValue(), true);
     } else {
       return DataTypes.parseLocationValue(value.toString(), true);
     }
@@ -5095,7 +5096,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_familiar(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeFamiliarValue((int) value.intValue(), true);
+      return DataTypes.FAMILIAR_TYPE.makeValue(value.intValue(), true);
     }
 
     return DataTypes.parseFamiliarValue(value.toString(), true);
@@ -5107,7 +5108,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_monster(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeMonsterValue((int) value.intValue(), true);
+      return DataTypes.MONSTER_TYPE.makeValue(value.intValue(), true);
     }
 
     String s1 = value.toString();
@@ -5161,7 +5162,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_thrall(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeThrallValue((int) value.intValue(), true);
+      return DataTypes.THRALL_TYPE.makeValue(value.intValue(), true);
     }
 
     return DataTypes.parseThrallValue(value.toString(), true);
@@ -5169,7 +5170,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_servant(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.makeServantValue((int) value.intValue(), true);
+      return DataTypes.SERVANT_TYPE.makeValue(value.intValue(), true);
     }
 
     return DataTypes.parseServantValue(value.toString(), true);
@@ -5181,7 +5182,7 @@ public abstract class RuntimeLibrary {
 
   public static Value to_path(ScriptRuntime controller, final Value value) {
     if (value.getType().equals(TypeSpec.INT)) {
-      return DataTypes.parsePathValue((int) value.intValue(), true);
+      return DataTypes.PATH_TYPE.makeValue(value.intValue(), true);
     }
 
     return DataTypes.parsePathValue(value.toString(), true);
