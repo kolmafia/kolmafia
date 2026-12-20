@@ -1,14 +1,18 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
 import static internal.helpers.Player.withContinuationState;
+import static internal.helpers.Player.withMallPrice;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 
 import internal.helpers.Cleanups;
 import net.sourceforge.kolmafia.KoLmafia;
+import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.session.ContactManager;
 import net.sourceforge.kolmafia.textui.parsetree.Value;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -157,6 +161,77 @@ public class AshInteropTest {
 
       assertThat(
           KoLmafia.getLastMessage(), containsString("JavaScript exception: Error: rejected"));
+    }
+  }
+
+  @Nested
+  class ArgumentConversion {
+    private Value run(String script) {
+      return new JavascriptRuntime(script).execute(null, null);
+    }
+
+    @Test
+    void looksUpThePriceOncePerReport() {
+      try (var _ = withMallPrice(ItemPool.SEAL_TOOTH, 123)) {
+        var result =
+            run(
+                """
+            let reads = 0;
+            const report = {
+              get price() {
+                reads++;
+                return mallPrice(Item.get("seal tooth"));
+              }
+            };
+            toJson(report) + ":" + reads;
+            """);
+        assertThat(result.toString(), is("{\"price\":123}:1"));
+      }
+    }
+
+    @Test
+    void readsNestedPropertiesOnce() {
+      var result =
+          run(
+              """
+          let reads = 0;
+          const item = { get price() { return ++reads; } };
+          toJson([{items: [item]}]);
+          """);
+      assertThat(result.toString(), is("[{\"items\":[{\"price\":1}]}]"));
+    }
+
+    @Test
+    void reportingAnInvalidCallDoesNotReadTheArgumentAgain() {
+      try (var _ = withContinuationState()) {
+        run(
+            """
+            let reads = 0;
+            const report = {
+              quantity: 2,
+              get price() {
+                if (++reads > 1) throw "Read twice";
+                return 123;
+              }
+            };
+            toJson(report, true);
+            """);
+        assertThat(KoLmafia.getLastMessage(), containsString("to_json"));
+      }
+    }
+
+    @Test
+    void allowsSharedChildren() {
+      var result = run("const item = {price: 123}; toJson([item, item]);");
+      assertThat(result.toString(), is("[{\"price\":123},{\"price\":123}]"));
+    }
+
+    @Test
+    void reportsCircularReferences() {
+      try (var _ = withContinuationState()) {
+        run("const report = {}; report.items = [report]; toJson(report);");
+        assertThat(KoLmafia.getLastMessage(), containsString("Circular reference"));
+      }
     }
   }
 }
