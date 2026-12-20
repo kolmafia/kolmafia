@@ -1,5 +1,6 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
+import java.math.BigInteger;
 import java.util.Arrays;
 import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.parsetree.ArrayValue;
@@ -86,6 +87,13 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
   public Value fromJava(Object object, Type typeHint) {
     if (Undefined.isUndefined(object)) {
       return UNDEFINED;
+    } else if (object instanceof BigInteger number) {
+      // Converting through double can lose precision and pick a float overload.
+      try {
+        return DataTypes.makeIntValue(number.longValueExact());
+      } catch (ArithmeticException _) {
+        throw new ValueConverterException("BigInt is outside the signed 64-bit ASH int range.");
+      }
     } else if (object instanceof EnumeratedWrapper wrapper) {
       return wrapper.getWrapped();
     } else if (object instanceof AshStub stub) {
