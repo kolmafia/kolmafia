@@ -477,7 +477,7 @@ public class AshRuntime extends AbstractRuntime {
       return;
     }
 
-    if (KoLmafia.refusesContinue() || value == null) {
+    if (value == null || StaticEntity.consumeSoftStop() == MafiaState.ABORT) {
       // User aborted
       this.setState(ScriptRuntime.State.EXIT);
       return;
@@ -487,7 +487,6 @@ public class AshRuntime extends AbstractRuntime {
     // permit further execution.
 
     this.setState(ScriptRuntime.State.NORMAL);
-    KoLmafia.forceContinue();
   }
 
   @Override
