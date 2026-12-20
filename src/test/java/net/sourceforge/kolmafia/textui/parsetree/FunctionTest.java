@@ -1,6 +1,9 @@
 package net.sourceforge.kolmafia.textui.parsetree;
 
 import static net.sourceforge.kolmafia.textui.ScriptData.valid;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.sameInstance;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,6 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+import net.sourceforge.kolmafia.textui.AshRuntime;
 import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.ParserTest;
 import net.sourceforge.kolmafia.textui.ScriptData;
@@ -189,6 +193,39 @@ public class FunctionTest {
     private void makeValues(Type... valueTypes) {
       for (Type type : valueTypes) {
         addValue(type);
+      }
+    }
+
+    @Nested
+    class ArgumentBinding {
+      @Test
+      void directCallReusesPositionalArguments() {
+        var function = makeFunction("f", DataTypes.VOID_TYPE, DataTypes.INT_TYPE);
+        Object[] args = {new AshRuntime(), new Value(42)};
+        assertThat(function.bindVariableReferences(null, args), sameInstance(args));
+      }
+
+      @Test
+      void ashCallStillBindsTheParameter() {
+        var function = makeFunction("f", DataTypes.VOID_TYPE, DataTypes.INT_TYPE);
+        var runtime = new AshRuntime();
+        var value = new Value(42);
+        var bound = function.bindVariableReferences(runtime, new Object[] {runtime, value});
+        assertThat(params.getFirst().getValue(runtime), is(value));
+        assertThat(bound[0], sameInstance(runtime));
+        assertThat(bound[1], is(value));
+      }
+
+      @Test
+      void singleVarargStillNeedsPackingEvenWhenTheArgumentCountMatches() {
+        var function = makeFunction("f", DataTypes.VOID_TYPE, vararg(DataTypes.INT_TYPE));
+        var value = new Value(42);
+        Object[] args = {new AshRuntime(), value};
+        var bound = function.bindVariableReferences(null, args);
+        var packed = assertInstanceOf(ArrayValue.class, bound[1]);
+        assertThat(packed.count(), is(1));
+        assertThat(packed.aref(new Value(0), null), is(value));
+        assertThat(args[1], sameInstance(value));
       }
     }
 
