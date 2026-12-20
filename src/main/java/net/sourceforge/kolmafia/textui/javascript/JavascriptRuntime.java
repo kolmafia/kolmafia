@@ -208,6 +208,12 @@ public class JavascriptRuntime extends AbstractRuntime {
   }
 
   @Override
+  public Value executeHook(String functionName, Object[] parameters) {
+    // A fresh JavaScript scope must evaluate the module to create its exports.
+    return execute(functionName, parameters);
+  }
+
+  @Override
   public Value execute(
       final String functionName, final Object[] arguments, final boolean executeTopLevel) {
     if (!executeTopLevel) {
@@ -437,7 +443,10 @@ public class JavascriptRuntime extends AbstractRuntime {
           if (target instanceof Function function) {
             return function.call(cx, scope, exports, runArguments);
           }
-          if (main && target == Scriptable.NOT_FOUND && require.declaresMain()) {
+          if (!main) {
+            throw new ScriptException("Expected callable export " + functionName);
+          }
+          if (target == Scriptable.NOT_FOUND && require.declaresMain()) {
             KoLmafia.updateDisplay(
                 KoLConstants.MafiaState.ERROR,
                 "Warning: You defined 'main' in this script, but did not export it. "

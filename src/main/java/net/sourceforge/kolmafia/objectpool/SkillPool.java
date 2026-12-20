@@ -710,6 +710,7 @@ public class SkillPool {
   public static final int CHIASSO_DE_LOS_MUERTOS = 7603;
   public static final int JUVENILE_REFRAIN = 7604;
   public static final int LINE_OF_ZYDECO = 7605;
+  public static final int GORE_YOUR_FOE = 7606;
 
   public static final int GOOD_SINGING_VOICE = 11016;
   public static final int BANISHING_SHOUT = 11020;
