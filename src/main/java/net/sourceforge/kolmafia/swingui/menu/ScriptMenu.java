@@ -69,8 +69,13 @@ public class ScriptMenu extends JMenu implements Listener {
       return;
     }
 
-    List<File> files =
-        List.copyOf(useMRUList ? KoLConstants.scriptMRUList.listAsFiles() : KoLConstants.scripts);
+    List<File> files;
+    if (useMRUList) {
+      files = List.copyOf(KoLConstants.scriptMRUList.listAsFiles());
+    } else {
+      GenericFrame.compileScripts();
+      files = List.copyOf(KoLConstants.scripts);
+    }
 
     if (files.size() == 0) {
       return;
