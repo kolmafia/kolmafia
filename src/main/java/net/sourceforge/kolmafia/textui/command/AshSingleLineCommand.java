@@ -40,7 +40,9 @@ public class AshSingleLineCommand extends AbstractCommand {
       interpreter.finishRelayScript();
     }
 
-    if (cmd.endsWith("q")) return;
+    if (cmd.endsWith("q")) {
+      return;
+    }
 
     switch (StaticEntity.getContinuationState()) {
       case CONTINUE -> KoLmafia.updateDisplay("Returned: " + rv);
