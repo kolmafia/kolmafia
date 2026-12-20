@@ -5190,7 +5190,7 @@ Throne	Fancypants Scarecrow	none
 Throne	Feather Boa Constrictor	Initiative: +20
 Throne	Feral Kobold	Item Drop: +15, Drops Meat
 Throne	Fist Turkey	Weapon Damage: +20
-Throne	Flame-Boiled Soul
+Throne	Flame-Broiled Soul
 Throne	Flaming Face	Cold Resistance: +3
 Throne	Flaming Gravy Fairy	Hot Damage: +20, Drops Items
 Throne	Flaming Leafcutter Ant	Hot Damage: +5
