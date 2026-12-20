@@ -29,12 +29,16 @@ public class SafeRequire extends Require {
   private final Scriptable stdLib;
 
   public SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib) {
+    this(cx, nativeScope, stdLib, true);
+  }
+
+  SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib, boolean checkMain) {
     super(
         cx,
         nativeScope,
         new SoftCachingModuleScriptProvider(new KoLmafiaUrlModuleSourceProvider()),
         new ScopeIsolationScript(nativeScope),
-        new MainWarningScript(),
+        checkMain ? new MainWarningScript() : null,
         true);
     this.stdLib = stdLib;
   }
