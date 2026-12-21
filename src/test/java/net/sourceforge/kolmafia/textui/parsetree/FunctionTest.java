@@ -15,6 +15,7 @@ import java.util.stream.Stream;
 import net.sourceforge.kolmafia.textui.AshRuntime;
 import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.ParserTest;
+import net.sourceforge.kolmafia.textui.RuntimeLibrary;
 import net.sourceforge.kolmafia.textui.ScriptData;
 import net.sourceforge.kolmafia.textui.parsetree.Function.MatchType;
 import org.junit.jupiter.api.BeforeEach;
@@ -198,11 +199,65 @@ public class FunctionTest {
 
     @Nested
     class ArgumentBinding {
+      private static Function library(String name, Type... paramTypes) {
+        return Arrays.stream(RuntimeLibrary.functions.findFunctions(name))
+            .filter(
+                f ->
+                    f.getVariableReferences().stream()
+                        .map(VariableReference::getType)
+                        .toList()
+                        .equals(List.of(paramTypes)))
+            .findFirst()
+            .orElseThrow();
+      }
+
       @Test
-      void directCallReusesPositionalArguments() {
-        var function = makeFunction("f", DataTypes.VOID_TYPE, DataTypes.INT_TYPE);
-        Object[] args = {new AshRuntime(), new Value(42)};
+      void libraryCallWithoutInterpreterReusesArguments() {
+        var function = library("wait", DataTypes.FLOAT_TYPE);
+        Object[] args = {new AshRuntime(), new Value(1.0)};
         assertThat(function.bindVariableReferences(null, args), sameInstance(args));
+      }
+
+      @Test
+      void libraryCallWithNoParametersReusesArguments() {
+        var function = library("my_level");
+        Object[] args = {new AshRuntime()};
+        assertThat(function.bindVariableReferences(null, args), sameInstance(args));
+      }
+
+      @Test
+      void varargIsPackedWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var first = new Value(1);
+        var second = new Value(2);
+        var third = new Value(3);
+        var bound =
+            function.bindVariableReferences(null, new Object[] {null, first, second, third});
+        assertThat(bound.length, is(3));
+        assertThat(bound[1], sameInstance(first));
+        var packed = assertInstanceOf(ArrayValue.class, bound[2]);
+        assertThat(packed.count(), is(2));
+        assertThat(packed.aref(new Value(0), null), is(second));
+        assertThat(packed.aref(new Value(1), null), is(third));
+      }
+
+      @Test
+      void varargWithNoValuesIsEmptyWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var bound = function.bindVariableReferences(null, new Object[] {null, new Value(1)});
+        assertThat(bound.length, is(3));
+        var packed = assertInstanceOf(ArrayValue.class, bound[2]);
+        assertThat(packed.count(), is(0));
+      }
+
+      @Test
+      void varargArrayIsPassedThroughWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var array =
+            new ArrayValue(
+                (VarArgType) DataTypes.VARARG_INT_TYPE, List.of(new Value(2), new Value(3)));
+        var bound = function.bindVariableReferences(null, new Object[] {null, new Value(1), array});
+        assertThat(bound[2], sameInstance(array));
       }
 
       @Test
@@ -214,18 +269,6 @@ public class FunctionTest {
         assertThat(params.getFirst().getValue(runtime), is(value));
         assertThat(bound[0], sameInstance(runtime));
         assertThat(bound[1], is(value));
-      }
-
-      @Test
-      void singleVarargStillNeedsPackingEvenWhenTheArgumentCountMatches() {
-        var function = makeFunction("f", DataTypes.VOID_TYPE, vararg(DataTypes.INT_TYPE));
-        var value = new Value(42);
-        Object[] args = {new AshRuntime(), value};
-        var bound = function.bindVariableReferences(null, args);
-        var packed = assertInstanceOf(ArrayValue.class, bound[1]);
-        assertThat(packed.count(), is(1));
-        assertThat(packed.aref(new Value(0), null), is(value));
-        assertThat(args[1], sameInstance(value));
       }
     }
 

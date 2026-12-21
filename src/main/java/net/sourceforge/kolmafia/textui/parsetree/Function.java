@@ -296,9 +296,9 @@ public abstract class Function extends Symbol {
   }
 
   public Object[] bindVariableReferences(AshRuntime interpreter, Object[] values) {
-    // A direct library call already has its controller and positional arguments.
-    // Only ASH needs to bind the variables, and only a vararg changes the shape.
-    if (interpreter == null && !hasVarArg && values.length == variableReferences.size() + 1) {
+    // interpreter is null when JavaScript calls a library function. Without a vararg its
+    // arguments already match the parameters, so there is nothing to bind.
+    if (interpreter == null && !hasVarArg) {
       return values;
     }
 
@@ -336,7 +336,8 @@ public abstract class Function extends Symbol {
       if (interpreter != null) {
         paramVarRef.setValue(interpreter, value);
       }
-      bound[paramCount++] = value;
+      bound[paramCount] = value;
+      paramCount++;
     }
 
     return bound;
