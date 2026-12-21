@@ -4033,6 +4033,7 @@ Item	tiny plastic Crimborgatron	Sleaze Resistance: +2, Last Available: "2015-12"
 Item	tiny plastic Crimbot	Monster Level: +1, Last Available: "2014-12"
 Item	tiny plastic Crimboween pentagram	MP Regen Min: 1, MP Regen Max: 2, Single Equip, Last Available: "2006-12"
 Item	tiny plastic cubist bull	Monster Level: +1
+Item	tiny plastic Demon Torturer	Damage Reduction: 3, Last Available: "2026-12"
 Item	tiny plastic demoninja	Monster Level: +1
 Item	tiny plastic dining car	Food Drop: +10, Last Available: "2022-12"
 Item	tiny plastic disco bandit	Moxie: +2, Muscle: +1
