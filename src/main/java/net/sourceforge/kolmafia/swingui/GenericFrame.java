@@ -83,7 +83,6 @@ public abstract class GenericFrame extends JFrame implements Runnable, FocusList
   public CharacterListener refreshListener = null;
 
   static {
-    GenericFrame.compileScripts();
     GenericFrame.compileBookmarks();
   }
 
