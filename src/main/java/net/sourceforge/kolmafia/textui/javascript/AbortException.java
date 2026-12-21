@@ -43,7 +43,7 @@ public class AbortException extends RuntimeException {
 
   private static final ScopedValue<Pending> pending = ScopedValue.newInstance();
 
-  static <T> T duringModuleLoad(Supplier<T> action) {
+  static <T> T rethrowingSwallowedAborts(Supplier<T> action) {
     var state = new Pending();
     try {
       return ScopedValue.where(pending, state).call(action::get);

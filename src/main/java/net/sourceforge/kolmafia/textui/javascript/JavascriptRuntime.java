@@ -424,24 +424,24 @@ public class JavascriptRuntime extends AbstractRuntime {
           }
 
           var exports =
-              AbortException.duringModuleLoad(
+              AbortException.rethrowingSwallowedAborts(
                   () -> require.requireMain(cx, scriptFile.toURI().toString()));
           if (functionName == null || exports == null) return null;
 
           boolean main = functionName.equals("main");
-          boolean useDefault =
-              main
-                  && AbortException.duringModuleLoad(
-                      () ->
-                          ScriptableObject.hasProperty(exports, "default")
-                              && Boolean.TRUE.equals(
-                                  ScriptableObject.getProperty(exports, "__esModule")));
-          String selected = useDefault ? "default" : functionName;
           Object target =
-              AbortException.duringModuleLoad(
-                  () -> ScriptableObject.getProperty(exports, selected));
+              AbortException.rethrowingSwallowedAborts(
+                  () -> {
+                    var useDefault =
+                        main
+                            && ScriptableObject.hasProperty(exports, "default")
+                            && Boolean.TRUE.equals(
+                                ScriptableObject.getProperty(exports, "__esModule"));
+                    return ScriptableObject.getProperty(
+                        exports, useDefault ? "default" : functionName);
+                  });
           if (target instanceof Function function) {
-            return function.call(cx, scope, exports, runArguments);
+            return function.call(cx, scope, main ? cx.newObject(scope) : exports, runArguments);
           }
           if (!main) {
             throw new ScriptException("Expected callable export " + functionName);

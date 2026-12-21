@@ -108,16 +108,6 @@ class JavascriptRuntimeTest {
     }
 
     @ParameterizedTest
-    @ValueSource(
-        strings = {
-          "exports.n = 40; exports.main = function(x) { return this.n + x; };",
-          "exports.n = 40; exports.__esModule = true; exports.default = function(x) { return this.n + x; };"
-        })
-    void callsTheEntryPointOnTheExportsObject(String source) throws IOException {
-      assertThat(runScript(source, 2).intValue(), is(42L));
-    }
-
-    @ParameterizedTest
     @ValueSource(strings = {"main", "default"})
     void readsTheSelectedGetterOnce(String name) throws IOException {
       var source =
@@ -159,7 +149,7 @@ class JavascriptRuntimeTest {
           Object.defineProperty(exports, "main", { get() { throw Error("unexpected read"); } });
           exports.other = () => 42;
           """;
-      invoke(source, null);
+      assertThat(invoke(source, null), nullValue());
       assertThat(KoLmafia.permitsContinue(), is(true));
       assertThat(invoke(source, "other").intValue(), is(42L));
     }
@@ -171,7 +161,7 @@ class JavascriptRuntimeTest {
           exports.__esModule = true;
           Object.defineProperty(exports, "default", { get() { throw Error("unexpected read"); } });
           exports.n = 40;
-          exports.other = function(x){return this.n + x;};
+          exports.other = function (x) { return this.n + x; };
           """;
       assertThat(invoke(source, "other", 2).intValue(), is(42L));
     }
@@ -184,10 +174,10 @@ class JavascriptRuntimeTest {
         Files.writeString(
             dep,
             """
-          exports.__esModule = true;
-          Object.defineProperty(exports, "default", { get() { throw Error("unexpected read"); } });
-          exports.value = 42;
-          """);
+            exports.__esModule = true;
+            Object.defineProperty(exports, "default", { get() { throw Error("unexpected read"); } });
+            exports.value = 42;
+            """);
         assertThat(
             runScript("exports.main = () => require('./" + dep.getFileName() + "').value;")
                 .intValue(),
@@ -202,12 +192,50 @@ class JavascriptRuntimeTest {
       var result =
           runScript(
               """
-          module.exports.main = new Proxy(input => input + "?", {
-            apply: function(target, receiver, args) {return target(args[0]) + "!";}
-          });
-          """,
+              module.exports.main = new Proxy(input => input + "?", {
+                apply(target, receiver, args) { return target(args[0]) + "!"; }
+              });
+              """,
               "help");
       assertThat(result.toString(), is("help?!"));
+    }
+
+    @Test
+    void aReturnDuringAnAbortedDependencyCannotLaunchMain() throws IOException {
+      var dep = Files.createTempFile(KoLConstants.SCRIPT_LOCATION.toPath(), "js-dep-", ".js");
+      try {
+        Files.writeString(
+            dep,
+            """
+            const { abort } = require("kolmafia");
+            (function () {
+              try { abort("Stopped in dependency"); }
+              finally { return 1; }
+            })();
+            """);
+        var result =
+            runScript(
+                "require('./%s'); exports.main = () => { throw Error('Ran main'); };"
+                    .formatted(dep.getFileName()));
+        assertThat(result, nullValue());
+        assertThat(KoLmafia.getLastMessage(), is("Stopped in dependency"));
+        assertThat(KoLmafia.refusesContinue(), is(true));
+      } finally {
+        Files.deleteIfExists(dep);
+      }
+    }
+
+    @Test
+    void aNonCallableDefaultDoesNotFallBackToMain() throws IOException {
+      var result =
+          runScript(
+              """
+              exports.__esModule = true;
+              exports.default = 42;
+              exports.main = () => { throw Error("Ran main"); };
+              """);
+      assertThat(result, nullValue());
+      assertThat(KoLmafia.permitsContinue(), is(true));
     }
   }
 }
