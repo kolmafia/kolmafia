@@ -225,8 +225,11 @@ public class JavascriptRuntime extends AbstractRuntime {
     cx.setTrackUnhandledPromiseRejections(true);
     runningRuntimes.add(this);
 
+    // TODO: Use a shared parent scope and initialize this with that as a prototype.
+    // But be careful. May mess up our EnumeratedWrapper registries.
+    Scriptable scope = cx.initSafeStandardObjects();
+
     try {
-      var scope = cx.initSafeStandardObjects();
       // If executing from GCLI (and not file), add std lib to top scope.
       currentStdLib = initRuntimeLibrary(cx, scope, scriptFile);
       initEnumeratedTypes(cx, scope, currentStdLib);

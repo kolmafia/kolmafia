@@ -260,14 +260,28 @@ public class ScriptableValueConverterTest {
   }
 
   @Test
-  void wrapperIdentityFollowsTheGlobalEvenWhenContextsAreShared() {
-    var first = cx.initSafeStandardObjects();
-    var second = cx.initSafeStandardObjects();
-    var converter = new ScriptableValueConverter(cx, first);
-    var item = converter.asJava(DataTypes.makeItemValue(2, false));
-    var module = new ScriptableValueConverter(cx, ScopeIsolationScript.newScriptScope(first));
-    assertThat(module.asJava(DataTypes.makeItemValue(2, false)), sameInstance(item));
-    var other = new ScriptableValueConverter(cx, second);
-    assertThat(other.asJava(DataTypes.makeItemValue(2, false)), not(sameInstance(item)));
+  void scriptScopeSharesWrappersWithItsGlobalScope() {
+    var global = cx.initSafeStandardObjects();
+    var item = new ScriptableValueConverter(cx, global).asJava(DataTypes.makeItemValue(2, false));
+    var scriptScope = new ScriptableValueConverter(cx, ScopeIsolationScript.newScriptScope(global));
+    assertThat(scriptScope.asJava(DataTypes.makeItemValue(2, false)), sameInstance(item));
+  }
+
+  @Test
+  void globalScopeSharesWrappersFirstMadeInAScriptScope() {
+    var global = cx.initSafeStandardObjects();
+    var scriptScope = new ScriptableValueConverter(cx, ScopeIsolationScript.newScriptScope(global));
+    var item = scriptScope.asJava(DataTypes.makeItemValue(2, false));
+    var globalScope = new ScriptableValueConverter(cx, global);
+    assertThat(globalScope.asJava(DataTypes.makeItemValue(2, false)), sameInstance(item));
+  }
+
+  @Test
+  void separateGlobalScopesHaveSeparateWrappers() {
+    var first = new ScriptableValueConverter(cx, cx.initSafeStandardObjects());
+    var second = new ScriptableValueConverter(cx, cx.initSafeStandardObjects());
+    assertThat(
+        second.asJava(DataTypes.makeItemValue(2, false)),
+        not(sameInstance(first.asJava(DataTypes.makeItemValue(2, false)))));
   }
 }

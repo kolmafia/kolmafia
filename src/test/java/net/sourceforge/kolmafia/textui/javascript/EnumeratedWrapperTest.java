@@ -40,7 +40,6 @@ class EnumeratedWrapperTest {
 
   @Test
   void concurrentScriptsKeepTheirOwnItemIdentities() throws Exception {
-    JavascriptRuntime.clearSessionStorage();
     var barrier = new CyclicBarrier(4);
     Callable<Boolean> run =
         () -> {

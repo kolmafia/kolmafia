@@ -21,12 +21,17 @@ import org.mozilla.javascript.ScriptableObject;
 public class EnumeratedWrapper extends ScriptableObject {
   private static final long serialVersionUID = 1L;
 
-  private record Registry(Scriptable scope, Map<Value, EnumeratedWrapper> values) {}
+  // Make sure each wrapper is a singleton, so that equality comparison works in JS.
+  private record Registry(Scriptable global, Map<Value, EnumeratedWrapper> values) {}
 
   private static Registry registry(Scriptable scope) {
-    if (getTopScopeValue(scope, Registry.class) instanceof Registry registry) return registry;
-    var global = (ScriptableObject) getTopLevelScope(scope);
-    return (Registry) global.associateValue(Registry.class, new Registry(global, new HashMap<>()));
+    var global = getTopLevelScope(scope);
+    while (global.getPrototype() != null && global.getPrototype() != getObjectPrototype(global)) {
+      global = global.getPrototype();
+    }
+    var object = (ScriptableObject) global;
+    if (object.getAssociatedValue(Registry.class) instanceof Registry registry) return registry;
+    return (Registry) object.associateValue(Registry.class, new Registry(global, new HashMap<>()));
   }
 
   private final Class<?> recordValueClass;
@@ -44,9 +49,9 @@ public class EnumeratedWrapper extends ScriptableObject {
     var existing = registry.values.get(wrapped);
     if (existing == null) {
       existing = new EnumeratedWrapper(recordValueClass, wrapped);
-      existing.setParentScope(registry.scope);
+      existing.setParentScope(registry.global);
       existing.setPrototype(
-          EnumeratedWrapperPrototype.getPrototypeInstance(registry.scope, wrapped.getType()));
+          EnumeratedWrapperPrototype.getPrototypeInstance(registry.global, wrapped.getType()));
       existing.sealObject();
       registry.values.put(wrapped, existing);
     }
