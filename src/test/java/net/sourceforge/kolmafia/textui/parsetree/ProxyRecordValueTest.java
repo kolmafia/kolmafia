@@ -7,8 +7,10 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 
 import internal.helpers.Cleanups;
+import java.util.List;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.objectpool.AdventurePool;
+import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.persistence.AdventureDatabase;
 import net.sourceforge.kolmafia.persistence.AdventureSpentDatabase;
 import net.sourceforge.kolmafia.textui.DataTypes;
@@ -100,6 +102,19 @@ public class ProxyRecordValueTest {
             is(
                 "Item Drop: 15, Meat Drop: 25, Stench Damage: 10, Stench Spell Damage: 10, Mysticality Percent: 10"));
       }
+    }
+  }
+
+  @Nested
+  class ItemProxy {
+    @Test
+    public void exposesAttributes() {
+      var item =
+          new ProxyRecordValue.ItemProxy(
+              DataTypes.makeItemValue(ItemPool.GLOOMY_BLACK_MUSHROOM, true));
+      assertThat(
+          item.get_attributes(),
+          is(DataTypes.makeStringArrayValue(List.of("message", "cook", "mix"))));
     }
   }
 }

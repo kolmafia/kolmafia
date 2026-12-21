@@ -1,10 +1,12 @@
 package net.sourceforge.kolmafia.textui;
 
+import static internal.helpers.Player.withFight;
 import static internal.helpers.Player.withProperty;
 import static internal.matchers.StringMatcher.containsStringTimes;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.matchesPattern;
 import static org.hamcrest.Matchers.not;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -17,7 +19,9 @@ import net.sourceforge.kolmafia.KoLConstants.MafiaState;
 import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.RequestThread;
 import net.sourceforge.kolmafia.StaticEntity;
+import net.sourceforge.kolmafia.combat.Macrofier;
 import net.sourceforge.kolmafia.preferences.Preferences;
+import net.sourceforge.kolmafia.request.FightRequest;
 import net.sourceforge.kolmafia.textui.javascript.AbortException;
 import net.sourceforge.kolmafia.textui.javascript.AshStub;
 import net.sourceforge.kolmafia.textui.javascript.JavascriptRuntime;
@@ -489,6 +493,206 @@ public class AbortPropagationTest {
       assertThat(run.output(), containsString("Nested abort"));
       assertThat(run.output(), containsString("Finally ran"));
       assertThat(run.output(), not(containsString("After abort")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void javascriptCleanupCannotReturnAResultAfterAHardAbort() {
+      var run =
+          runJs(
+              """
+                function stop() {
+                  try { abort("Nested abort"); }
+                  finally {
+                    print("Finally ran");
+                    return { get value() { print("Read result"); return 42; } };
+                  }
+                }
+                stop();
+                """);
+
+      assertThat(run.output(), containsString("Nested abort"));
+      assertThat(run.output(), containsString("Finally ran"));
+      assertThat(run.output(), not(containsString("Read result")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void javascriptCleanupCannotRunJobsAfterAHardAbort() {
+      var run =
+          runJs(
+              """
+                try { abort("Nested abort"); }
+                finally {
+                  print("Finally ran");
+                  Promise.resolve().then(() => print("Ran job"));
+                }
+                """);
+
+      assertThat(run.output(), containsString("Nested abort"));
+      assertThat(run.output(), containsString("Finally ran"));
+      assertThat(run.output(), not(containsString("Ran job")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void aSecondAbortInCleanupKeepsTheFirst() {
+      try (var _ = withProperty("printStackOnAbort", true)) {
+        var run =
+            runJs(
+                """
+                  try { abort("First abort"); }
+                  finally {
+                    print("Finally ran");
+                    abort("Second abort");
+                  }
+                  """);
+
+        assertThat(run.output(), containsString("Finally ran"));
+        assertThat(run.output(), containsString("Script aborted: First abort"));
+        assertThat(run.output(), not(containsString("Script aborted: Second abort")));
+        assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+        assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+      }
+    }
+
+    @Test
+    void aScriptErrorIsReportedBeforeUnhandledRejections() {
+      var run =
+          runJs(
+              """
+                Promise.reject("Rejected");
+                throw new Error("Thrown");
+                """);
+
+      assertThat(
+          run.output(),
+          matchesPattern(
+              "(?s).*JavaScript exception: Error: Thrown.*Unhandled rejected Promise: Rejected.*"));
+    }
+
+    @Test
+    void javascriptCleanupCannotReplaceAnAbortWithAnError() {
+      var run =
+          runJs(
+              """
+                try { abort("Nested abort"); }
+                finally {
+                  print("Finally ran");
+                  throw new Error("Cleanup error");
+                }
+                """);
+
+      assertThat(run.output(), containsString("Nested abort"));
+      assertThat(run.output(), containsString("Finally ran"));
+      assertThat(run.output(), not(containsString("Cleanup error")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void returningFromPromiseCleanupStopsLaterJobs() {
+      checkPromiseAbort("return 1;");
+    }
+
+    @Test
+    void throwingFromPromiseCleanupStopsLaterJobs() {
+      checkPromiseAbort("throw Error('cleanup');");
+    }
+
+    private void checkPromiseAbort(String completion) {
+      var run =
+          runJs(
+              """
+                Promise.resolve().then(() => {
+                  try { abort("Stopped in job"); }
+                  finally {
+                    print("ASH call in cleanup: " + toItem(2));
+                    %s
+                  }
+                });
+                Promise.resolve().then(() => print("Ran next job"));
+                """
+                  .formatted(completion));
+      assertThat(run.output(), containsString("ASH call in cleanup: seal tooth"));
+      assertThat(run.output(), not(containsString("Ran next job")));
+      assertThat(run.output(), not(containsString("Unhandled rejected Promise")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+      assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+      var next = runJs("print('Next command');");
+      assertThat(next.output(), containsString("Next command"));
+      assertThat(next.stateDuringRun(), is(MafiaState.CONTINUE));
+    }
+
+    @Test
+    void abortInAResultGetterStopsConversion() {
+      var run =
+          runJs(
+              """
+                ({
+                  get first() {
+                    try { abort("Stopped reading result"); }
+                    finally { return 1; }
+                  },
+                  get second() { print("Read second"); return 2; }
+                });
+                """);
+      assertThat(run.output(), containsStringTimes("Stopped reading result", 1));
+      assertThat(run.output(), not(containsString("Read second")));
+      assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+    }
+
+    @Test
+    void returningFromCombatFilterCleanupStillAbortsTheCaller() {
+      try (var _ = withFight(1)) {
+        var run =
+            run(
+                () -> {
+                  try (var requests = Mockito.mockStatic(RequestThread.class)) {
+                    requests
+                        .when(() -> RequestThread.postRequest(FightRequest.INSTANCE))
+                        .thenAnswer(
+                            _ -> {
+                              Macrofier.macrofy();
+                              return null;
+                            });
+                    new JavascriptRuntime(
+                            """
+                              try {
+                                runCombat(() => {
+                                  try { abort("Stopped in filter"); }
+                                  finally { print("Filter cleanup"); return "attack"; }
+                                });
+                                print("Combat continued");
+                              } finally { print("Caller cleanup"); }
+                              """)
+                        .execute(null, null);
+                  }
+                });
+        assertThat(run.output(), containsString("Filter cleanup"));
+        assertThat(run.output(), containsString("Caller cleanup"));
+        assertThat(run.output(), not(containsString("Combat continued")));
+        assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
+        assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
+        assertThat(Macrofier.usingCombatFilter(), is(false));
+      }
+    }
+
+    @Test
+    void nestedAbortSurvivesReturnFromOuterCleanup() {
+      var run =
+          runJs(
+              """
+                function outer() {
+                  try { cliExecute("jsq abort('Stopped in child')"); }
+                  finally { print("Outer cleanup"); return 42; }
+                }
+                outer();
+                """);
+      assertThat(run.output(), containsString("Outer cleanup"));
       assertThat(run.stateDuringRun(), is(MafiaState.ABORT));
       assertThat(run.stateAfterRun(), is(MafiaState.CONTINUE));
     }
