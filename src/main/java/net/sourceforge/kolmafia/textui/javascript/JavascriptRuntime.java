@@ -210,6 +210,12 @@ public class JavascriptRuntime extends AbstractRuntime {
   }
 
   @Override
+  public Value executeHook(String functionName, Object[] parameters) {
+    // A fresh JavaScript scope must evaluate the module to create its exports.
+    return execute(functionName, parameters);
+  }
+
+  @Override
   public Value execute(
       final String functionName, final Object[] arguments, final boolean executeTopLevel) {
     if (!executeTopLevel) {
@@ -467,7 +473,8 @@ public class JavascriptRuntime extends AbstractRuntime {
           Scriptable exports = null;
 
           if (executeTopLevel) {
-            Require require = new SafeRequire(cx, scope, currentStdLib);
+            Require require =
+                new SafeRequire(cx, scope, currentStdLib, "main".equals(functionName));
             if (scriptFile != null) {
               exports = require.requireMain(cx, scriptFile.toURI().toString());
             } else {
@@ -477,6 +484,13 @@ public class JavascriptRuntime extends AbstractRuntime {
             }
           }
           if (functionName != null && exports != null) {
+            if (!functionName.equals("main")) {
+              if (!(exports.get(functionName, exports) instanceof Function hook)) {
+                throw new ScriptException("Expected callable export " + functionName);
+              }
+              return hook.call(cx, scope, exports, runArguments);
+            }
+
             Object defaultExport = getValidDefaultExport(exports);
             Object mainFunction =
                 (defaultExport != Scriptable.NOT_FOUND)

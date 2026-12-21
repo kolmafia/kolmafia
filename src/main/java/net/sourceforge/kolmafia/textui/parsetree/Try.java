@@ -54,9 +54,21 @@ public class Try extends Command {
           interpreter.trace("Entering finally, saved state: " + oldState);
         }
 
-        Value fresult = this.finalClause.execute(interpreter);
+        // A return or an exception in cleanup can replace an ordinary completion,
+        // but the caller still has to see a hard abort.
+        boolean aborted = userAborted || continuationState == MafiaState.ABORT;
+        Value fresult;
+        try {
+          fresult = this.finalClause.execute(interpreter);
+        } finally {
+          if (aborted) {
+            interpreter.setState(ScriptRuntime.State.EXIT);
+            StaticEntity.setContinuationState(MafiaState.ABORT);
+            if (userAborted) StaticEntity.userAborted = true;
+          }
+        }
 
-        // The finally clause can abort.
+        // The finally clause can itself abort.
         if (!KoLmafia.permitsContinue()) {
           interpreter.setState(ScriptRuntime.State.EXIT);
         }
@@ -71,10 +83,9 @@ public class Try extends Command {
           return fresult;
         }
 
-        // Restore original state.
         interpreter.setState(oldState);
-        StaticEntity.setContinuationState(continuationState);
-        StaticEntity.userAborted = userAborted;
+        if (continuationState != MafiaState.CONTINUE)
+          StaticEntity.setContinuationState(continuationState);
       }
     }
 
