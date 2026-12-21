@@ -47,6 +47,7 @@ import org.mozilla.javascript.NativePromise;
 import org.mozilla.javascript.ScriptRuntime;
 import org.mozilla.javascript.Scriptable;
 import org.mozilla.javascript.ScriptableObject;
+import org.mozilla.javascript.Undefined;
 import org.mozilla.javascript.WrappedException;
 import org.mozilla.javascript.commonjs.module.Require;
 
@@ -130,6 +131,11 @@ public class JavascriptRuntime extends AbstractRuntime {
 
   // Public only for testing.
   public Scriptable initRuntimeLibrary(Context cx, Scriptable scope, File scriptFile) {
+    // Keep the original constructor even if a script replaces the global Error.
+    if (scope instanceof ScriptableObject global) {
+      global.associateValue(ERROR_CONSTRUCTOR, scope.get("Error", scope));
+    }
+
     var addToTopScope = scriptFile == null;
 
     Set<String> uniqueFunctionNames =
@@ -273,6 +279,10 @@ public class JavascriptRuntime extends AbstractRuntime {
     Context cx = Context.getCurrentContext();
     Object returnValue = null;
 
+    var errorConstructor =
+        scope instanceof ScriptableObject global
+            ? (ScriptableObject) global.getAssociatedValue(ERROR_CONSTRUCTOR)
+            : null;
     boolean stackOnAbort = Preferences.getBoolean("printStackOnAbort");
 
     try {
@@ -280,7 +290,7 @@ public class JavascriptRuntime extends AbstractRuntime {
       cx.processMicrotasks();
       if (returnValue instanceof NativePromise promise) {
         returnValue = null;
-        returnValue = resolvePromise(cx, promise);
+        returnValue = resolvePromise(cx, promise, errorConstructor);
       }
     } catch (AbortException e) {
       if (stackOnAbort && !abortUnwinding.get()) {
@@ -322,7 +332,7 @@ public class JavascriptRuntime extends AbstractRuntime {
               "JavaScript error: " + e.getErrorMessage() + "\n" + e.getScriptStackTrace());
       KoLmafia.updateDisplay(KoLConstants.MafiaState.ERROR, escapedMessage);
     } catch (JavaScriptException e) {
-      String stack = errorStack(e.getValue());
+      String stack = errorStack(e.getValue(), errorConstructor);
       String escapedMessage =
           escapeHtmlInMessage(
               "JavaScript exception: "
@@ -341,15 +351,7 @@ public class JavascriptRuntime extends AbstractRuntime {
     }
 
     cx.getUnhandledPromiseTracker()
-        .process(
-            o -> {
-              String stack = errorStack(o);
-              String message =
-                  "Unhandled rejected Promise: "
-                      + o.toString()
-                      + (stack == null ? "" : "\n" + stack);
-              KoLmafia.updateDisplay(KoLConstants.MafiaState.ERROR, escapeHtmlInMessage(message));
-            });
+        .process(o -> reportRejection("Unhandled rejected Promise: ", o, errorConstructor));
 
     try {
       return new ScriptableValueConverter(cx, scope).fromJava(returnValue);
@@ -358,25 +360,62 @@ public class JavascriptRuntime extends AbstractRuntime {
     }
   }
 
-  /**
-   * The stack an Error captured when it was constructed, or null if the thrown value is not an
-   * Error. Rejected promises are reported after their frames have unwound, so the reporting
-   * exception has no script stack of its own.
-   */
-  private static String errorStack(Object thrown) {
-    if (!(thrown instanceof Scriptable scriptable)) {
-      return null;
-    }
+  private static final Object ERROR_CONSTRUCTOR = new Object();
 
+  private static void reportRejection(
+      String prefix, Object reason, ScriptableObject errorConstructor) {
+    String stack = errorStack(reason, errorConstructor);
+    String message =
+        prefix + rejectionDetail(reason, errorConstructor) + (stack == null ? "" : "\n" + stack);
+    KoLmafia.updateDisplay(KoLConstants.MafiaState.ERROR, escapeHtmlInMessage(message));
+  }
+
+  // Rhino returns undefined for its own data slot, null for an absent slot and the
+  // guest callable for a custom accessor. Restrict reads to known built-ins and data.
+  private static Object ownData(ScriptableObject object, String key) {
+    return Undefined.isUndefined(object.getGetterOrSetter(key, 0, object, false))
+        ? object.get(key, object)
+        : null;
+  }
+
+  private static boolean isNativeError(ScriptableObject value, ScriptableObject errorConstructor) {
+    // Only real Error instances, including subclasses. Proxies can intercept reads.
+    return errorConstructor != null
+        && ownData(errorConstructor, "prototype") instanceof ScriptableObject prototype
+        && value.getClass() == prototype.getClass();
+  }
+
+  private static String rejectionDetail(Object reason, ScriptableObject errorConstructor) {
+    if (Undefined.isUndefined(reason)) return "undefined";
+    if (!(reason instanceof Scriptable)) return String.valueOf(reason);
+    if (!(reason instanceof ScriptableObject error) || !isNativeError(error, errorConstructor))
+      return "[object Object]";
+    Object name = ownData(error, "name");
+    if (name == null
+        && error.getPrototype() instanceof ScriptableObject prototype
+        && prototype.getClass() == error.getClass()) {
+      name = ownData(prototype, "name");
+    }
+    String kind = name instanceof CharSequence text && !text.isEmpty() ? text.toString() : "Error";
+    Object message = ownData(error, "message");
+    return message instanceof CharSequence text && !text.isEmpty() ? kind + ": " + text : kind;
+  }
+
+  private static String errorStack(Object thrown, ScriptableObject errorConstructor) {
+    if (!(thrown instanceof ScriptableObject error) || !isNativeError(error, errorConstructor))
+      return null;
     try {
-      var stack = ScriptableObject.getProperty(scriptable, "stack");
+      // Even Rhino's built-in stack slot can invoke a guest formatter.
+      if (!Undefined.isUndefined(ownData(errorConstructor, "prepareStackTrace"))) return null;
+      var stack = ownData(error, "stack");
       return stack instanceof String text && !text.isBlank() ? text : null;
     } catch (RuntimeException _) {
       return null;
     }
   }
 
-  private static Object resolvePromise(Context cx, NativePromise promise) {
+  private static Object resolvePromise(
+      Context cx, NativePromise promise, ScriptableObject errorConstructor) {
     // there is no good way to access promise.getResult, so let the engine store it in a variable
     Scriptable promiseScope = cx.initSafeStandardObjects();
     promiseScope.put("promise", promiseScope, promise);
@@ -390,7 +429,9 @@ public class JavascriptRuntime extends AbstractRuntime {
     cx.processMicrotasks();
     if (promiseScope.has("promiseRejectedValue", promiseScope)) {
       Object promiseRejectedValue = promiseScope.get("promiseRejectedValue", promiseScope);
-      throw new JavaScriptException(promiseRejectedValue, null, 0);
+      // Constructing a JavaScriptException coerces the reason, which may run script code.
+      reportRejection("JavaScript exception: ", promiseRejectedValue, errorConstructor);
+      return null;
     }
     if (promiseScope.has("promiseReturnValue", promiseScope)) {
       return promiseScope.get("promiseReturnValue", promiseScope);
