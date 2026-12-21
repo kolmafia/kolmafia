@@ -4,7 +4,9 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URLConnection;
 import java.util.Arrays;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.KoLConstants.MafiaState;
@@ -27,6 +29,7 @@ public class SafeRequire extends Require {
   private static final long serialVersionUID = 1L;
 
   private final Scriptable stdLib;
+  private final Map<AshRuntime, Scriptable> exportsByInterpreter = new IdentityHashMap<>();
 
   public SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib) {
     this(cx, nativeScope, stdLib, true);
@@ -52,8 +55,6 @@ public class SafeRequire extends Require {
     if (path.equals("kolmafia")) {
       return stdLib;
     } else if (path.endsWith(".ash")) {
-      Scriptable exports = cx.newObject(scope);
-
       List<File> scriptFiles = KoLmafiaCLI.findScriptFile(path);
       List<File> validScriptFiles =
           scriptFiles.stream()
@@ -75,6 +76,10 @@ public class SafeRequire extends Require {
         throw new ScriptException("Module \"" + path + "\" not found.");
       }
 
+      var previous = exportsByInterpreter.get(interpreter);
+      if (previous != null) return previous;
+
+      Scriptable exports = cx.newObject(scope);
       for (Function f : interpreter.getFunctions()) {
         UserDefinedFunction userDefinedFunction = (UserDefinedFunction) f;
         String functionName = userDefinedFunction.getName();
@@ -93,7 +98,7 @@ public class SafeRequire extends Require {
       }
 
       interpreter.execute(null, null);
-
+      if (KoLmafia.permitsContinue()) exportsByInterpreter.put(interpreter, exports);
       return exports;
     } else {
       // Require itself checks sandboxing.
