@@ -51,4 +51,23 @@ class AshModuleTest {
       Files.deleteIfExists(library);
     }
   }
+
+  @Test
+  void anAshLibraryThatAbortsIsNotCached() throws IOException {
+    var library = Files.createTempFile(KoLConstants.SCRIPT_LOCATION.toPath(), "js-ash-", ".ash");
+    try {
+      Files.writeString(library, "abort(\"Stopped in library\");");
+      var runtime =
+          new JavascriptRuntime(
+              """
+              const lib = "%s";
+              require(lib) === require(lib);
+              """
+                  .formatted(library.getFileName()));
+      assertThat(runtime.execute(null, null).toString(), is("false"));
+      assertThat(KoLmafia.getLastMessage(), is("Stopped in library"));
+    } finally {
+      Files.deleteIfExists(library);
+    }
+  }
 }

@@ -29,6 +29,7 @@ public class SafeRequire extends Require {
   private static final long serialVersionUID = 1L;
 
   private final Scriptable stdLib;
+  private final Map<AshRuntime, Scriptable> exportsByInterpreter = new IdentityHashMap<>();
 
   public SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib) {
     super(
@@ -40,8 +41,6 @@ public class SafeRequire extends Require {
         true);
     this.stdLib = stdLib;
   }
-
-  private Map<AshRuntime, Scriptable> ashExports;
 
   @Override
   public Object call(Context cx, Scriptable scope, Scriptable thisObj, Object[] args) {
@@ -73,8 +72,7 @@ public class SafeRequire extends Require {
         throw new ScriptException("Module \"" + path + "\" not found.");
       }
 
-      if (ashExports == null) ashExports = new IdentityHashMap<>();
-      var previous = ashExports.get(interpreter);
+      var previous = exportsByInterpreter.get(interpreter);
       if (previous != null) return previous;
 
       Scriptable exports = cx.newObject(scope);
@@ -96,7 +94,7 @@ public class SafeRequire extends Require {
       }
 
       interpreter.execute(null, null);
-      if (KoLmafia.permitsContinue()) ashExports.put(interpreter, exports);
+      if (KoLmafia.permitsContinue()) exportsByInterpreter.put(interpreter, exports);
       return exports;
     } else {
       // Require itself checks sandboxing.
