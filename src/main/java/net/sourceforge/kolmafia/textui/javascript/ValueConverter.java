@@ -1,5 +1,6 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -181,6 +182,8 @@ public abstract class ValueConverter<ObjectType> {
         || object instanceof Long
         || object instanceof Double d && JavascriptNumbers.isDoubleSafeInteger(d)) {
       return DataTypes.makeIntValue(((Number) object).longValue());
+    } else if (object instanceof BigInteger number && number.bitLength() < 64) {
+      return DataTypes.makeIntValue(number.longValue());
     } else if (object instanceof Number) {
       return DataTypes.makeFloatValue(((Number) object).doubleValue());
     } else if (object instanceof CharSequence && Objects.equals(typeHint, DataTypes.BUFFER_TYPE)) {
