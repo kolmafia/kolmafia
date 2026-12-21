@@ -37,6 +37,18 @@ public abstract class ValueConverter<ObjectType> {
     }
   }
 
+  protected static String propertyName(Value key) {
+    var type = key.getType();
+    if (type.equals(DataTypes.STRING_TYPE)) return key.contentString;
+    if (type.equals(DataTypes.INT_TYPE)) return Long.toString(key.contentLong);
+    if (DataTypes.enumeratedTypes.contains(type)) {
+      if (key.contentString != null && !key.contentString.isEmpty()) return key.contentString;
+      if (key.contentLong > 0) return Long.toString(key.contentLong);
+    }
+    throw new ValueConverterException(
+        "Maps may only have keys of type string, int or an enumerated type.");
+  }
+
   protected abstract ObjectType asJavaObject(MapValue mapValue);
 
   protected abstract ObjectType asJavaObject(RecordValue recordValue);

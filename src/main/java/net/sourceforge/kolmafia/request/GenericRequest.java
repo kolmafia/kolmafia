@@ -954,6 +954,7 @@ public class GenericRequest implements Runnable {
         // on the same turn.
         KoLmafia.updateDisplay("(" + expired.getLabel() + " counter expired)");
         this.invokeCounterScript(expired);
+        if (!KoLmafia.permitsContinue()) return true;
         expired = TurnCounter.getExpiredCounter(this, true);
       }
 
@@ -975,13 +976,10 @@ public class GenericRequest implements Runnable {
         KoLmafia.updateDisplay("(" + also.getLabel() + " counter discarded due to conflict)");
       }
 
-      if (this.invokeCounterScript(expired)) {
-        // Abort if between battle actions fail
-        if (!KoLmafia.permitsContinue()) {
-          return true;
-        }
-        continue;
-      }
+      boolean handled = this.invokeCounterScript(expired);
+      // Preserve failures from the hook or between-battle actions, including a missing export.
+      if (!KoLmafia.permitsContinue()) return true;
+      if (handled) continue;
 
       String message;
       if (remain == 0) {
@@ -1033,10 +1031,8 @@ public class GenericRequest implements Runnable {
 
       String[] arguments =
           new String[] {expired.getLabel(), String.valueOf(expired.getTurnsRemaining())};
-      boolean executeTopLevel = functionName.equals("main");
-
       KoLmafiaASH.logScriptExecution("Starting counter script: ", scriptName, interpreter);
-      Value v = interpreter.execute(functionName, arguments, executeTopLevel);
+      Value v = interpreter.executeHook(functionName, arguments);
       KoLmafiaASH.logScriptExecution("Finished counter script: ", scriptName, interpreter);
 
       // If the counter script used adventures, we need to

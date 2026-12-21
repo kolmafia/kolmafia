@@ -67,6 +67,11 @@ public interface ScriptRuntime {
   Value execute(
       final String functionName, final Object[] parameters, final boolean executeTopLevel);
 
+  /** Run a configured script or function@script hook. Named ASH hooks skip top-level commands. */
+  default Value executeHook(String functionName, Object[] parameters) {
+    return execute(functionName, parameters, "main".equals(functionName));
+  }
+
   ScriptException runtimeException(final String message);
 
   ScriptException runtimeException2(final String message1, final String message2);

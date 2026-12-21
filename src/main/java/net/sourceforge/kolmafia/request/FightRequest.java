@@ -11433,6 +11433,12 @@ public class FightRequest extends GenericRequest {
 
         handleLegendaryAcorndion(skillId, responseText);
       }
+      case SkillPool.GORE_YOUR_FOE -> {
+        // failures also count
+        if (responseText.contains("gore your foe") || skillSuccess) {
+          skillSuccess = true;
+        }
+      }
     }
 
     if (skillSuccess || skillRunawaySuccess || familiarSkillSuccess) {

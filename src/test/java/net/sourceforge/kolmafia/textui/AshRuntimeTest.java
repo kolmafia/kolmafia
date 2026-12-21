@@ -1,14 +1,21 @@
 package net.sourceforge.kolmafia.textui;
 
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import net.sourceforge.kolmafia.KoLConstants;
+import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.textui.parsetree.Function;
 import net.sourceforge.kolmafia.textui.parsetree.Type;
@@ -17,8 +24,11 @@ import net.sourceforge.kolmafia.textui.parsetree.Value;
 import net.sourceforge.kolmafia.textui.parsetree.VarArgType;
 import net.sourceforge.kolmafia.textui.parsetree.Variable;
 import net.sourceforge.kolmafia.textui.parsetree.VariableReference;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 public class AshRuntimeTest {
   @Test
@@ -183,6 +193,84 @@ public class AshRuntimeTest {
           assertEquals("Bad item value: \"bogus\"", output);
         }
       }
+    }
+  }
+
+  @Nested
+  class Invocation {
+    @AfterEach
+    void reset() {
+      AshRuntime.forgetPendingState();
+      KoLmafia.forceContinue();
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"abort('halt');", "session_logs(-1);", "exit;"})
+    void anEarlyExitLeavesNoInterpreterForTheNextCommand(String source) {
+      var runtime = new AshRuntime();
+      assertThat(
+          runtime.validate(null, new ByteArrayInputStream(source.getBytes(StandardCharsets.UTF_8))),
+          is(true));
+      runtime.execute("main", null, true);
+      KoLmafia.forceContinue();
+      // With no active ASH call, pending state must not attach to a finished script.
+      AshRuntime.rememberPendingState();
+      assertThat(AshRuntime.getContinueValue(), is(true));
+    }
+
+    @Test
+    void canceledArgumentsLeaveNoMainFrame() {
+      var runtime = new AshRuntime();
+      assertThat(
+          runtime.validate(
+              null,
+              new ByteArrayInputStream("void main(int n) {}".getBytes(StandardCharsets.UTF_8))),
+          is(true));
+      runtime.execute("main", new Object[] {null}, true);
+      assertThat(runtime.getCallFrames(), empty());
+    }
+
+    @Test
+    void failedInvocationReleasesOnlyItsOwnFrames() {
+      var runtime =
+          new AshRuntime() {
+            @Override
+            boolean requestUserParams(Function function, Object[] arguments, Object[] values) {
+              pushFrame("nested");
+              throw new ScriptException("failed to get arguments");
+            }
+          };
+      assertThat(
+          runtime.validate(
+              null, new ByteArrayInputStream("void main() {}".getBytes(StandardCharsets.UTF_8))),
+          is(true));
+      runtime.pushFrame("caller");
+      var caller = runtime.getCallFrames();
+      runtime.execute("main", null, true);
+      assertThat(runtime.getCallFrames(), is(caller));
+    }
+
+    @Test
+    void pendingStateIsLocalToAnActiveInvocation() {
+      var runtime =
+          new AshRuntime() {
+            @Override
+            boolean requestUserParams(Function function, Object[] arguments, Object[] values) {
+              rememberPendingState();
+              assertThat(getContinueValue(), is(false));
+              assertThat(
+                  CompletableFuture.supplyAsync(AshRuntime::getContinueValue).join(), is(true));
+              new AshRuntime().execute(null, null, true);
+              assertThat(getContinueValue(), is(false));
+              return false;
+            }
+          };
+      assertThat(
+          runtime.validate(
+              null, new ByteArrayInputStream("void main() {}".getBytes(StandardCharsets.UTF_8))),
+          is(true));
+      runtime.execute("main", null, true);
+      assertThat(AshRuntime.getContinueValue(), is(true));
     }
   }
 }

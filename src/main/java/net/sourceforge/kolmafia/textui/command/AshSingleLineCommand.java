@@ -5,7 +5,10 @@ import java.nio.charset.StandardCharsets;
 import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.KoLmafiaCLI.ParameterHandling;
+import net.sourceforge.kolmafia.RequestLogger;
+import net.sourceforge.kolmafia.StaticEntity;
 import net.sourceforge.kolmafia.textui.AshRuntime;
+import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.RuntimeLibrary;
 import net.sourceforge.kolmafia.textui.parsetree.CompositeValue;
 import net.sourceforge.kolmafia.textui.parsetree.Value;
@@ -27,7 +30,7 @@ public class AshSingleLineCommand extends AbstractCommand {
             (parameters + KoLConstants.LINE_BREAK).getBytes(StandardCharsets.UTF_8));
 
     AshRuntime interpreter = new AshRuntime();
-    interpreter.validate(null, istream);
+    if (!interpreter.validate(null, istream)) return;
     Value rv;
 
     try {
@@ -41,7 +44,17 @@ public class AshSingleLineCommand extends AbstractCommand {
       return;
     }
 
-    KoLmafia.updateDisplay("Returned: " + rv);
+    switch (StaticEntity.getContinuationState()) {
+      case CONTINUE -> KoLmafia.updateDisplay("Returned: " + rv);
+      case ERROR -> {
+        // updateDisplay would clear the error
+        if (rv == null || rv.getType().equals(DataTypes.VOID_TYPE)) return;
+        RequestLogger.printLine("Returned: " + rv);
+      }
+      default -> {
+        return;
+      }
+    }
 
     rv = Value.asProxy(rv);
     if (rv instanceof CompositeValue) {
