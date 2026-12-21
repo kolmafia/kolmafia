@@ -10,7 +10,7 @@ public class ObservingContextFactory extends ContextFactory {
         new Context(this) {
           @Override
           public void enqueueMicrotask(Runnable job) {
-            // Rhino drains its entire queue at once, including jobs after an aborted one.
+            // Rhino runs every queued job in one go, even after one of them aborts.
             super.enqueueMicrotask(JavascriptRuntime.guardMicrotask(job));
           }
         };

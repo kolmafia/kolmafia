@@ -263,40 +263,39 @@ public class JavascriptRuntime extends AbstractRuntime {
     }
   }
 
-  // A JS finally block can replace a thrown exception with a return or another error.
-  // Keep the hard stop separately until this script or combat callback unwinds.
-  private static final ScopedValue<Invocation> active = ScopedValue.newInstance();
+  private static final ScopedValue<SuspendedAbort> suspendedAbort = ScopedValue.newInstance();
 
-  private static final class Invocation {
+  private static final class SuspendedAbort {
     AbortException abort;
 
-    void resumeAbort() {
+    void rethrow() {
       if (abort != null) throw abort;
     }
   }
 
   static Runnable guardMicrotask(Runnable job) {
-    var owner = active.isBound() ? active.get() : null;
-    if (owner == null) return job;
+    var suspended = suspendedAbort.isBound() ? suspendedAbort.get() : null;
+    if (suspended == null) return job;
     return () -> {
-      if (owner.abort == null) job.run();
+      if (suspended.abort == null) job.run();
     };
   }
 
   public Value executeFunction(final Scriptable scope, final Supplier<Object> callback) {
-    var invocation = new Invocation();
-    return ScopedValue.where(active, invocation).call(() -> invoke(invocation, scope, callback));
+    var suspended = new SuspendedAbort();
+    return ScopedValue.where(suspendedAbort, suspended)
+        .call(() -> invoke(suspended, scope, callback));
   }
 
-  private Value invoke(Invocation invocation, Scriptable scope, Supplier<Object> callback) {
+  private Value invoke(SuspendedAbort suspended, Scriptable scope, Supplier<Object> callback) {
     Context cx = Context.getCurrentContext();
     boolean stackOnAbort = Preferences.getBoolean("printStackOnAbort");
 
     try {
       try {
-        return runCallback(cx, scope, invocation, callback);
+        return runCallback(cx, scope, suspended, callback);
       } finally {
-        invocation.resumeAbort();
+        suspended.rethrow();
       }
     } catch (ValueConverter.ValueConverterException e) {
       throw new EvaluatorException(e.getMessage());
@@ -358,42 +357,40 @@ public class JavascriptRuntime extends AbstractRuntime {
       }
     }
 
+    reportRejections(cx, suspended);
     return null;
   }
 
   private static Value runCallback(
-      Context cx, Scriptable scope, Invocation invocation, Supplier<Object> callback) {
-    try {
-      Object result = callback.get();
-      invocation.resumeAbort();
-      cx.processMicrotasks();
-      invocation.resumeAbort();
-      if (result instanceof NativePromise promise) {
-        result = resolvePromise(cx, promise);
-        invocation.resumeAbort();
-      }
-
-      // Only result conversion needs this check. Cleanup must still be able to
-      // pass arguments to ASH while a suspended abort unwinds through finally.
-      var converter =
-          new ScriptableValueConverter(cx, scope) {
-            @Override
-            public Value fromJava(Object value) {
-              invocation.resumeAbort();
-              return super.fromJava(value);
-            }
-          };
-      return converter.fromJava(result);
-    } finally {
-      reportRejections(cx, invocation);
+      Context cx, Scriptable scope, SuspendedAbort suspended, Supplier<Object> callback) {
+    Object result = callback.get();
+    suspended.rethrow();
+    cx.processMicrotasks();
+    suspended.rethrow();
+    if (result instanceof NativePromise promise) {
+      result = resolvePromise(cx, promise);
+      suspended.rethrow();
     }
+    reportRejections(cx, suspended);
+
+    // Converting the result can run getters, so rethrow an abort a finally block swallowed.
+    // Only this converter checks, so finally blocks can still call library functions.
+    var converter =
+        new ScriptableValueConverter(cx, scope) {
+          @Override
+          public Value fromJava(Object value) {
+            suspended.rethrow();
+            return super.fromJava(value);
+          }
+        };
+    return converter.fromJava(result);
   }
 
-  private static void reportRejections(Context cx, Invocation invocation) {
+  private static void reportRejections(Context cx, SuspendedAbort suspended) {
     cx.getUnhandledPromiseTracker()
         .process(
             o -> {
-              if (invocation.abort != null) return;
+              if (suspended.abort != null) return;
               String stack = errorStack(o);
               String message =
                   "Unhandled rejected Promise: "
@@ -522,8 +519,8 @@ public class JavascriptRuntime extends AbstractRuntime {
       if (KoLmafia.refusesContinue()) {
         // An abort, it halts every script on the stack, and nothing may catch it.
         var abort = AbortException.suspend();
-        var invocation = active.isBound() ? active.get() : null;
-        if (invocation != null && invocation.abort == null) invocation.abort = abort;
+        var suspended = suspendedAbort.isBound() ? suspendedAbort.get() : null;
+        if (suspended != null && suspended.abort == null) suspended.abort = abort;
         throw abort;
       }
       KoLmafia.forceContinue();
