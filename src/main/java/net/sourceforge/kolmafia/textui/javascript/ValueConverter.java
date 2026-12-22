@@ -1,5 +1,6 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -136,6 +137,8 @@ public abstract class ValueConverter<ObjectType> {
 
     Type dataType = DataTypes.ANY_TYPE;
     Type indexType = DataTypes.ANY_TYPE;
+    boolean hasStringKey = javaMap.keySet().stream().anyMatch(CharSequence.class::isInstance);
+
     Map<Value, Value> underlyingMap = new TreeMap<>();
     for (Entry<?, ?> entry : javaMap.entrySet()) {
       Value key = fromJava(entry.getKey());
@@ -152,7 +155,7 @@ public abstract class ValueConverter<ObjectType> {
       }
       if (underlyingMap.isEmpty()) {
         dataType = value.getType();
-        indexType = key.getType();
+        indexType = hasStringKey ? DataTypes.STRING_TYPE : key.getType();
         // Convert float index to int, since it doesn't make sense in JS anyway.
         if (indexType.equals(DataTypes.FLOAT_TYPE)) indexType = DataTypes.INT_TYPE;
       }
@@ -195,6 +198,8 @@ public abstract class ValueConverter<ObjectType> {
         || object instanceof Long
         || object instanceof Double d && JavascriptNumbers.isDoubleSafeInteger(d)) {
       return DataTypes.makeIntValue(((Number) object).longValue());
+    } else if (object instanceof BigInteger number && number.bitLength() < 64) {
+      return DataTypes.makeIntValue(number.longValue());
     } else if (object instanceof Number) {
       return DataTypes.makeFloatValue(((Number) object).doubleValue());
     } else if (object instanceof CharSequence && Objects.equals(typeHint, DataTypes.BUFFER_TYPE)) {

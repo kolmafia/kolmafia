@@ -3539,6 +3539,7 @@ tiny plastic Crimborgatron	10	none
 tiny plastic Crimbot	10	none
 tiny plastic Crimboween pentagram	20	none
 tiny plastic cubist bull	10	none
+tiny plastic Demon Torturer	10	none
 tiny plastic demoninja	10	none
 tiny plastic dining car	10	none
 tiny plastic disco bandit	20	none

@@ -11,6 +11,7 @@ import internal.helpers.Cleanups;
 import net.sourceforge.kolmafia.KoLmafia;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.session.ContactManager;
+import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.parsetree.Value;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -232,6 +233,56 @@ public class AshInteropTest {
         run("const report = {}; report.items = [report]; toJson(report);");
         assertThat(KoLmafia.getLastMessage(), containsString("Circular reference"));
       }
+    }
+  }
+
+  @Nested
+  class BigInts {
+    private static Value evaluate(String source) {
+      var result = new JavascriptRuntime(source).execute(null, null, true);
+      assertNotNull(result, KoLmafia.getLastMessage());
+      return result;
+    }
+
+    @Test
+    void anItemIdSelectsTheIntegerOverload() {
+      assertEquals(
+          "true", evaluate("toItem(2n) === Item.get(2n) && toItem(2n).id === 2").toString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+        strings = {
+          "0",
+          "9007199254740993",
+          "-9007199254740993",
+          "9223372036854775807",
+          "-9223372036854775808"
+        })
+    void bigIntRoundTripsThroughAshWithoutPrecisionLoss(String number) {
+      assertEquals(number, evaluate(number + "n").toString());
+      assertEquals(number, evaluate("toString(" + number + "n)").toString());
+    }
+
+    @Test
+    void negativeZeroIsZero() {
+      assertEquals("0", evaluate("-0n").toString());
+    }
+
+    @Test
+    void bigIntSelectsTheIntegerOverload() {
+      assertEquals("9007199254740993", evaluate("max(9007199254740993n, 1)").toString());
+    }
+
+    @Test
+    void bigIntCoercesToAFloatParameter() {
+      assertEquals("2", evaluate("squareRoot(4n)").toString());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"9223372036854775808n", "-9223372036854775809n"})
+    void bigIntOutsideTheIntRangeIsAFloat(String expression) {
+      assertEquals(DataTypes.FLOAT_TYPE, evaluate(expression).getType());
     }
   }
 }
