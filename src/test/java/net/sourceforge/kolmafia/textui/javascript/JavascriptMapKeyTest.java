@@ -103,4 +103,53 @@ class JavascriptMapKeyTest {
         evaluate("sellCost(Coinmaster.get('The Dedigitizer'), Item.get('virtual cybertattoo'))"),
         is("aggregate int [string]"));
   }
+
+  @Test
+  void mapKeyOrderFollowsAshIterationOrder() {
+    assertThat(
+        evaluate(
+            """
+            var it = Item.get("virtual cybertattoo");
+            Object.entries(sellCost(it.seller, it))
+              .map(x => `${x[1]} [[${x[0]}]]${x[1] == 1 ? '' : 's'}`).join(", ")
+            """),
+        is("512 [[1]]s, 128 [[0]]s, 1 [[dedigitizer schematic: virtual cybertattoo]]"));
+  }
+
+  @Test
+  void integerMapKeysPreserveAshOrder() throws IOException {
+    assertThat(
+        readMap(
+            """
+        string[int] entries() {
+          string[int] h;
+          h[2] = "small";
+          h[-2] = "negative";
+          h[4294967298] = "large";
+          h[2147483647] = "int max";
+          h[2147483648] = "past max";
+          return h;
+        }
+        """,
+            "Object.keys(h).join(\",\")"),
+        is("-2,2,2147483647,2147483648,4294967298"));
+  }
+
+  @Test
+  void stringMapKeysPreserveAshOrderAndRemainAddressable() throws IOException {
+    assertThat(
+        readMap(
+            """
+        string[string] entries() {
+          string[string] h;
+          h["2"] = "two";
+          h["10"] = "ten";
+          h["1"] = "one";
+          h["02"] = "zero two";
+          return h;
+        }
+        """,
+            "[Object.keys(h).join(\",\"), h[2], h[\"10\"], h[1], h[\"02\"]].join(\" \")"),
+        is("02,1,10,2 two ten one zero two"));
+  }
 }
