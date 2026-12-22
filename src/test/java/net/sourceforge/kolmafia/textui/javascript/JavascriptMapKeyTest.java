@@ -100,7 +100,7 @@ class JavascriptMapKeyTest {
   @Test
   void itemKeyedMapWithNumericItemNamesConverts() {
     assertThat(
-        evaluate("sellCost(Coinmaster.get('dedigit'), Item.get('virtual cybertattoo'))"),
+        evaluate("sellCost(Coinmaster.get('The Dedigitizer'), Item.get('virtual cybertattoo'))"),
         is("aggregate int [string]"));
   }
 }
