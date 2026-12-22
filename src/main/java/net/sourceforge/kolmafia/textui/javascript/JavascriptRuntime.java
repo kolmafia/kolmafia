@@ -267,19 +267,42 @@ public class JavascriptRuntime extends AbstractRuntime {
     }
   }
 
-  public Value executeFunction(final Scriptable scope, final Supplier<Object> callback) {
-    Context cx = Context.getCurrentContext();
-    Object returnValue = null;
+  private static final ScopedValue<SuspendedAbort> suspendedAbort = ScopedValue.newInstance();
 
+  private static final class SuspendedAbort {
+    AbortException abort;
+
+    void rethrow() {
+      if (abort != null) throw abort;
+    }
+  }
+
+  static Runnable guardMicrotask(Runnable job) {
+    var suspended = suspendedAbort.isBound() ? suspendedAbort.get() : null;
+    if (suspended == null) return job;
+    return () -> {
+      if (suspended.abort == null) job.run();
+    };
+  }
+
+  public Value executeFunction(final Scriptable scope, final Supplier<Object> callback) {
+    var suspended = new SuspendedAbort();
+    return ScopedValue.where(suspendedAbort, suspended)
+        .call(() -> invoke(suspended, scope, callback));
+  }
+
+  private Value invoke(SuspendedAbort suspended, Scriptable scope, Supplier<Object> callback) {
+    Context cx = Context.getCurrentContext();
     boolean stackOnAbort = Preferences.getBoolean("printStackOnAbort");
 
     try {
-      returnValue = callback.get();
-      cx.processMicrotasks();
-      if (returnValue instanceof NativePromise promise) {
-        returnValue = null;
-        returnValue = resolvePromise(cx, promise);
+      try {
+        return runCallback(cx, scope, suspended, callback);
+      } finally {
+        suspended.rethrow();
       }
+    } catch (ValueConverter.ValueConverterException e) {
+      throw new EvaluatorException(e.getMessage());
     } catch (AbortException e) {
       if (stackOnAbort && !abortUnwinding.get()) {
         RequestLogger.printLine(
@@ -338,9 +361,40 @@ public class JavascriptRuntime extends AbstractRuntime {
       }
     }
 
+    reportRejections(cx, suspended);
+    return null;
+  }
+
+  private static Value runCallback(
+      Context cx, Scriptable scope, SuspendedAbort suspended, Supplier<Object> callback) {
+    Object result = callback.get();
+    suspended.rethrow();
+    cx.processMicrotasks();
+    suspended.rethrow();
+    if (result instanceof NativePromise promise) {
+      result = resolvePromise(cx, promise);
+      suspended.rethrow();
+    }
+    reportRejections(cx, suspended);
+
+    // Converting the result can run getters, so rethrow an abort a finally block swallowed.
+    // Only this converter checks, so finally blocks can still call library functions.
+    var converter =
+        new ScriptableValueConverter(cx, scope) {
+          @Override
+          public Value fromJava(Object value) {
+            suspended.rethrow();
+            return super.fromJava(value);
+          }
+        };
+    return converter.fromJava(result);
+  }
+
+  private static void reportRejections(Context cx, SuspendedAbort suspended) {
     cx.getUnhandledPromiseTracker()
         .process(
             o -> {
+              if (suspended.abort != null) return;
               String stack = errorStack(o);
               String message =
                   "Unhandled rejected Promise: "
@@ -348,12 +402,6 @@ public class JavascriptRuntime extends AbstractRuntime {
                       + (stack == null ? "" : "\n" + stack);
               KoLmafia.updateDisplay(KoLConstants.MafiaState.ERROR, escapeHtmlInMessage(message));
             });
-
-    try {
-      return new ScriptableValueConverter(cx, scope).fromJava(returnValue);
-    } catch (ValueConverter.ValueConverterException e) {
-      throw new EvaluatorException(e.getMessage());
-    }
   }
 
   /**
@@ -469,7 +517,10 @@ public class JavascriptRuntime extends AbstractRuntime {
     if (!KoLmafia.permitsContinue()) {
       if (KoLmafia.refusesContinue()) {
         // An abort, it halts every script on the stack, and nothing may catch it.
-        throw AbortException.suspend();
+        var abort = AbortException.suspend();
+        var suspended = suspendedAbort.isBound() ? suspendedAbort.get() : null;
+        if (suspended != null && suspended.abort == null) suspended.abort = abort;
+        throw abort;
       }
       KoLmafia.forceContinue();
       throw new JavaScriptException("KoLmafia error: " + KoLmafia.getLastMessage(), null, 0);

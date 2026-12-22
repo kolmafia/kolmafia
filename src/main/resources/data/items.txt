@@ -12484,7 +12484,7 @@
 12455	sublimated cocoa	442665159	coffeecup.gif	potion, usable	t,d	25	cups of sublimated cocoa
 12456	cookie ashes	912099951	cookieash.gif	potion, usable	t,d	25	piles of cookie ashes
 12457	peppermint residue	277513585	candycanestain.gif	potion, usable	t,d	25
-12458
+12458	tiny plastic Demon Torturer	309497135	tpc26dem.gif	accessory	t	0
 12459
 12460
 12461
@@ -12535,11 +12535,11 @@
 12506	Grimoire of Gluttony (used)	481919121	grimoire6.gif	usable		0	Grimoires of Gluttony (used)
 12507	Grimoire of Wrath	738117821	grimoire4.gif	usable	t	0	Grimoires of Wrath
 12508	Grimoire of Wrath (used)	825845909	grimoire4.gif	usable		0	Grimoires of Wrath (used)
-12509	sizzling soul shackles	772900281	soulshackles.gif	familiar	t,d	75
-12510	freezing soul shackles	170842069	soulshackles.gif	familiar	t,d	75
-12511	stinking soul shackles	354437263	soulshackles.gif	familiar	t,d	75
-12512	eerie soul shackles	677276988	soulshackles.gif	familiar	t,d	75
-12513	greasy soul shackles	336073934	soulshackles.gif	familiar	t,d	75
+12509	sizzling soul shackles	772900281	soulshackles.gif	familiar	t,d	75	sets of sizzling soul shackles
+12510	freezing soul shackles	170842069	soulshackles.gif	familiar	t,d	75	sets of freezing soul shackles
+12511	stinking soul shackles	354437263	soulshackles.gif	familiar	t,d	75	sets of stinking soul shackles
+12512	eerie soul shackles	677276988	soulshackles.gif	familiar	t,d	75	sets of eerie soul shackles
+12513	greasy soul shackles	336073934	soulshackles.gif	familiar	t,d	75	sets of greasy soul shackles
 12514	Proclamation of Hell's Toasty Fire	369883745	hellproc.gif	usable	t	0	Proclamations of Hell's Toasty Fire
 12515	Proclamation of Hell's Frigid Wastes	904474922	hellproc.gif	usable	t	0	Proclamations of Hell's Frigid Wastes
 12516	Proclamation of Hell's Foulest Pits	202498663	hellproc.gif	usable	t	0	Proclamations of Hell's Foulest Pits

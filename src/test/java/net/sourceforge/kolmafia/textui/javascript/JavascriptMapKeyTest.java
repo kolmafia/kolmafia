@@ -91,4 +91,16 @@ class JavascriptMapKeyTest {
         """),
         is("6 two leading zero minus safe ctor data true"));
   }
+
+  @Test
+  void objectWithMixedIntegerAndStringKeysConvertsToStringKeyedMap() {
+    assertThat(evaluate("({1: 2, a: 3})"), is("aggregate int [string]"));
+  }
+
+  @Test
+  void itemKeyedMapWithNumericItemNamesConverts() {
+    assertThat(
+        evaluate("sellCost(Coinmaster.get('The Dedigitizer'), Item.get('virtual cybertattoo'))"),
+        is("aggregate int [string]"));
+  }
 }
