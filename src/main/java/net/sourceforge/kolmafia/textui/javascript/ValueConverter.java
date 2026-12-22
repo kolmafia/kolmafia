@@ -132,6 +132,14 @@ public abstract class ValueConverter<ObjectType> {
       }
       break;
     }
+    if (indexType != null && !indexType.equals(DataTypes.STRING_TYPE)) {
+      for (var key : javaMap.keySet()) {
+        if (key instanceof CharSequence) {
+          indexType = DataTypes.STRING_TYPE;
+          break;
+        }
+      }
+    }
     if (dataType == null) {
       dataType = DataTypes.ANY_TYPE;
     }
