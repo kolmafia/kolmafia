@@ -110,10 +110,9 @@ class JavascriptMapKeyTest {
         evaluate(
             """
             var it = Item.get("virtual cybertattoo");
-            Object.entries(sellCost(it.seller, it))
-              .map(x => `${x[1]} [[${x[0]}]]${x[1] == 1 ? '' : 's'}`).join(", ")
+            Object.keys(sellCost(it.seller, it)).join(",")
             """),
-        is("512 [[1]]s, 128 [[0]]s, 1 [[dedigitizer schematic: virtual cybertattoo]]"));
+        is("1,0,dedigitizer schematic: virtual cybertattoo"));
   }
 
   @Test
@@ -151,5 +150,55 @@ class JavascriptMapKeyTest {
         """,
             "[Object.keys(h).join(\",\"), h[2], h[\"10\"], h[1], h[\"02\"]].join(\" \")"),
         is("02,1,10,2 two ten one zero two"));
+  }
+
+  private static final String MIXED_KEYS =
+      """
+      string[string] entries() {
+        string[string] h;
+        h["a"] = "a";
+        h["9"] = "nine";
+        h["02"] = "zero two";
+        h["10"] = "ten";
+        return h;
+      }
+      """;
+
+  @Test
+  void forInFollowsAshOrder() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "var keys = []; for (var k in h) keys.push(k); keys.join(\",\")"),
+        is("02,10,9,a"));
+  }
+
+  @Test
+  void jsonStringifyFollowsAshOrder() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "JSON.stringify(h)"),
+        is("{\"02\":\"zero two\",\"10\":\"ten\",\"9\":\"nine\",\"a\":\"a\"}"));
+  }
+
+  @Test
+  void keysAddedInJavascriptFollowAshKeys() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "h.c = 'c'; h[0] = 'zero'; Object.keys(h).join(\",\")"),
+        is("02,10,9,a,0,c"));
+  }
+
+  @Test
+  void deletedAndReaddedKeysMoveToEnd() throws IOException {
+    assertThat(
+        readMap(
+            MIXED_KEYS,
+            "delete h['02']; delete h[10]; h[10] = 'ten'; h['02'] = 'zero two';"
+                + " Object.keys(h).join(\",\")"),
+        is("9,a,10,02"));
+  }
+
+  @Test
+  void copiesUseJavascriptOrder() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "[Object.keys({...h}), Object.keys(Object.assign({}, h))].join(\" \")"),
+        is("9,10,02,a 9,10,02,a"));
   }
 }

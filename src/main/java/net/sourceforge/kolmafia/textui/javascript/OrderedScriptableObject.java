@@ -1,8 +1,8 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Set;
 import org.mozilla.javascript.Context;
 import org.mozilla.javascript.NativeObject;
@@ -12,7 +12,7 @@ import org.mozilla.javascript.ScriptableObject;
 import org.mozilla.javascript.TopLevel;
 
 class OrderedScriptableObject extends NativeObject {
-  private final List<Object> keyOrder = new ArrayList<>();
+  private final Set<Object> keyOrder = new LinkedHashSet<>();
 
   OrderedScriptableObject(Scriptable scope) {
     ScriptRuntime.setBuiltinProtoAndParent(this, scope, TopLevel.Builtins.Object);
@@ -21,28 +21,27 @@ class OrderedScriptableObject extends NativeObject {
   void defineData(Context cx, String name, Object value) {
     defineOwnProperty(cx, name, new ScriptableObject.DescriptorInfo(true, true, true, value));
     var id = ScriptRuntime.toStringIdOrIndex(name);
-    if (id.getStringId() != null) {
-      keyOrder.add(id.getStringId());
-    } else {
-      keyOrder.add(id.getIndex());
-    }
+    keyOrder.add(id.getStringId() != null ? id.getStringId() : id.getIndex());
+  }
+
+  @Override
+  public void delete(String name) {
+    super.delete(name);
+    keyOrder.remove(name);
+  }
+
+  @Override
+  public void delete(int index) {
+    super.delete(index);
+    keyOrder.remove(index);
   }
 
   @Override
   public Object[] getIds() {
-    Object[] current = super.getIds();
-    Set<Object> remaining = new HashSet<>(List.of(current));
-    List<Object> ordered = new ArrayList<>(current.length);
-    for (Object key : keyOrder) {
-      if (remaining.remove(key)) {
-        ordered.add(key);
-      }
-    }
-    for (Object id : current) {
-      if (remaining.remove(id)) {
-        ordered.add(id);
-      }
-    }
+    var current = Arrays.asList(super.getIds());
+    var ordered = new LinkedHashSet<>(keyOrder);
+    ordered.retainAll(new HashSet<>(current));
+    ordered.addAll(current);
     return ordered.toArray();
   }
 }
