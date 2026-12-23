@@ -2644,6 +2644,27 @@ public class QuestManagerTest {
       }
 
       @Test
+      void rescuingGrandmaPastStatWarningAdvancesQuest() {
+        var builder = new FakeHttpClientBuilder();
+        var cleanups =
+            new Cleanups(
+                withHttpClientBuilder(builder),
+                withQuestProgress(Quest.SEA_MONKEES, QuestDatabase.UNSTARTED));
+        try (cleanups) {
+          builder.client.addResponse(200, html("request/test_quest_sea_monkee_step_9_1.html"));
+          builder.client.addResponse(200, ""); // api.php
+
+          // "Adventure here anyway" on KoL's stat warning names the zone with whichzone
+          String URL =
+              "adventure.php?action=ignorewarning&whichzone=" + AdventurePool.MERKIN_OUTPOST;
+          var request = new GenericRequest(URL);
+          request.run();
+
+          assertThat(Quest.SEA_MONKEES, isStep(9));
+        }
+      }
+
+      @Test
       void seeingGrandmaInCastleAdvancesQuest() {
         var builder = new FakeHttpClientBuilder();
         var cleanups =
@@ -2770,6 +2791,27 @@ public class QuestManagerTest {
           assertPostRequest(
               requests.get(0), "/adventure.php", "snarfblat=" + AdventurePool.CALIGINOUS_ABYSS);
           assertPostRequest(requests.get(1), "/api.php", "what=status&for=KoLmafia");
+        }
+      }
+
+      @Test
+      void rescuingMomPastStatWarningFinishesQuest() {
+        var builder = new FakeHttpClientBuilder();
+        var cleanups =
+            new Cleanups(
+                withHttpClientBuilder(builder),
+                withQuestProgress(Quest.SEA_MONKEES, QuestDatabase.UNSTARTED));
+        try (cleanups) {
+          builder.client.addResponse(200, html("request/test_quest_sea_monkee_finished_1.html"));
+          builder.client.addResponse(200, ""); // api.php
+
+          // "Adventure here anyway" on KoL's stat warning names the zone with whichzone
+          String URL =
+              "adventure.php?action=ignorewarning&whichzone=" + AdventurePool.CALIGINOUS_ABYSS;
+          var request = new GenericRequest(URL);
+          request.run();
+
+          assertThat(Quest.SEA_MONKEES, isFinished());
         }
       }
 

@@ -97,8 +97,15 @@ public class QuestManager {
     // Certain location-specific quest changes are noticed by
     // simply adventuring in a location. Get the location.
 
-    String location = request.getURLString();
+    // Choosing to adventure despite a warning (such as for a low stat) gives the location as
+    // whichzone, rather than snarfblat, but a noncombat is in the response just the same.
+    String location =
+        StringUtilities.singleStringReplace(
+            request.getURLString(), "action=ignorewarning&whichzone", "snarfblat");
     String field = request.getFormField("snarfblat");
+    if (field == null && "ignorewarning".equals(request.getFormField("action"))) {
+      field = request.getFormField("whichzone");
+    }
     int locationId = StringUtilities.isNumeric(field) ? StringUtilities.parseInt(field) : 0;
 
     // In License to Adventure, update the strength of the Disavowed buff when going to a non-Lair
