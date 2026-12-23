@@ -8053,6 +8053,20 @@ public class KoLAdventureValidationTest {
     }
   }
 
+  @Test
+  void cannotAdvWhenNeverendingPartyClosed() {
+    var cleanups =
+        new Cleanups(
+            withProperty("neverendingPartyAlways", true),
+            withQuestProgress(Quest.PARTY_FAIR, "step1"));
+    try (cleanups) {
+      var area = AdventureDatabase.getAdventureByName("The Neverending Party");
+      assertTrue(area.canAdventure());
+      KoLAdventure.findAdventureFailure("It'll probably get rowdy again by tomorrow");
+      assertFalse(area.canAdventure());
+    }
+  }
+
   @ParameterizedTest
   @ValueSource(booleans = {true, false})
   public void canOnlyAdventureInMushroomGardenWithGarden(boolean hasGarden) {
