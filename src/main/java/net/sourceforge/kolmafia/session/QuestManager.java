@@ -97,12 +97,9 @@ public class QuestManager {
     // Certain location-specific quest changes are noticed by
     // simply adventuring in a location. Get the location.
 
-    // Choosing to adventure despite a warning (such as for a low stat) gives the location as
-    // whichzone, rather than snarfblat, but a noncombat is in the response just the same.
-    String location =
-        StringUtilities.singleStringReplace(
-            request.getURLString(), "action=ignorewarning&whichzone", "snarfblat");
+    String location = request.getURLString();
     String field = request.getFormField("snarfblat");
+    // Adventuring despite a warning gives the location as whichzone
     if (field == null && "ignorewarning".equals(request.getFormField("action"))) {
       field = request.getFormField("whichzone");
     }

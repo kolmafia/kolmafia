@@ -54,7 +54,7 @@ public class AdventureRequest extends GenericRequest {
   public static final String NOT_IN_A_FIGHT = "Not in a Fight";
 
   private static final Pattern AREA_PATTERN =
-      Pattern.compile("(adv|snarfblat)=(\\d*)", Pattern.DOTALL);
+      Pattern.compile("(adv|snarfblat|whichzone)=(\\d*)", Pattern.DOTALL);
 
   // <img id='monpic' src="http://images.kingdomofloathing.com/adventureimages/ssd_sundae.gif"
   // width=100 height=100>
