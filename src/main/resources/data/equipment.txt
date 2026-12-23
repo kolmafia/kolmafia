@@ -1231,6 +1231,7 @@ Disco Banjo	50	Mox: 10	2-handed banjo
 dishrag	35	Mus: 2	1-handed whip
 double barreled barrel gun	150	Mox: 60	2-handed shotgun
 double-barreled sling	70	Mox: 20	1-handed sling
+double-ended trumpet	100	Mox: 0	1-handed horn
 doubt cannon	85	Mox: 30	1-handed forearm replacement
 Dr. Hobo's scalpel	35	Mus: 2	1-handed knife
 dragon slaying sword	50	Mus: 0	1-handed sword
@@ -3539,6 +3540,7 @@ tiny plastic Crimborgatron	10	none
 tiny plastic Crimbot	10	none
 tiny plastic Crimboween pentagram	20	none
 tiny plastic cubist bull	10	none
+tiny plastic Damned Soul	10	none
 tiny plastic Demon Torturer	10	none
 tiny plastic demoninja	10	none
 tiny plastic dining car	10	none
