@@ -1500,4 +1500,41 @@ class UseItemRequestTest {
       }
     }
   }
+
+  @Nested
+  class Proclamation {
+    @Test
+    void firstUseSetsPreferenceAndConsumes() {
+      var cleanups =
+          new Cleanups(
+              withProperty("proclamationCold", false),
+              withItem(ItemPool.PROCLAMATION_FRIGID_WASTES),
+              withNextResponse(
+                  200,
+                  "You read the proclamation and are bestowed all the honors associated with it.<p><b>Name Decoration unlocked:  Frosty</b>"));
+
+      try (cleanups) {
+        UseItemRequest.getInstance(ItemPool.PROCLAMATION_FRIGID_WASTES).run();
+
+        assertThat("proclamationCold", isSetTo(true));
+        assertThat(InventoryManager.getCount(ItemPool.PROCLAMATION_FRIGID_WASTES), is(0));
+      }
+    }
+
+    @Test
+    void alreadyGrantedSetsPreferenceAndDoesNotConsume() {
+      var cleanups =
+          new Cleanups(
+              withProperty("proclamationSleaze", false),
+              withItem(ItemPool.PROCLAMATION_DEPRAVED_DEPTHS),
+              withNextResponse(200, "You've already been granted that honor."));
+
+      try (cleanups) {
+        UseItemRequest.getInstance(ItemPool.PROCLAMATION_DEPRAVED_DEPTHS).run();
+
+        assertThat("proclamationSleaze", isSetTo(true));
+        assertThat(InventoryManager.getCount(ItemPool.PROCLAMATION_DEPRAVED_DEPTHS), is(1));
+      }
+    }
+  }
 }

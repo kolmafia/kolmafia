@@ -1390,6 +1390,11 @@ user	primaryLabGooIntensity	10
 user	primaryLabCheerCoreGrabbed	false
 user	prismaticSummons	0	ld
 user	procrastinatorLanguageFluency	0	roa
+user	proclamationCold	false
+user	proclamationHot	false
+user	proclamationSleaze	false
+user	proclamationSpooky	false
+user	proclamationStench	false
 user	promptAboutCrafting	1
 user	pumpkinSpiceWhorlUsed	false
 user	puzzleChampBonus	5

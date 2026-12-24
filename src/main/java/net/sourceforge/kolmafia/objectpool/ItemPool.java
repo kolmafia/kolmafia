@@ -4186,6 +4186,11 @@ public class ItemPool {
   public static final int LEGENDARY_ACORNDION = 12392;
   public static final int HELLS_BELL_CHOIR = 12397;
   public static final int CHICKEN_VAPOR = 12428;
+  public static final int PROCLAMATION_TOASTY_FIRE = 12514;
+  public static final int PROCLAMATION_FRIGID_WASTES = 12515;
+  public static final int PROCLAMATION_FOULEST_PITS = 12516;
+  public static final int PROCLAMATION_BLEAKEST_EXPANSES = 12517;
+  public static final int PROCLAMATION_DEPRAVED_DEPTHS = 12518;
 
   private ItemPool() {}
 
