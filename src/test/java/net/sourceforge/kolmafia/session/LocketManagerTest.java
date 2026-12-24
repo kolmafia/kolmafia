@@ -4,15 +4,22 @@ import static internal.helpers.Networking.html;
 import static internal.helpers.Player.withProperty;
 import static internal.matchers.Preference.isSetTo;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.empty;
+import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import internal.helpers.Cleanups;
+import java.util.Arrays;
+import java.util.List;
 import net.sourceforge.kolmafia.persistence.MonsterDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 public class LocketManagerTest {
@@ -28,9 +35,11 @@ public class LocketManagerTest {
 
   @Test
   public void canHandleLargeListOfMonsters() {
-    String html = html("request/test_choice_reminisce_full.html");
-    LocketManager.parseMonsters(html);
-    assertThat(LocketManager.getMonsters(), hasSize(276));
+    try (var _ = withProperty("locketMonstersKnown", "")) {
+      String html = html("request/test_choice_reminisce_full.html");
+      LocketManager.parseMonsters(html);
+      assertThat(LocketManager.getMonsters(), hasSize(276));
+    }
   }
 
   @Test
@@ -95,5 +104,44 @@ public class LocketManagerTest {
     assertTrue(buffer.indexOf("<option value=\"547\" >erudite gremlin (tool)</option>") != -1);
     assertTrue(buffer.indexOf("<option value=\"553\" >spider gremlin (tool)</option>") != -1);
     assertTrue(buffer.indexOf("<option value=\"551\" >vegetable gremlin (tool)</option>") != -1);
+  }
+
+  @Nested
+  class LocketMonstersKnown {
+    private static List<Integer> knownMonsters() {
+      return Arrays.stream(Preferences.getString("locketMonstersKnown").split(","))
+          .map(Integer::parseInt)
+          .toList();
+    }
+
+    @Test
+    public void savesMonstersSortedById() {
+      var cleanups =
+          new Cleanups(
+              withProperty("locketMonstersKnown", ""), withProperty("_locketMonstersFought", ""));
+      try (cleanups) {
+        LocketManager.parseMonsters(html("request/test_choice_reminisce_full.html"));
+
+        var known = knownMonsters();
+        assertThat(known, contains(LocketManager.getMonsters().toArray()));
+        assertThat(known, equalTo(known.stream().sorted().toList()));
+      }
+    }
+
+    @Test
+    public void keepsFoughtMonsters() {
+      var lizardman = MonsterDatabase.findMonster("apathetic lizardman").getId();
+      var cleanups =
+          new Cleanups(
+              withProperty("locketMonstersKnown", lizardman),
+              withProperty("_locketMonstersFought", lizardman));
+      try (cleanups) {
+        LocketManager.parseMonsters(html("request/test_choice_reminisce_full.html"));
+
+        var known = knownMonsters();
+        assertThat(known, hasItem(lizardman));
+        assertThat(known, contains(LocketManager.getMonsters().toArray()));
+      }
+    }
   }
 }

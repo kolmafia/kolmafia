@@ -604,27 +604,39 @@ public class FightRequestTest {
 
     @Test
     public void rememberNewMonsterForLocket() {
+      var APATHETIC_LIZARDMAN = 5;
       var SLOPPY_SECONDS_SUNDAE = 1568;
-      var cleanups = new Cleanups(withNextMonster("Sloppy Seconds Sundae"), withFight(0));
+      var cleanups =
+          new Cleanups(
+              withNextMonster("Sloppy Seconds Sundae"),
+              withFight(0),
+              withProperty("locketMonstersKnown", APATHETIC_LIZARDMAN));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
 
         parseCombatData("request/test_fight_monster_added_to_locket.html");
 
         assertTrue(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
+        assertThat(
+            "locketMonstersKnown", isSetTo(APATHETIC_LIZARDMAN + "," + SLOPPY_SECONDS_SUNDAE));
       }
     }
 
     @Test
     public void updatesListIfMonsterWasAlreadyInLocket() {
       var KNOB_GOBLIN_BBQ_TEAM = 155;
-      var cleanups = new Cleanups(withNextMonster("Knob Goblin Barbecue Team"), withFight(0));
+      var cleanups =
+          new Cleanups(
+              withNextMonster("Knob Goblin Barbecue Team"),
+              withFight(0),
+              withProperty("locketMonstersKnown", ""));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(KNOB_GOBLIN_BBQ_TEAM));
 
         parseCombatData("request/test_fight_monster_already_in_locket.html");
 
         assertTrue(LocketManager.remembersMonster(KNOB_GOBLIN_BBQ_TEAM));
+        assertThat("locketMonstersKnown", isSetTo(KNOB_GOBLIN_BBQ_TEAM));
       }
     }
 
