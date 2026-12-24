@@ -1,11 +1,12 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
 import java.util.Iterator;
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import org.mozilla.javascript.BaseFunction;
 import org.mozilla.javascript.Context;
 import org.mozilla.javascript.NativeObject;
+import org.mozilla.javascript.ScriptRuntime;
 import org.mozilla.javascript.Scriptable;
 import org.mozilla.javascript.ScriptableObject;
 import org.mozilla.javascript.Symbol;
@@ -13,7 +14,7 @@ import org.mozilla.javascript.SymbolKey;
 import org.mozilla.javascript.Undefined;
 
 class OrderedScriptableObject extends NativeObject {
-  private final Map<String, Object> orderedEntries = new LinkedHashMap<>();
+  private final Set<String> orderedKeys = new LinkedHashSet<>();
   private final BaseFunction iteratorFactory;
 
   OrderedScriptableObject(Context cx, Scriptable scope) {
@@ -23,7 +24,7 @@ class OrderedScriptableObject extends NativeObject {
         new BaseFunction(scope, ScriptableObject.getClassPrototype(scope, "Function")) {
           @Override
           public Object call(Context cx, Scriptable scope, Scriptable thisObj, Object[] args) {
-            return new EntryIterator(cx, scope, orderedEntries.entrySet().iterator());
+            return new EntryIterator(cx, scope, OrderedScriptableObject.this);
           }
         };
   }
@@ -44,58 +45,43 @@ class OrderedScriptableObject extends NativeObject {
   @Override
   public void put(String name, Scriptable start, Object value) {
     super.put(name, start, value);
-    this.update(name, value);
+    this.orderedKeys.add(name);
   }
 
   @Override
   public void put(int index, Scriptable start, Object value) {
     super.put(index, start, value);
-    this.update(Integer.toString(index), value);
+    this.orderedKeys.add(Integer.toString(index));
   }
 
   @Override
   public void delete(String name) {
     super.delete(name);
-    this.remove(name);
+    this.orderedKeys.remove(name);
   }
 
   @Override
   public void delete(int index) {
     super.delete(index);
-    this.remove(Integer.toString(index));
+    this.orderedKeys.remove(Integer.toString(index));
   }
 
   @Override
   public boolean defineOwnProperty(Context cx, Object id, DescriptorInfo desc) {
     boolean defined = super.defineOwnProperty(cx, id, desc);
     if (defined && !(id instanceof Symbol)) {
-      String name = id instanceof Integer index ? Integer.toString(index) : (String) id;
-      if (desc.hasValue()) {
-        this.update(name, desc.value);
-      } else if (desc.isAccessorDescriptor()) {
-        this.remove(name);
-      }
+      this.orderedKeys.add(id instanceof Integer index ? Integer.toString(index) : (String) id);
     }
     return defined;
   }
 
-  private void update(String name, Object value) {
-    if (value == null || Undefined.isUndefined(value)) {
-      this.remove(name);
-      return;
-    }
-    this.orderedEntries.put(name, value);
-  }
-
-  private void remove(String name) {
-    this.orderedEntries.remove(name);
-  }
-
   private static final class EntryIterator extends ScriptableObject {
-    private final Iterator<Map.Entry<String, Object>> entries;
+    private final OrderedScriptableObject owner;
+    private final Iterator<String> keys;
 
-    EntryIterator(Context cx, Scriptable scope, Iterator<Map.Entry<String, Object>> entries) {
-      this.entries = entries;
+    EntryIterator(Context cx, Scriptable scope, OrderedScriptableObject owner) {
+      this.owner = owner;
+      this.keys = owner.orderedKeys.iterator();
       this.setParentScope(scope);
       this.setPrototype(ScriptableObject.getClassPrototype(scope, "Object"));
       this.defineProperty(
@@ -103,11 +89,12 @@ class OrderedScriptableObject extends NativeObject {
           new BaseFunction(scope, ScriptableObject.getClassPrototype(scope, "Function")) {
             @Override
             public Object call(Context cx, Scriptable scope, Scriptable thisObj, Object[] args) {
-              if (!EntryIterator.this.entries.hasNext()) {
+              if (!EntryIterator.this.keys.hasNext()) {
                 return result(cx, scope, Undefined.instance, Boolean.TRUE);
               }
-              Map.Entry<String, Object> entry = EntryIterator.this.entries.next();
-              Object pair = cx.newArray(scope, new Object[] {entry.getKey(), entry.getValue()});
+              String key = EntryIterator.this.keys.next();
+              Object value = ScriptRuntime.getObjectElem(EntryIterator.this.owner, key, cx);
+              Object pair = cx.newArray(scope, new Object[] {key, value});
               return result(cx, scope, pair, Boolean.FALSE);
             }
           },
