@@ -10,6 +10,7 @@ import net.sourceforge.kolmafia.textui.parsetree.Type;
 import net.sourceforge.kolmafia.textui.parsetree.Value;
 import org.mozilla.javascript.Context;
 import org.mozilla.javascript.Scriptable;
+import org.mozilla.javascript.ScriptableObject;
 import org.mozilla.javascript.Undefined;
 
 public class ScriptableValueConverter extends ValueConverter<Scriptable> {
@@ -34,18 +35,25 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
     this.scope = scope;
   }
 
+  // Rhino decides which string keys need indexed storage. Define own properties directly so
+  // inherited setters (including __proto__) cannot intercept ASH data.
+  private void defineData(ScriptableObject result, String name, Object value) {
+    result.defineOwnProperty(
+        cx, name, new ScriptableObject.DescriptorInfo(true, true, true, value));
+  }
+
   @Override
   protected Scriptable asJavaObject(MapValue mapValue) {
-    var result = new OrderedScriptableObject(scope);
+    var result = new OrderedScriptableObject(cx, scope);
     for (Value key : mapValue.keys()) {
-      result.defineData(cx, propertyName(key), asJava(mapValue.aref(key)));
+      defineData(result, propertyName(key), asJava(mapValue.aref(key)));
     }
     return result;
   }
 
   @Override
   protected Scriptable asJavaObject(RecordValue recordValue) {
-    var result = new OrderedScriptableObject(scope);
+    var result = new OrderedScriptableObject(cx, scope);
     for (Value key : recordValue.keys()) {
       Value value = recordValue.aref(key);
       String keyString = key.contentString;
@@ -54,7 +62,7 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
       } else if (!key.getType().equals(DataTypes.STRING_TYPE)) {
         throw new ValueConverterException("Records may only have string keys.");
       }
-      result.defineData(cx, keyString, asJava(value));
+      defineData(result, keyString, asJava(value));
     }
     return result;
   }

@@ -110,7 +110,7 @@ class JavascriptMapKeyTest {
         evaluate(
             """
             var it = Item.get("virtual cybertattoo");
-            Object.keys(sellCost(it.seller, it)).join(",")
+            [...sellCost(it.seller, it)].map(x => x[0]).join(",")
             """),
         is("1,0,dedigitizer schematic: virtual cybertattoo"));
   }
@@ -130,7 +130,7 @@ class JavascriptMapKeyTest {
           return h;
         }
         """,
-            "Object.keys(h).join(\",\")"),
+            "[...h].map(x => x[0]).join(\",\")"),
         is("-2,2,2147483647,2147483648,4294967298"));
   }
 
@@ -148,7 +148,7 @@ class JavascriptMapKeyTest {
           return h;
         }
         """,
-            "[Object.keys(h).join(\",\"), h[2], h[\"10\"], h[1], h[\"02\"]].join(\" \")"),
+            "[[...h].map(x => x[0]).join(\",\"), h[2], h[\"10\"], h[1], h[\"02\"]].join(\" \")"),
         is("02,1,10,2 two ten one zero two"));
   }
 
@@ -165,24 +165,22 @@ class JavascriptMapKeyTest {
       """;
 
   @Test
-  void forInFollowsAshOrder() throws IOException {
-    assertThat(
-        readMap(MIXED_KEYS, "var keys = []; for (var k in h) keys.push(k); keys.join(\",\")"),
-        is("02,10,9,a"));
+  void entriesFollowsAshOrderForMixedKeys() throws IOException {
+    assertThat(readMap(MIXED_KEYS, "[...h].map(x => x[0]).join(\",\")"), is("02,10,9,a"));
   }
 
   @Test
-  void jsonStringifyFollowsAshOrder() throws IOException {
+  void jsonStringifyFollowsSpecOrder() throws IOException {
     assertThat(
         readMap(MIXED_KEYS, "JSON.stringify(h)"),
-        is("{\"02\":\"zero two\",\"10\":\"ten\",\"9\":\"nine\",\"a\":\"a\"}"));
+        is("{\"9\":\"nine\",\"10\":\"ten\",\"02\":\"zero two\",\"a\":\"a\"}"));
   }
 
   @Test
   void keysAddedInJavascriptFollowAshKeys() throws IOException {
     assertThat(
-        readMap(MIXED_KEYS, "h.c = 'c'; h[0] = 'zero'; Object.keys(h).join(\",\")"),
-        is("02,10,9,a,0,c"));
+        readMap(MIXED_KEYS, "h.c = 'c'; h[0] = 'zero'; [...h].map(x => x[0]).join(\",\")"),
+        is("02,10,9,a,c,0"));
   }
 
   @Test
@@ -191,7 +189,7 @@ class JavascriptMapKeyTest {
         readMap(
             MIXED_KEYS,
             "delete h['02']; delete h[10]; h[10] = 'ten'; h['02'] = 'zero two';"
-                + " Object.keys(h).join(\",\")"),
+                + " [...h].map(x => x[0]).join(\",\")"),
         is("9,a,10,02"));
   }
 
