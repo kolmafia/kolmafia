@@ -2568,6 +2568,7 @@ user	_luckyGoldRingVolcoino	0
 user	_luckyGoldRingWalmart	0
 user	_lunchBreak	false
 user	_lupineHormonesUsed	false
+user	_lustEnthusiastUsed	false
 user	_lyleFavored	false
 user	_lynyrdSnareUses	0
 user	_machineTunnelsAdv	0

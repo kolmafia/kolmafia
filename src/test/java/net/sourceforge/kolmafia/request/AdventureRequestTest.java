@@ -912,4 +912,27 @@ public class AdventureRequestTest {
       }
     }
   }
+
+  @Test
+  void lustEnthusiastFightsAreTreatedAsCopies() {
+    var cleanups =
+        new Cleanups(
+            withFight(0),
+            withLastLocation("Barf Mountain"),
+            withProperty("_sausageFights", 11),
+            withProperty("_lastSausageMonsterTurn", 100));
+
+    try (cleanups) {
+      AdventureQueueDatabase.resetQueue();
+      var req = new GenericRequest("fight.php");
+      req.setHasResult(true);
+      req.responseText = html("request/test_fight_lust_enthusiast.html");
+      req.processResponse();
+
+      assertThat(FightRequest.fightingCopy, is(true));
+      assertThat(AdventureQueueDatabase.getZoneQueue("Barf Mountain"), is(empty()));
+      assertThat("_sausageFights", isSetTo(11));
+      assertThat("_lastSausageMonsterTurn", isSetTo(100));
+    }
+  }
 }

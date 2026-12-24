@@ -7,16 +7,19 @@ import static internal.helpers.Networking.getPostRequestBody;
 import static internal.helpers.Networking.html;
 import static internal.helpers.Player.withAdventuresLeft;
 import static internal.helpers.Player.withClass;
+import static internal.helpers.Player.withContinuationState;
 import static internal.helpers.Player.withDay;
 import static internal.helpers.Player.withEquippableItem;
 import static internal.helpers.Player.withEquipped;
 import static internal.helpers.Player.withFamiliar;
 import static internal.helpers.Player.withFamiliarInTerrarium;
+import static internal.helpers.Player.withFight;
 import static internal.helpers.Player.withHttpClientBuilder;
 import static internal.helpers.Player.withInteractivity;
 import static internal.helpers.Player.withItem;
 import static internal.helpers.Player.withLevel;
 import static internal.helpers.Player.withMP;
+import static internal.helpers.Player.withNextAdventure;
 import static internal.helpers.Player.withNextResponse;
 import static internal.helpers.Player.withPath;
 import static internal.helpers.Player.withProperty;
@@ -856,6 +859,51 @@ class UseSkillRequestTest {
                 + "&ajax=1&quantity=1");
 
         assertThat(KoLCharacter.getFamiliar().getId(), is(FamiliarPool.MEAT_SHIELD_MAIDEN));
+      }
+    }
+  }
+
+  @Nested
+  class LustEnthusiast {
+    @Test
+    void fightRedirectIncrementsSkillUses() {
+      var cleanups =
+          new Cleanups(
+              withFight(0),
+              withNextAdventure("Barf Mountain"),
+              withSkill(SkillPool.LUST_ENTHUSIAST),
+              withProperty("_lustEnthusiastUsed", false),
+              withNextResponse(
+                  new FakeHttpResponse<>(200, html("request/test_runskillz_lust_enthusiast.html")),
+                  new FakeHttpResponse<>(200, html("request/test_fight_lust_enthusiast.html"))));
+
+      try (cleanups) {
+        var casts = SkillDatabase.getCasts(SkillPool.LUST_ENTHUSIAST);
+        UseSkillRequest.getInstance(SkillPool.LUST_ENTHUSIAST, 1).run();
+
+        assertThat(SkillDatabase.getCasts(SkillPool.LUST_ENTHUSIAST), is(casts + 1));
+        assertThat("nextAdventure", isSetTo("None"));
+        assertThat("_lustEnthusiastUsed", isSetTo(true));
+        assertThat(SkillDatabase.getMaxCasts(SkillPool.LUST_ENTHUSIAST), is(0L));
+      }
+    }
+
+    @Test
+    void dailyLimitErrorDoesNotIncrementSkillUses() {
+      var cleanups =
+          new Cleanups(
+              withContinuationState(),
+              withSkill(SkillPool.LUST_ENTHUSIAST),
+              withProperty("_lustEnthusiastUsed", false),
+              withNextResponse(200, html("request/test_runskillz_lust_enthusiast_exhausted.html")));
+
+      try (cleanups) {
+        var casts = SkillDatabase.getCasts(SkillPool.LUST_ENTHUSIAST);
+        assertThat(SkillDatabase.getMaxCasts(SkillPool.LUST_ENTHUSIAST), is(1L));
+        UseSkillRequest.getInstance(SkillPool.LUST_ENTHUSIAST, 1).run();
+        assertThat(SkillDatabase.getCasts(SkillPool.LUST_ENTHUSIAST), is(casts));
+        assertThat("_lustEnthusiastUsed", isSetTo(true));
+        assertThat(SkillDatabase.getMaxCasts(SkillPool.LUST_ENTHUSIAST), is(0L));
       }
     }
   }

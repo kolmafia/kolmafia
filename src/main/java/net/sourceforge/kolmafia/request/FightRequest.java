@@ -2265,6 +2265,8 @@ public class FightRequest extends GenericRequest {
       if (EncounterManager.isBodyguardEncounter(responseText)) {
         EncounterManager.ignoreSpecialMonsters();
         Preferences.setString("bodyguardChatMonster", "");
+      } else if (EncounterManager.isLustEnthusiastEncounter(responseText)) {
+        EncounterManager.ignoreSpecialMonsters();
       } else if (EncounterManager.isDigitizedEncounter(responseText, true)) {
         EncounterManager.ignoreSpecialMonsters();
         Preferences.increment("_sourceTerminalDigitizeMonsterCount");
