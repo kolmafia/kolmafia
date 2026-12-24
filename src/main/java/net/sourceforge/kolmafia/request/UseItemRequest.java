@@ -6423,6 +6423,36 @@ public class UseItemRequest extends GenericRequest {
         }
         Preferences.setBoolean("_chickenVaporUsed", true);
         break;
+
+      case ItemPool.PROCLAMATION_TOASTY_FIRE:
+        if (!readProclamation("proclamationHot", responseText)) {
+          return;
+        }
+        break;
+
+      case ItemPool.PROCLAMATION_FRIGID_WASTES:
+        if (!readProclamation("proclamationCold", responseText)) {
+          return;
+        }
+        break;
+
+      case ItemPool.PROCLAMATION_FOULEST_PITS:
+        if (!readProclamation("proclamationStench", responseText)) {
+          return;
+        }
+        break;
+
+      case ItemPool.PROCLAMATION_BLEAKEST_EXPANSES:
+        if (!readProclamation("proclamationSpooky", responseText)) {
+          return;
+        }
+        break;
+
+      case ItemPool.PROCLAMATION_DEPRAVED_DEPTHS:
+        if (!readProclamation("proclamationSleaze", responseText)) {
+          return;
+        }
+        break;
     }
 
     if (CampgroundRequest.isWorkshedItem(itemId)) {
@@ -6474,6 +6504,11 @@ public class UseItemRequest extends GenericRequest {
   private static final Pattern GIFT_FROM_PATTERN =
       Pattern.compile(
           "<p>From: <b><a class=nounder href=\"showplayer.php\\?who=(\\d+)\">(.*?)</a></b>");
+
+  private static boolean readProclamation(final String pref, final String responseText) {
+    Preferences.setBoolean(pref, true);
+    return !responseText.contains("already been granted that honor");
+  }
 
   public static void parseGiftPackage(String responseText) {
     AdventureResult item = UseItemRequest.lastItemUsed;
