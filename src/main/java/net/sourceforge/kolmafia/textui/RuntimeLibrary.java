@@ -3801,6 +3801,9 @@ public abstract class RuntimeLibrary {
     functions.add(new LibraryFunction("git_exists", DataTypes.BOOLEAN_TYPE, params));
 
     params = List.of(namedParam("project", DataTypes.STRING_TYPE));
+    functions.add(new LibraryFunction("git_fetch", DataTypes.BOOLEAN_TYPE, params));
+
+    params = List.of(namedParam("project", DataTypes.STRING_TYPE));
     functions.add(new LibraryFunction("git_at_head", DataTypes.BOOLEAN_TYPE, params));
 
     params = List.of();
@@ -11671,6 +11674,11 @@ public abstract class RuntimeLibrary {
       return DataTypes.FALSE_VALUE;
     }
     return DataTypes.makeBooleanValue(SVNManager.WCAtHead(f, true));
+  }
+
+  public static Value git_fetch(ScriptRuntime controller, final Value project) {
+    var isFetched = GitManager.fetch(project.toString());
+    return DataTypes.makeBooleanValue(isFetched);
   }
 
   public static Value git_at_head(ScriptRuntime controller, final Value project) {
