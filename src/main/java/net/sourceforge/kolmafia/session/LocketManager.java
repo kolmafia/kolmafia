@@ -40,6 +40,25 @@ public class LocketManager {
         foughtMonsters.stream().map(Object::toString).distinct().collect(Collectors.joining(",")));
   }
 
+  private static void setSavedMonsters(final Set<Integer> monsters) {
+    Preferences.setString(
+        "locketMonstersKnown",
+        monsters.stream().map(Object::toString).collect(Collectors.joining(",")));
+  }
+
+  private static Set<Integer> getSavedMonsters() {
+    return Arrays.stream(Preferences.getString("locketMonstersKnown").split(","))
+        .filter(StringUtilities::isNumeric)
+        .map(Integer::parseInt)
+        .collect(Collectors.toCollection(TreeSet::new));
+  }
+
+  private static void addKnownMonster(final int monsterId) {
+    Set<Integer> savedMonsters = getSavedMonsters();
+    savedMonsters.add(monsterId);
+    setSavedMonsters(savedMonsters);
+  }
+
   private LocketManager() {}
 
   public static Set<Integer> getMonsters() {
@@ -48,6 +67,7 @@ public class LocketManager {
 
   public static void rememberMonster(int monsterId) {
     knownMonsters.add(monsterId);
+    addKnownMonster(monsterId);
   }
 
   public static boolean remembersMonster(int monsterId) {
@@ -85,6 +105,8 @@ public class LocketManager {
 
     // Add all the monsters you've fought today, which will not otherwise show on said page
     knownMonsters.addAll(getFoughtMonsters());
+
+    setSavedMonsters(knownMonsters);
   }
 
   public static boolean isLocketFight(final String text) {

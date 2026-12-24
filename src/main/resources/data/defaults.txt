@@ -1144,6 +1144,7 @@ user	libramSkillsSoftcore	none
 user	libramSummons	0	ld
 user	libraryCardUsed	false	ld
 user	lightsOutAutomation	1
+user	locketMonstersKnown
 user	locketPhylum	mer-kin	roa
 user	lockPicked	false	roa
 user	loginRecoveryHardcore	false
