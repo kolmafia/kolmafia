@@ -2061,6 +2061,11 @@ public class KoLAdventure implements Comparable<KoLAdventure>, Runnable {
 
     if (this.zone.equals("Neverending Party")) {
       // The Neverending Party
+      // A completed quest pauses the party for the day
+      if (QuestDatabase.isQuestFinished(Quest.PARTY_FAIR)) {
+        return false;
+      }
+
       return Preferences.getBoolean("neverendingPartyAlways")
           || Preferences.getBoolean("_neverendingPartyToday")
           || KoLCharacter.inLegacyOfLoathing()
@@ -4480,6 +4485,8 @@ public class KoLAdventure implements Comparable<KoLAdventure>, Runnable {
       }
     } else if (responseText.contains("Looks like peace has broken out in this area.")) {
       RequestThread.postRequest(new GenericRequest("place.php?whichplace=crimbo23"));
+    } else if (responseText.contains("It'll probably get rowdy again by tomorrow")) {
+      QuestDatabase.setQuestProgress(Quest.PARTY_FAIR, QuestDatabase.FINISHED);
     }
 
     for (int i = 1; i < ADVENTURE_FAILURES.length; ++i) {
