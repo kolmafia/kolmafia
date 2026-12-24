@@ -604,20 +604,21 @@ public class FightRequestTest {
 
     @Test
     public void rememberNewMonsterForLocket() {
+      var APATHETIC_LIZARDMAN = 5;
       var SLOPPY_SECONDS_SUNDAE = 1568;
-      var lizardman = MonsterDatabase.findMonster("apathetic lizardman").getId();
       var cleanups =
           new Cleanups(
               withNextMonster("Sloppy Seconds Sundae"),
               withFight(0),
-              withProperty("locketMonstersKnown", lizardman));
+              withProperty("locketMonstersKnown", APATHETIC_LIZARDMAN));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
 
         parseCombatData("request/test_fight_monster_added_to_locket.html");
 
         assertTrue(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
-        assertThat("locketMonstersKnown", isSetTo(lizardman + "," + SLOPPY_SECONDS_SUNDAE));
+        assertThat(
+            "locketMonstersKnown", isSetTo(APATHETIC_LIZARDMAN + "," + SLOPPY_SECONDS_SUNDAE));
       }
     }
 
