@@ -1,6 +1,7 @@
 package net.sourceforge.kolmafia.session;
 
 import static internal.helpers.Networking.html;
+import static internal.helpers.Player.withItem;
 import static internal.helpers.Player.withProperty;
 import static internal.matchers.Preference.isSetTo;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -141,6 +142,20 @@ public class LocketManagerTest {
         var known = knownMonsters();
         assertThat(known, hasItem(lizardman));
         assertThat(known, contains(LocketManager.getMonsters().toArray()));
+      }
+    }
+
+    @Test
+    public void resetLoadsSavedMonsters() {
+      var cleanups =
+          new Cleanups(
+              withItem("combat lover's locket"),
+              withProperty("locketMonstersKnown", "1,3,5,1092"),
+              withProperty("_locketMonstersFought", "1,3,5"));
+      try (cleanups) {
+        LocketManager.reset();
+
+        assertThat(LocketManager.getMonsters(), contains(knownMonsters().toArray()));
       }
     }
   }

@@ -189,11 +189,13 @@ public class LocketManager {
   }
 
   public static void reset() {
+    clear();
+
     if (!own()) {
-      clear();
       return;
     }
 
+    knownMonsters.addAll(getSavedMonsters());
     RequestThread.postRequest(new LocketRequest());
   }
 
