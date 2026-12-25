@@ -1426,8 +1426,6 @@ Item	dishrag	Stench Damage: +5
 Item	double barreled barrel gun	Weapon Damage Percent: +50, Critical Hit Percent: +5, Last Available: "2015-09"
 Item	double-barreled sling	Sleaze Damage: +5, Cold Resistance: +1
 Item	double-ended trumpet	Ranged Damage Percent: +66, Conditional Skill (Equipped): "Blow your Double-Ended Trumpet", Last Available: "2026-12"
-# double-ended trumpet: Blow it in combat
-Item	double-ended trumpet	Ranged Damage Percent: +66, Last Available: "2026-12"
 Item	doubt cannon	Weakens Monster, Last Available: "2013-12", Conditional Skill (Equipped): "Doubt Shackles"
 Item	Dr. Hobo's scalpel	Weapon Damage: +3, Stench Damage: +1
 # dragon slaying sword: Kills dragons, probably
