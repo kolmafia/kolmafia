@@ -783,7 +783,7 @@ tasks.register("macosDmg") {
       writeBytes(jpackageResource(jmodsDir("macos").get().asFile, "background_dmg.tiff"))
     }
     copyFile(crossPackagingTargets.getValue("macos").icon, staging.resolve(".VolumeIcon.icns"))
-    copyFile(file(".github/build/DS_Store"), staging.resolve(".DS_Store"))
+    copyFile(file("src/main/packaging/DS_Store"), staging.resolve(".DS_Store"))
 
     val mebibyte = 1024L * 1024
     val imageMebibytes = (diskUsage(staging) + mebibyte - 1) / mebibyte * 11 / 10 + 16
@@ -822,7 +822,7 @@ tasks.register("windowsInstaller") {
       "-DICON=${crossPackagingTargets.getValue("windows").icon}",
       "-DSIZE_KB=${diskUsage(app) / 1024}",
       "-DOUTPUT=$output",
-      file(".github/build/windows.nsi"),
+      file("src/main/packaging/windows.nsi"),
     )
   }
 }

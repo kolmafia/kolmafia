@@ -6,7 +6,7 @@ on:
   pull_request:
     paths:
       - build.gradle.kts
-      - .github/build/**
+      - src/main/packaging/**
       - .github/workflows/build.yml
   workflow_dispatch:
 
