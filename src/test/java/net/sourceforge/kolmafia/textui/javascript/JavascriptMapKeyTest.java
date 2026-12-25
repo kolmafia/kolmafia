@@ -103,4 +103,100 @@ class JavascriptMapKeyTest {
         evaluate("sellCost(Coinmaster.get('The Dedigitizer'), Item.get('virtual cybertattoo'))"),
         is("aggregate int [string]"));
   }
+
+  @Test
+  void mapKeyOrderFollowsAshIterationOrder() {
+    assertThat(
+        evaluate(
+            """
+            var it = Item.get("virtual cybertattoo");
+            [...sellCost(it.seller, it)].map(x => x[0]).join(",")
+            """),
+        is("1,0,dedigitizer schematic: virtual cybertattoo"));
+  }
+
+  @Test
+  void integerMapKeysPreserveAshOrder() throws IOException {
+    assertThat(
+        readMap(
+            """
+        string[int] entries() {
+          string[int] h;
+          h[2] = "small";
+          h[-2] = "negative";
+          h[4294967298] = "large";
+          h[2147483647] = "int max";
+          h[2147483648] = "past max";
+          return h;
+        }
+        """,
+            "[...h].map(x => x[0]).join(\",\")"),
+        is("-2,2,2147483647,2147483648,4294967298"));
+  }
+
+  @Test
+  void stringMapKeysPreserveAshOrderAndRemainAddressable() throws IOException {
+    assertThat(
+        readMap(
+            """
+        string[string] entries() {
+          string[string] h;
+          h["2"] = "two";
+          h["10"] = "ten";
+          h["1"] = "one";
+          h["02"] = "zero two";
+          return h;
+        }
+        """,
+            "[[...h].map(x => x[0]).join(\",\"), h[2], h[\"10\"], h[1], h[\"02\"]].join(\" \")"),
+        is("02,1,10,2 two ten one zero two"));
+  }
+
+  private static final String MIXED_KEYS =
+      """
+      string[string] entries() {
+        string[string] h;
+        h["a"] = "a";
+        h["9"] = "nine";
+        h["02"] = "zero two";
+        h["10"] = "ten";
+        return h;
+      }
+      """;
+
+  @Test
+  void entriesFollowsAshOrderForMixedKeys() throws IOException {
+    assertThat(readMap(MIXED_KEYS, "[...h].map(x => x[0]).join(\",\")"), is("02,10,9,a"));
+  }
+
+  @Test
+  void jsonStringifyFollowsSpecOrder() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "JSON.stringify(h)"),
+        is("{\"9\":\"nine\",\"10\":\"ten\",\"02\":\"zero two\",\"a\":\"a\"}"));
+  }
+
+  @Test
+  void keysAddedInJavascriptFollowAshKeys() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "h.c = 'c'; h[0] = 'zero'; [...h].map(x => x[0]).join(\",\")"),
+        is("02,10,9,a,c,0"));
+  }
+
+  @Test
+  void deletedAndReaddedKeysMoveToEnd() throws IOException {
+    assertThat(
+        readMap(
+            MIXED_KEYS,
+            "delete h['02']; delete h[10]; h[10] = 'ten'; h['02'] = 'zero two';"
+                + " [...h].map(x => x[0]).join(\",\")"),
+        is("9,a,10,02"));
+  }
+
+  @Test
+  void copiesUseJavascriptOrder() throws IOException {
+    assertThat(
+        readMap(MIXED_KEYS, "[Object.keys({...h}), Object.keys(Object.assign({}, h))].join(\" \")"),
+        is("9,10,02,a 9,10,02,a"));
+  }
 }

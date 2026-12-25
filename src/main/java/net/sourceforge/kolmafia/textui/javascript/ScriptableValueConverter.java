@@ -44,7 +44,7 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
 
   @Override
   protected Scriptable asJavaObject(MapValue mapValue) {
-    var result = (ScriptableObject) cx.newObject(scope);
+    var result = new OrderedScriptableObject(cx, scope);
     for (Value key : mapValue.keys()) {
       defineData(result, propertyName(key), asJava(mapValue.aref(key)));
     }
@@ -53,7 +53,7 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
 
   @Override
   protected Scriptable asJavaObject(RecordValue recordValue) {
-    var result = (ScriptableObject) cx.newObject(scope);
+    var result = new OrderedScriptableObject(cx, scope);
     for (Value key : recordValue.keys()) {
       Value value = recordValue.aref(key);
       String keyString = key.contentString;
