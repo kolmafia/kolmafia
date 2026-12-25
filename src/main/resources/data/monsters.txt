@@ -2989,7 +2989,9 @@ Xylophone Demon	2577	hellmobx.gif	Scale: 0 Init: 300 P: demon Article: a
 Yodeler	2578	hellmoby.gif	Scale: 0 Init: 200 P: demon Article: a
 Zippergut	2579	hellmobz.gif	Scale: 0 Init: 100 P: demon Article: a
 1-Horned Demon	2580	1horndemon.gif	Scale: 0 Init: -10000 P: demon Article: a	demonhorn cap (c100)
+Abuela Crimbo	2581	abuelathedemon.gif	Scale: 50 Init: -10000 P: demon Wiki: "Abuela Crimbo (Demonic Pirate)"	demon cuticle (n100)
 2-horned demon	2582	2horndemon.gif	Scale: 0 Init: -10000 P: demon Article: a	double-ended trumpet (c100)
+3-99-horned demon	2583	3horndemon.gif	Scale: 0 Init: -10000 P: demon Article: a	d3-99 (c100)
 
 # Retired Standard Monsters
 Astronomer (obsolete)	354	astronomer.gif	Atk: 168 Def: 151 HP: 150 Init: 70 P: constellation EA: hot Article: The Manuel: "Astronomer"	star chart (100)
