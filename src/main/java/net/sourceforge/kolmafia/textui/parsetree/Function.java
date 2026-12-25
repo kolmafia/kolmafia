@@ -293,10 +293,14 @@ public abstract class Function extends Symbol {
   }
 
   public Object[] bindVariableReferences(AshRuntime interpreter, Object[] values) {
-    List<Object> newValues = new ArrayList<>();
+    // interpreter is null when JavaScript calls a library function. Without a vararg its
+    // arguments already match the parameters, so there is nothing to bind.
+    if (interpreter == null && !hasVarArg) {
+      return values;
+    }
 
-    // This is the interpreter.
-    newValues.add(values[0]);
+    Object[] bound = new Object[variableReferences.size() + 1];
+    bound[0] = values[0];
 
     int paramCount = 1;
     int valueCount = values.length;
@@ -326,20 +330,13 @@ public abstract class Function extends Symbol {
         value = (Value) values[paramCount];
       }
 
-      paramCount++;
-
       if (interpreter != null) {
-        // Bind parameter to new value
         paramVarRef.setValue(interpreter, value);
       }
-
-      // Add to new values list
-      newValues.add(value);
+      bound[paramCount++] = value;
     }
 
-    // If this function has a VarArg parameter, we've collapsed
-    // multiple values into an array.
-    return newValues.toArray(new Object[newValues.size()]);
+    return bound;
   }
 
   @Override

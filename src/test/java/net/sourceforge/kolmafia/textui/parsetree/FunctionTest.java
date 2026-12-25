@@ -1,6 +1,9 @@
 package net.sourceforge.kolmafia.textui.parsetree;
 
 import static net.sourceforge.kolmafia.textui.ScriptData.valid;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.sameInstance;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -9,8 +12,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Stream;
+import net.sourceforge.kolmafia.textui.AshRuntime;
 import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.ParserTest;
+import net.sourceforge.kolmafia.textui.RuntimeLibrary;
 import net.sourceforge.kolmafia.textui.ScriptData;
 import net.sourceforge.kolmafia.textui.parsetree.Function.MatchType;
 import org.junit.jupiter.api.BeforeEach;
@@ -189,6 +194,81 @@ public class FunctionTest {
     private void makeValues(Type... valueTypes) {
       for (Type type : valueTypes) {
         addValue(type);
+      }
+    }
+
+    @Nested
+    class ArgumentBinding {
+      private static Function library(String name, Type... paramTypes) {
+        return Arrays.stream(RuntimeLibrary.functions.findFunctions(name))
+            .filter(
+                f ->
+                    f.getVariableReferences().stream()
+                        .map(VariableReference::getType)
+                        .toList()
+                        .equals(List.of(paramTypes)))
+            .findFirst()
+            .orElseThrow();
+      }
+
+      @Test
+      void libraryCallWithoutInterpreterReusesArguments() {
+        var function = library("wait", DataTypes.FLOAT_TYPE);
+        Object[] args = {new AshRuntime(), new Value(1.0)};
+        assertThat(function.bindVariableReferences(null, args), sameInstance(args));
+      }
+
+      @Test
+      void libraryCallWithNoParametersReusesArguments() {
+        var function = library("my_level");
+        Object[] args = {new AshRuntime()};
+        assertThat(function.bindVariableReferences(null, args), sameInstance(args));
+      }
+
+      @Test
+      void varargIsPackedWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var first = new Value(1);
+        var second = new Value(2);
+        var third = new Value(3);
+        var bound =
+            function.bindVariableReferences(null, new Object[] {null, first, second, third});
+        assertThat(bound.length, is(3));
+        assertThat(bound[1], sameInstance(first));
+        var packed = assertInstanceOf(ArrayValue.class, bound[2]);
+        assertThat(packed.count(), is(2));
+        assertThat(packed.aref(new Value(0), null), is(second));
+        assertThat(packed.aref(new Value(1), null), is(third));
+      }
+
+      @Test
+      void varargWithNoValuesIsEmptyWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var bound = function.bindVariableReferences(null, new Object[] {null, new Value(1)});
+        assertThat(bound.length, is(3));
+        var packed = assertInstanceOf(ArrayValue.class, bound[2]);
+        assertThat(packed.count(), is(0));
+      }
+
+      @Test
+      void varargArrayIsPassedThroughWithoutInterpreter() {
+        var function = library("max", DataTypes.INT_TYPE, DataTypes.VARARG_INT_TYPE);
+        var array =
+            new ArrayValue(
+                (VarArgType) DataTypes.VARARG_INT_TYPE, List.of(new Value(2), new Value(3)));
+        var bound = function.bindVariableReferences(null, new Object[] {null, new Value(1), array});
+        assertThat(bound[2], sameInstance(array));
+      }
+
+      @Test
+      void ashCallStillBindsTheParameter() {
+        var function = makeFunction("f", DataTypes.VOID_TYPE, DataTypes.INT_TYPE);
+        var runtime = new AshRuntime();
+        var value = new Value(42);
+        var bound = function.bindVariableReferences(runtime, new Object[] {runtime, value});
+        assertThat(params.getFirst().getValue(runtime), is(value));
+        assertThat(bound[0], sameInstance(runtime));
+        assertThat(bound[1], is(value));
       }
     }
 
