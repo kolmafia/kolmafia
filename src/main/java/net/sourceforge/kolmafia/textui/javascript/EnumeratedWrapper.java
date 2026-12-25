@@ -22,7 +22,17 @@ public class EnumeratedWrapper extends ScriptableObject {
   private static final long serialVersionUID = 1L;
 
   // Make sure each wrapper is a singleton, so that equality comparison works in JS.
-  private static final Map<Scriptable, Map<Value, EnumeratedWrapper>> registry = new HashMap<>();
+  private record Registry(Scriptable global, Map<Value, EnumeratedWrapper> values) {}
+
+  private static Registry registry(Scriptable scope) {
+    var global = getTopLevelScope(scope);
+    while (global.getPrototype() != null && global.getPrototype() != getObjectPrototype(global)) {
+      global = global.getPrototype();
+    }
+    var object = (ScriptableObject) global;
+    if (object.getAssociatedValue(Registry.class) instanceof Registry registry) return registry;
+    return (Registry) object.associateValue(Registry.class, new Registry(global, new HashMap<>()));
+  }
 
   private final Class<?> recordValueClass;
   // NB: This wrapped value is NOT the proxy record type version.
@@ -35,33 +45,17 @@ public class EnumeratedWrapper extends ScriptableObject {
   }
 
   public static EnumeratedWrapper wrap(Scriptable scope, Class<?> recordValueClass, Value wrapped) {
-    scope = getTopLevelScope(scope);
-    Scriptable proto = scope.getPrototype();
-    while (proto != null && proto != getObjectPrototype(scope)) {
-      scope = proto;
-      proto = scope.getPrototype();
-    }
-
-    Map<Value, EnumeratedWrapper> subRegistry = registry.getOrDefault(scope, null);
-    if (subRegistry == null) {
-      subRegistry = new HashMap<>();
-      registry.put(scope, subRegistry);
-    }
-
-    EnumeratedWrapper existing = subRegistry.getOrDefault(wrapped, null);
+    var registry = registry(scope);
+    var existing = registry.values.get(wrapped);
     if (existing == null) {
       existing = new EnumeratedWrapper(recordValueClass, wrapped);
+      existing.setParentScope(registry.global);
       existing.setPrototype(
-          EnumeratedWrapperPrototype.getPrototypeInstance(scope, wrapped.getType()));
+          EnumeratedWrapperPrototype.getPrototypeInstance(registry.global, wrapped.getType()));
       existing.sealObject();
-      subRegistry.put(wrapped, existing);
+      registry.values.put(wrapped, existing);
     }
-
     return existing;
-  }
-
-  public static void cleanup(Scriptable scope) {
-    registry.remove(scope);
   }
 
   public Value getWrapped() {
@@ -151,7 +145,7 @@ public class EnumeratedWrapper extends ScriptableObject {
     String typeName = (String) ScriptableObject.getProperty(functionObject, "typeName");
     Type type = DataTypes.simpleTypes.find(typeName);
 
-    Scriptable scope = ScriptableObject.getTopLevelScope(thisObject);
+    Scriptable scope = ScriptableObject.getTopLevelScope(functionObject);
 
     Object arg = args[0];
     if (arg instanceof Iterable) {
@@ -174,7 +168,7 @@ public class EnumeratedWrapper extends ScriptableObject {
     String typeName = (String) ScriptableObject.getProperty(functionObject, "typeName");
     Type type = DataTypes.simpleTypes.find(typeName);
 
-    Scriptable scope = ScriptableObject.getTopLevelScope(thisObject);
+    Scriptable scope = ScriptableObject.getTopLevelScope(functionObject);
     ScriptableValueConverter coercer = new ScriptableValueConverter(cx, scope);
 
     try {

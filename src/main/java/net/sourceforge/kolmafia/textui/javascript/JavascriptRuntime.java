@@ -7,6 +7,7 @@ import static org.mozilla.javascript.ScriptableObject.READONLY;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -58,7 +59,7 @@ public class JavascriptRuntime extends AbstractRuntime {
   /** Set while an abort that's already printed, unwinds on this thread. */
   private static final ThreadLocal<Boolean> abortUnwinding = ThreadLocal.withInitial(() -> false);
 
-  static final Map<String, Storage> storedSessions = new HashMap<>();
+  static final Map<String, Storage> storedSessions = Collections.synchronizedMap(new HashMap<>());
   private File scriptFile = null;
   private String scriptString = null;
 
@@ -257,7 +258,6 @@ public class JavascriptRuntime extends AbstractRuntime {
       KoLmafia.updateDisplay(KoLConstants.MafiaState.ERROR, escapedMessage);
       return null;
     } finally {
-      EnumeratedWrapper.cleanup(scope);
       runningRuntimes.remove(this);
       Context.exit();
       if (Context.getCurrentContext() == null) {
