@@ -9960,6 +9960,10 @@ public class FightRequest extends GenericRequest {
     }
 
     int skillId = StringUtilities.parseInt(FightRequest.nextAction.substring(5));
+    if (skillId == SkillPool.WRATH_ENTHUSIAST && responseText.contains("too full of wrath")) {
+      return;
+    }
+
     long mpCost = SkillDatabase.getMPConsumptionById(skillId);
 
     if (mpCost > 0) {

@@ -4979,4 +4979,67 @@ public class FightRequestTest {
       }
     }
   }
+
+  @Nested
+  class WrathEnthusiast {
+    private static final String CAST = "fight.php?action=skill&whichskill=255";
+
+    @Test
+    void canTrackSkillAvailability() {
+      try (var cleanups = withFight()) {
+        FightRequest.parseAvailableCombatSkills(html("request/test_fight_wrath_available.html"));
+        assertThat(KoLCharacter.hasCombatSkill(SkillPool.WRATH_ENTHUSIAST), is(true));
+
+        FightRequest.parseAvailableCombatSkills(html("request/test_fight_wrath_on_cooldown.html"));
+        assertThat(KoLCharacter.hasCombatSkill(SkillPool.WRATH_ENTHUSIAST), is(false));
+      }
+    }
+
+    @Test
+    void doesNotCountCastsAgainstImmuneMonsters() {
+      try (var cleanups = new Cleanups(withFight(), withNextMonster("Witchess Ox"))) {
+        var casts = SkillDatabase.getCasts(SkillPool.WRATH_ENTHUSIAST);
+        FightRequest.registerRequest(true, CAST);
+        FightRequest.processResults(
+            CAST, "Witchess Ox", html("request/test_fight_wrath_witchess_ox.html"));
+
+        assertThat(FightRequest.getCurrentRound(), is(1));
+        assertThat(KoLCharacter.hasCombatSkill(SkillPool.WRATH_ENTHUSIAST), is(true));
+        assertThat(
+            KoLConstants.recentEffects,
+            not(hasItem(EffectPool.get(EffectPool.EVERYTHING_LOOKS_RED))));
+        assertThat(SkillDatabase.getCasts(SkillPool.WRATH_ENTHUSIAST), is(casts));
+      }
+    }
+
+    @ParameterizedTest
+    @CsvSource({"smoke monster, '', 251, 100", "Darned Soul, _sunglasses, 151, 81"})
+    void canTrackCooldownDuration(String monster, String suffix, int adventures, int duration) {
+      var cleanups =
+          new Cleanups(
+              withFight(),
+              withNextMonster(monster),
+              withCurrentRun(0),
+              withTurnsPlayed(0),
+              withAdventuresLeft(adventures));
+      cleanups.add(CharPaneRequest::reset);
+
+      try (cleanups) {
+        var casts = SkillDatabase.getCasts(SkillPool.WRATH_ENTHUSIAST);
+        FightRequest.registerRequest(true, CAST);
+        FightRequest.processResults(
+            CAST, monster, html("request/test_fight_wrath_win" + suffix + ".html"));
+        var red = EffectPool.get(EffectPool.EVERYTHING_LOOKS_RED);
+        assertThat(SkillDatabase.getCasts(SkillPool.WRATH_ENTHUSIAST), is(casts + 1));
+        assertThat(red.getCount(KoLConstants.recentEffects), is(duration - 1));
+
+        // The free fight reports one fewer turn than the character pane.
+        CharPaneRequest.reset();
+        CharPaneRequest.processResults(
+            html("request/test_charpane_after_wrath" + suffix + ".html"));
+        assertThat(red.getCount(KoLConstants.activeEffects), is(duration));
+        assertThat(KoLCharacter.getAdventuresLeft(), is(adventures));
+      }
+    }
+  }
 }
