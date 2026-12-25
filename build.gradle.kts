@@ -535,9 +535,15 @@ fun diskUsage(folder: File): Long {
   }
 }
 
-// Matches the text files that jlink and jpackage write on a Windows host.
-fun File.convertToWindowsText(skipEmptyLines: Boolean = false) =
-  writeText(readLines().joinToString("") { line -> if (skipEmptyLines && line.isEmpty()) "\n" else "$line\r\n" })
+// Matches the text files that jlink and jpackage write on a Windows host. jlink writes some of them read-only.
+fun File.convertToWindowsText(
+  skipEmptyLines: Boolean = false,
+  convertLine: (String) -> String = { it },
+) {
+  val text = readLines().joinToString("") { line -> if (skipEmptyLines && line.isEmpty()) "\n" else "${convertLine(line)}\r\n" }
+  setWritable(true)
+  writeText(text)
+}
 
 crossPackagingTargets.forEach { (target, targetSettings) ->
   tasks.register("${target}Jmods") {
@@ -702,10 +708,7 @@ crossPackagingTargets.forEach { (target, targetSettings) ->
               .resolve("runtime/legal")
               .walkTopDown()
               .filter { file -> file.isFile && file.readLines().any { it.startsWith("Please see ../") } }
-              .forEach { file ->
-                file.writeText(file.readText().replace('/', '\\'))
-                file.convertToWindowsText()
-              }
+              .forEach { file -> file.convertToWindowsText { line -> line.replace('/', '\\') } }
 
             val (major, minor, revision) = version.split(".").map(String::toInt)
             val fixedVersionMs = (major shl 16) or minor

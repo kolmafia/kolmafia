@@ -225,7 +225,7 @@ jobs:
 
   homebrew:
     needs: [release]
-    if: github.repository == 'kolmafia/kolmafia'
+    if: github.repository == 'kolmafia/kolmafia' && github.ref == 'refs/heads/main'
     name: Tell homebrew task to update
     runs-on: ubuntu-latest
 
