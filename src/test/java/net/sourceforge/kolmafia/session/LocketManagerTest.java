@@ -15,7 +15,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import internal.helpers.Cleanups;
 import java.util.Arrays;
-import java.util.List;
+import java.util.Base64;
+import java.util.BitSet;
 import net.sourceforge.kolmafia.persistence.MonsterDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import org.junit.jupiter.api.BeforeAll;
@@ -109,23 +110,23 @@ public class LocketManagerTest {
 
   @Nested
   class LocketMonstersKnown {
-    private static List<Integer> knownMonsters() {
-      return Arrays.stream(Preferences.getString("locketMonstersKnown").split(","))
-          .map(Integer::parseInt)
-          .toList();
+    private static String encode(final Integer... monsterIds) {
+      var bits = new BitSet();
+      Arrays.stream(monsterIds).forEach(bits::set);
+      return Base64.getUrlEncoder().withoutPadding().encodeToString(bits.toByteArray());
     }
 
     @Test
-    public void savesMonstersSortedById() {
+    public void savesMonstersAsBitArray() {
       var cleanups =
           new Cleanups(
               withProperty("locketMonstersKnown", ""), withProperty("_locketMonstersFought", ""));
       try (cleanups) {
         LocketManager.parseMonsters(html("request/test_choice_reminisce_full.html"));
 
-        var known = knownMonsters();
-        assertThat(known, contains(LocketManager.getMonsters().toArray()));
-        assertThat(known, equalTo(known.stream().sorted().toList()));
+        assertThat(
+            "locketMonstersKnown",
+            isSetTo(encode(LocketManager.getMonsters().toArray(Integer[]::new))));
       }
     }
 
@@ -134,14 +135,24 @@ public class LocketManagerTest {
       var lizardman = MonsterDatabase.findMonster("apathetic lizardman").getId();
       var cleanups =
           new Cleanups(
-              withProperty("locketMonstersKnown", lizardman),
+              withProperty("locketMonstersKnown", encode(lizardman)),
               withProperty("_locketMonstersFought", lizardman));
       try (cleanups) {
         LocketManager.parseMonsters(html("request/test_choice_reminisce_full.html"));
 
-        var known = knownMonsters();
-        assertThat(known, hasItem(lizardman));
-        assertThat(known, contains(LocketManager.getMonsters().toArray()));
+        assertThat(LocketManager.getSavedMonsters(), hasItem(lizardman));
+        assertThat(LocketManager.getSavedMonsters(), equalTo(LocketManager.getMonsters()));
+      }
+    }
+
+    @Test
+    public void addsToSavedMonsters() {
+      var lizardman = MonsterDatabase.findMonster("apathetic lizardman").getId();
+      var sundae = MonsterDatabase.findMonster("Sloppy Seconds Sundae").getId();
+      try (var _ = withProperty("locketMonstersKnown", encode(lizardman))) {
+        LocketManager.rememberMonster(sundae);
+
+        assertThat("locketMonstersKnown", isSetTo(encode(lizardman, sundae)));
       }
     }
 
@@ -150,12 +161,26 @@ public class LocketManagerTest {
       var cleanups =
           new Cleanups(
               withItem("combat lover's locket"),
-              withProperty("locketMonstersKnown", "1,3,5,1092"),
+              withProperty("locketMonstersKnown", encode(1, 3, 5, 1092)),
               withProperty("_locketMonstersFought", "1,3,5"));
       try (cleanups) {
         LocketManager.reset();
 
-        assertThat(LocketManager.getMonsters(), contains(knownMonsters().toArray()));
+        assertThat(LocketManager.getMonsters(), contains(1, 3, 5, 1092));
+      }
+    }
+
+    @Test
+    public void ignoresInvalidSavedMonsters() {
+      var cleanups =
+          new Cleanups(
+              withItem("combat lover's locket"),
+              withProperty("locketMonstersKnown", "5,1092"),
+              withProperty("_locketMonstersFought", "1,3,5"));
+      try (cleanups) {
+        LocketManager.reset();
+
+        assertThat(LocketManager.getMonsters(), empty());
       }
     }
   }

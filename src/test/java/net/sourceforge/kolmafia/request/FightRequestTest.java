@@ -604,21 +604,19 @@ public class FightRequestTest {
 
     @Test
     public void rememberNewMonsterForLocket() {
-      var APATHETIC_LIZARDMAN = 5;
       var SLOPPY_SECONDS_SUNDAE = 1568;
       var cleanups =
           new Cleanups(
               withNextMonster("Sloppy Seconds Sundae"),
               withFight(0),
-              withProperty("locketMonstersKnown", APATHETIC_LIZARDMAN));
+              withProperty("locketMonstersKnown", ""));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
 
         parseCombatData("request/test_fight_monster_added_to_locket.html");
 
         assertTrue(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
-        assertThat(
-            "locketMonstersKnown", isSetTo(APATHETIC_LIZARDMAN + "," + SLOPPY_SECONDS_SUNDAE));
+        assertThat(LocketManager.getSavedMonsters(), equalTo(Set.of(SLOPPY_SECONDS_SUNDAE)));
       }
     }
 
@@ -636,7 +634,7 @@ public class FightRequestTest {
         parseCombatData("request/test_fight_monster_already_in_locket.html");
 
         assertTrue(LocketManager.remembersMonster(KNOB_GOBLIN_BBQ_TEAM));
-        assertThat("locketMonstersKnown", isSetTo(KNOB_GOBLIN_BBQ_TEAM));
+        assertThat(LocketManager.getSavedMonsters(), equalTo(Set.of(KNOB_GOBLIN_BBQ_TEAM)));
       }
     }
 

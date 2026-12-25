@@ -2,6 +2,8 @@ package net.sourceforge.kolmafia.session;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
+import java.util.BitSet;
 import java.util.Collections;
 import java.util.Set;
 import java.util.TreeSet;
@@ -41,20 +43,24 @@ public class LocketManager {
   }
 
   private static void setSavedMonsters(final Set<Integer> monsters) {
+    var bits = new BitSet();
+    monsters.stream().filter(id -> id > 0).forEach(bits::set);
     Preferences.setString(
         "locketMonstersKnown",
-        monsters.stream().map(Object::toString).collect(Collectors.joining(",")));
+        Base64.getUrlEncoder().withoutPadding().encodeToString(bits.toByteArray()));
   }
 
-  private static Set<Integer> getSavedMonsters() {
-    return Arrays.stream(Preferences.getString("locketMonstersKnown").split(","))
-        .filter(StringUtilities::isNumeric)
-        .map(Integer::parseInt)
-        .collect(Collectors.toCollection(TreeSet::new));
+  public static Set<Integer> getSavedMonsters() {
+    try {
+      var bytes = Base64.getUrlDecoder().decode(Preferences.getString("locketMonstersKnown"));
+      return BitSet.valueOf(bytes).stream().boxed().collect(Collectors.toUnmodifiableSet());
+    } catch (IllegalArgumentException _) {
+      return Set.of();
+    }
   }
 
   private static void addKnownMonster(final int monsterId) {
-    Set<Integer> savedMonsters = getSavedMonsters();
+    Set<Integer> savedMonsters = new TreeSet<>(getSavedMonsters());
     savedMonsters.add(monsterId);
     setSavedMonsters(savedMonsters);
   }
