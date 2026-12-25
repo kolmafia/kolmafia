@@ -3,13 +3,18 @@ name: Build
 on:
   push:
     branches: [main]
+  pull_request:
+    paths:
+      - build.gradle.kts
+      - .github/build/**
+      - .github/workflows/build.yml
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: build-and-tag-release
+  group: build-and-tag-release-${{ github.ref }}
 
 jobs:
   bin:
@@ -181,6 +186,7 @@ jobs:
       ${{
         !cancelled() &&
         github.repository == 'kolmafia/kolmafia' &&
+        github.ref == 'refs/heads/main' &&
         (needs.bin.outputs.any_artifact == 'true' || needs.jar.outputs.artifact == 'true')
       }}
     name: Publish Artifacts
