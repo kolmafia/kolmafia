@@ -336,8 +336,7 @@ public abstract class Function extends Symbol {
       if (interpreter != null) {
         paramVarRef.setValue(interpreter, value);
       }
-      bound[paramCount] = value;
-      paramCount++;
+      bound[paramCount++] = value;
     }
 
     return bound;
