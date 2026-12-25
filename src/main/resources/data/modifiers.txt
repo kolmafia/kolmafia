@@ -1541,6 +1541,8 @@ Item	giant spider leg	Spooky Damage: +10, Critical Hit Percent: +10
 Item	giant turkey leg	Weapon Damage Percent: +50, Combat Rate: +5
 # gift-a-pult: Allows hurling of Gift Items
 Item	gift-a-pult	Last Available: "2010-12", Enchantment Count: 1
+# gift-wrapping scissors: +100% Damage vs. Demons
+Item	gift-wrapping scissors	Last Available: "2026-12"
 Item	gilded trumpet	Maximum HP / MP: +5, Moxie Experience: +3, Single Equip, Last Available: "2020-12"
 Item	gingerbread gavel	Critical Hit Percent: +5, Weapon Damage Percent: +25, Last Available: "2016-12"
 Item	gingerbread pistol	Ranged Damage Percent: +25, Sleaze Damage: +10, Last Available: "2016-12"
@@ -4034,8 +4036,9 @@ Item	tiny plastic Crimborgatron	Sleaze Resistance: +2, Last Available: "2015-12"
 Item	tiny plastic Crimbot	Monster Level: +1, Last Available: "2014-12"
 Item	tiny plastic Crimboween pentagram	MP Regen Min: 1, MP Regen Max: 2, Single Equip, Last Available: "2006-12"
 Item	tiny plastic cubist bull	Monster Level: +1
-Item	tiny plastic Damned Soul	Damage Reduction: 3, Last Available: "2026-12"
-Item	tiny plastic Demon Torturer	Damage Reduction: 3, Last Available: "2026-12"
+Item	tiny plastic Damned Soul	Cold Damage: +5, Last Available: "2026-12"
+Item	tiny plastic Demon Torturer	Hot Spell Damage: +5, Last Available: "2026-12"
+Item	tiny plastic demonic Abuela	All Attributes: +3, Last Available: "2026-12"
 Item	tiny plastic demoninja	Monster Level: +1
 Item	tiny plastic dining car	Food Drop: +10, Last Available: "2022-12"
 Item	tiny plastic disco bandit	Moxie: +2, Muscle: +1
@@ -4077,9 +4080,11 @@ Item	tiny plastic goth giant	Monster Level: +1
 Item	tiny plastic grue	Familiar Weight: +1
 Item	tiny plastic handsome mariachi	Monster Level: +1
 Item	tiny plastic Hank North, Photojournalist	Monster Level: +1, Last Available: "2012-12"
+Item	tiny plastic Helletite chrysalis	Damage Reduction: 5, Last Available: "2026-12"
 Item	tiny plastic Hellion	Monster Level: +1
 Item	tiny plastic hermit	Meat Drop: +6
 Item	tiny plastic hobo elf	Meat Drop: +4, Last Available: "2010-12"
+Item	tiny plastic Hole to Hell	Spooky Damage: +5, Last Available: "2026-12"
 Item	tiny plastic howling balloon monkey	Familiar Weight: +1
 Item	tiny plastic hypodermic bugbear	Monster Level: +1, Last Available: "2012-12"
 Item	tiny plastic Iiti Kitty	Monster Level: +1
@@ -13215,6 +13220,7 @@ Item	cute meteoroid	Last Available: "2017-08"
 Item	CyberRealm keycode	Free Pull, Last Available: "2025-12"
 Item	Cycloney	Last Available: "2018-03"
 Item	cylindrical mold	Last Available: "2014-12"
+Item	d3-99	Last Available: "2026-12"
 # d4: Weakens enemies by 10-40%
 Item	d4	Last Available: "2011-09"
 # d6: Stuns your opponent for 1-6 rounds

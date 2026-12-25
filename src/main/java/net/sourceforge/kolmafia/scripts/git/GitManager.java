@@ -251,6 +251,44 @@ public class GitManager extends ScriptManager {
     return true;
   }
 
+  /** Fetch all installed projects. */
+  public static void fetchAll() {
+    for (var project : allFolders()) {
+      fetch(project);
+    }
+  }
+
+  /**
+   * Given a project substring, fetch the latest version from the remote, without updating the
+   * version in git/ or any existing permissible files.
+   */
+  public static boolean fetch(String project) {
+    var folderOpt = getRequiredProject(project);
+    if (folderOpt.isEmpty()) {
+      KoLmafia.updateDisplay(MafiaState.ERROR, "Cannot find unique match for " + project);
+      return false;
+    }
+    var folder = folderOpt.get();
+    Path projectPath = KoLConstants.GIT_LOCATION.toPath().resolve(folder);
+    Git git;
+    try {
+      git = Git.open(projectPath.toFile());
+    } catch (IOException e) {
+      KoLmafia.updateDisplay(MafiaState.ERROR, "Failed to open project " + folder + ": " + e);
+      return false;
+    }
+    try (git) {
+      RequestLogger.printLine("Fetching project " + folder);
+      try {
+        git.fetch().setProgressMonitor(new MafiaProgressMonitor()).call();
+      } catch (GitAPIException e) {
+        KoLmafia.updateDisplay(MafiaState.ERROR, "Failed to fetch project " + folder + ": " + e);
+        return false;
+      }
+    }
+    return true;
+  }
+
   private static boolean rebase(String folder, Git git) throws GitAPIException {
     var result = git.pull().setProgressMonitor(new MafiaProgressMonitor()).setRebase(true).call();
     var success = result.getRebaseResult().getStatus().isSuccessful();
@@ -669,7 +707,7 @@ public class GitManager extends ScriptManager {
     return true;
   }
 
-  /** Return whether project is up-to-date with remote */
+  /** Return whether project is up-to-date with remote as of the last fetch */
   public static boolean isUpToDate(String project) {
     var projectPath = KoLConstants.GIT_LOCATION.toPath().resolve(project);
     Git git;

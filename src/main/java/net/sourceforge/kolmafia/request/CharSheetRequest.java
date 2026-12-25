@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.AscensionPath.Path;
 import net.sourceforge.kolmafia.KoLCharacter;
@@ -310,6 +311,8 @@ public class CharSheetRequest extends GenericRequest {
       UseSkillRequest skill = UseSkillRequest.getUnmodifiedInstance(SkillPool.SEEK_OUT_A_BIRD);
       newSkillSet.add(skill);
     }
+
+    parseNameEffects(doc);
 
     // Set the skills that we saw
     KoLCharacter.setAvailableSkills(newSkillSet);
@@ -653,6 +656,24 @@ public class CharSheetRequest extends GenericRequest {
   static List<ParsedSkillInfo> parseSkills(final String responseText) {
     Document doc = Jsoup.parse(responseText);
     return parseSkills(doc);
+  }
+
+  private static void parseNameEffects(final Document doc) {
+    var picker = doc.getElementById("ncgipick");
+    if (picker == null) {
+      return;
+    }
+
+    var unlocked =
+        picker.select("input[name=whichcgi]").stream()
+            .map(input -> StringUtilities.parseInt(input.attr("value")))
+            .collect(Collectors.toSet());
+
+    Preferences.setBoolean("proclamationHot", unlocked.contains(1));
+    Preferences.setBoolean("proclamationCold", unlocked.contains(2));
+    Preferences.setBoolean("proclamationStench", unlocked.contains(3));
+    Preferences.setBoolean("proclamationSpooky", unlocked.contains(4));
+    Preferences.setBoolean("proclamationSleaze", unlocked.contains(5));
   }
 
   // The following method is additionally used in TestCommand

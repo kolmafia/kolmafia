@@ -1,11 +1,14 @@
 package net.sourceforge.kolmafia.request;
 
 import static internal.helpers.Networking.html;
+import static internal.helpers.Player.withProperty;
+import static internal.matchers.Preference.isSetTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 
+import internal.helpers.Cleanups;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -413,5 +416,34 @@ public class CharSheetRequestTest {
     CharSheetRequest.parseStatus(html);
 
     assertThat(KoLCharacter.getRestricted(), is(true));
+  }
+
+  @Nested
+  class NameEffects {
+    @Test
+    public void setsProclamationsFromNameEffectPicker() {
+      var cleanups = new Cleanups(withProperty("proclamationSleaze", true));
+
+      try (cleanups) {
+        CharSheetRequest.parseStatus(html("request/test_charsheet_name_effects.html"));
+
+        assertThat("proclamationHot", isSetTo(true));
+        assertThat("proclamationCold", isSetTo(true));
+        assertThat("proclamationStench", isSetTo(true));
+        assertThat("proclamationSpooky", isSetTo(true));
+        assertThat("proclamationSleaze", isSetTo(false));
+      }
+    }
+
+    @Test
+    public void leavesProclamationsAloneWithoutNameEffectPicker() {
+      var cleanups = new Cleanups(withProperty("proclamationHot", true));
+
+      try (cleanups) {
+        CharSheetRequest.parseStatus(html("request/test_charsheet_normal.html"));
+
+        assertThat("proclamationHot", isSetTo(true));
+      }
+    }
   }
 }

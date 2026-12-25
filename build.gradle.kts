@@ -199,7 +199,7 @@ tasks.jar {
       "Enable-Native-Access" to "ALL-UNNAMED",
       "Build-Revision" to
         object {
-          override fun toString(): String = project.version.toString()
+          override fun toString(): String = lastRevision()
         },
       "Build-Branch" to versioning.info.branchId,
       "Build-Build" to versioning.info.build,
@@ -275,9 +275,7 @@ tasks.register("getRevision") {
     val revision = revisionProvider.get().trim()
     logger.info("Commit: {} Revision: {}", commit, revision)
     file("build/revision.txt").writeText(revision)
-    // Update the version to the new revision
-    project.version = revision
-    val revString = if (isDirty()) "${project.version}-M" else project.version.toString()
+    val revString = if (isDirty()) "$revision-M" else revision
     println("\nRevision: $revString")
   }
 }
@@ -456,4 +454,7 @@ fun lastRevision(): String {
 }
 
 // Set version from last build/revision.txt if up-to-date
-version = lastRevision()
+version =
+  object {
+    override fun toString(): String = lastRevision()
+  }
