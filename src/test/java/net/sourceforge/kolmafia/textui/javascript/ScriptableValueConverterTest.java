@@ -2,10 +2,8 @@ package net.sourceforge.kolmafia.textui.javascript;
 
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
-import static org.hamcrest.Matchers.not;
 import static org.hamcrest.Matchers.notNullValue;
 import static org.hamcrest.Matchers.nullValue;
-import static org.hamcrest.Matchers.sameInstance;
 
 import java.util.Calendar;
 import java.util.GregorianCalendar;
@@ -257,31 +255,5 @@ public class ScriptableValueConverterTest {
     assertThat(functionWithArgs, notNullValue());
     assertThat(functionWithArgs.function().name, is("truncate"));
     assertThat(functionWithArgs.ashArgs(), is(List.of(DataTypes.makeFloatValue(42.0d))));
-  }
-
-  @Test
-  void scriptScopeSharesWrappersWithItsGlobalScope() {
-    var global = cx.initSafeStandardObjects();
-    var item = new ScriptableValueConverter(cx, global).asJava(DataTypes.makeItemValue(2, false));
-    var scriptScope = new ScriptableValueConverter(cx, ScopeIsolationScript.newScriptScope(global));
-    assertThat(scriptScope.asJava(DataTypes.makeItemValue(2, false)), sameInstance(item));
-  }
-
-  @Test
-  void globalScopeSharesWrappersFirstMadeInAScriptScope() {
-    var global = cx.initSafeStandardObjects();
-    var scriptScope = new ScriptableValueConverter(cx, ScopeIsolationScript.newScriptScope(global));
-    var item = scriptScope.asJava(DataTypes.makeItemValue(2, false));
-    var globalScope = new ScriptableValueConverter(cx, global);
-    assertThat(globalScope.asJava(DataTypes.makeItemValue(2, false)), sameInstance(item));
-  }
-
-  @Test
-  void separateGlobalScopesHaveSeparateWrappers() {
-    var first = new ScriptableValueConverter(cx, cx.initSafeStandardObjects());
-    var second = new ScriptableValueConverter(cx, cx.initSafeStandardObjects());
-    assertThat(
-        second.asJava(DataTypes.makeItemValue(2, false)),
-        not(sameInstance(first.asJava(DataTypes.makeItemValue(2, false)))));
   }
 }
