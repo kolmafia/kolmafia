@@ -2574,6 +2574,16 @@ public class FightRequestTest {
         assertThat("_circadianRhythmsAdventures", isSetTo(4));
       }
     }
+
+    @Test
+    void canDetectPartialEffectLoss() {
+      try (var cleanups = withFight()) {
+        parseCombatData("request/test_fight_recall_circadian_adv.html", "fight.php?action=attack");
+
+        var effect = EffectPool.get(EffectPool.RECALLING_CIRCADIAN_RHYTHMS);
+        assertThat(effect.getCount(KoLConstants.recentEffects), is(-4));
+      }
+    }
   }
 
   @Nested

@@ -6929,6 +6929,9 @@ public class FightRequest extends GenericRequest {
 
         Matcher d = DURATION_PATTERN.matcher(str);
         int duration = d.find() ? StringUtilities.parseInt(d.group(1)) : 1;
+        if (acquisition.startsWith("You lose some of an effect")) {
+          duration = -duration;
+        }
         AdventureResult result = EffectPool.get(effectId, duration);
 
         ResultProcessor.processEffect(true, acquisition, result, null);
