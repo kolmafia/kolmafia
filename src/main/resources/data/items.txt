@@ -12558,7 +12558,7 @@
 12529	demonhorn cap	801871174	1hornhat.gif	hat	t	0
 12530
 12531
-12532
+12532 demon cuticle 343577097 cuticle.gif none 0
 12533	gift-wrapping scissors	363859568	giftscissors.gif	weapon	t	0	pairs of gift-wrapping scissors
 12534	double-ended trumpet	552164460	2horn.gif	weapon	t	0
 12535	d3-99	940613465	d3-99.gif	usable, combat	t	0
