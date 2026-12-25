@@ -13,15 +13,25 @@ concurrency:
 
 jobs:
   bin:
+    needs: [jar]
     if: github.repository == 'kolmafia/kolmafia'
     name: Build Binaries
     outputs:
       any_artifact: ${{ steps.upload.outcome == 'success' && 'true' || '' }}
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+    env:
+      LIBDMG_HFSPLUS_REF: fa1f1561cad074f5bd75811d3914a4d6191679e1
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, ubuntu-latest, windows-latest]
+        target: [linux, macos, windows]
+        runner: [ubuntu-latest]
+        include:
+          # jpackage builds the deb for the architecture of its host.
+          - target: linux
+            runner: ubuntu-26.04-arm
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -29,24 +39,105 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Java 25
+        id: setup-java
         uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "25"
           cache: "gradle"
 
+      - name: Download jar
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Cache jmods
+        if: matrix.target != 'linux'
+        uses: actions/cache@v6
+        with:
+          path: build/jmods/${{ matrix.target }}
+          key: jmods-${{ matrix.target }}-${{ steps.setup-java.outputs.version }}
+
+      - name: Setup Node
+        if: matrix.target == 'windows'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
       - name: Build
+        id: build
         env:
           ORG_GRADLE_PROJECT_commit: ${{ github.sha }}
         run: |
           ./gradlew --no-daemon getRevision
-          ./gradlew --no-daemon jpackage
+          ./gradlew --no-daemon ${{ matrix.target == 'linux' && 'jpackage' || format('{0}AppImage', matrix.target) }} -x shadowJar
+          echo "image-os=$ImageOS" >> "$GITHUB_OUTPUT"
+
+      - name: Sign app
+        if: matrix.target == 'macos'
+        uses: indygreg/apple-code-sign-action@v1
+        with:
+          input_path: ${{ steps.build.outputs.app }}
+
+      - name: Install HFS+ tools
+        if: matrix.target == 'macos'
+        uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: hfsprogs
+          version: 1.0
+
+      - name: Cache libdmg-hfsplus
+        id: libdmg-hfsplus
+        if: matrix.target == 'macos'
+        uses: actions/cache@v6
+        with:
+          path: build/libdmg-hfsplus/bin
+          key: libdmg-hfsplus-${{ steps.build.outputs.image-os }}-${{ runner.arch }}-${{ env.LIBDMG_HFSPLUS_REF }}
+
+      - name: Install libdmg-hfsplus build dependencies
+        if: matrix.target == 'macos' && steps.libdmg-hfsplus.outputs.cache-hit != 'true'
+        uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: libbz2-dev liblzma-dev libssl-dev zlib1g-dev
+          version: 1.0
+
+      - name: Checkout libdmg-hfsplus
+        if: matrix.target == 'macos' && steps.libdmg-hfsplus.outputs.cache-hit != 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: mozilla/libdmg-hfsplus
+          ref: ${{ env.LIBDMG_HFSPLUS_REF }}
+          path: build/libdmg-hfsplus/src
+
+      - name: Build libdmg-hfsplus
+        if: matrix.target == 'macos' && steps.libdmg-hfsplus.outputs.cache-hit != 'true'
+        run: |
+          cmake -S build/libdmg-hfsplus/src -B build/libdmg-hfsplus/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build build/libdmg-hfsplus/build --target dmg-bin hfsplus
+          mkdir -p build/libdmg-hfsplus/bin
+          cp build/libdmg-hfsplus/build/dmg/dmg build/libdmg-hfsplus/build/hfs/hfsplus build/libdmg-hfsplus/bin/
+
+      - name: Build DMG
+        if: matrix.target == 'macos'
+        run: PATH="$PWD/build/libdmg-hfsplus/bin:$PATH" ./gradlew --no-daemon macosDmg
+
+      - name: Install NSIS
+        if: matrix.target == 'windows'
+        uses: awalsh128/cache-apt-pkgs-action@latest
+        with:
+          packages: nsis
+          version: 1.0
+
+      - name: Build installer
+        if: matrix.target == 'windows'
+        run: ./gradlew --no-daemon windowsInstaller
 
       - name: Upload binaries
         id: upload
         uses: actions/upload-artifact@v7
         with:
-          name: releases-${{ matrix.os }}
+          name: releases-${{ matrix.target }}-${{ runner.arch }}
           path: |
             build/releases/*.deb
             build/releases/*.exe
@@ -101,10 +192,11 @@ jobs:
           fetch-depth: 0
 
       - name: Retrieve version and tag
+        id: version
         run: |
-          KOLMAFIA_VERSION=$(git rev-list --count $GITHUB_SHA)
+          KOLMAFIA_VERSION=$(git rev-list --count "$GITHUB_SHA")
           git tag "r$KOLMAFIA_VERSION"
-          echo "KOLMAFIA_VERSION=$KOLMAFIA_VERSION" >> $GITHUB_ENV
+          echo "number=$KOLMAFIA_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Download binaries
         uses: actions/download-artifact@v8
@@ -114,11 +206,12 @@ jobs:
         with:
           files: |
             dist/*.jar
-            releases-ubuntu-latest/*.deb
-            releases-macos-latest/*.dmg
-          tag_name: r${{ env.KOLMAFIA_VERSION }}
+            releases-linux-*/*.deb
+            releases-macos-*/*.dmg
+            releases-windows-*/*.exe
+          tag_name: r${{ steps.version.outputs.number }}
           target_commitish: ${{ github.sha }}
-          name: ${{ env.KOLMAFIA_VERSION }}
+          name: ${{ steps.version.outputs.number }}
           generate_release_notes: true
           fail_on_unmatched_files: false
         env:
