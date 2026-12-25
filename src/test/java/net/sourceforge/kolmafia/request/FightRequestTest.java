@@ -2577,7 +2577,7 @@ public class FightRequestTest {
 
     @Test
     void canDetectPartialEffectLoss() {
-      try (var cleanups = withFight()) {
+      try (var _ = withFight()) {
         parseCombatData("request/test_fight_recall_circadian_adv.html", "fight.php?action=attack");
 
         var effect = EffectPool.get(EffectPool.RECALLING_CIRCADIAN_RHYTHMS);
@@ -4986,7 +4986,7 @@ public class FightRequestTest {
 
     @Test
     void canTrackSkillAvailability() {
-      try (var cleanups = withFight()) {
+      try (var _ = withFight()) {
         FightRequest.parseAvailableCombatSkills(html("request/test_fight_wrath_available.html"));
         assertThat(KoLCharacter.hasCombatSkill(SkillPool.WRATH_ENTHUSIAST), is(true));
 
@@ -4997,7 +4997,7 @@ public class FightRequestTest {
 
     @Test
     void doesNotCountCastsAgainstImmuneMonsters() {
-      try (var cleanups = new Cleanups(withFight(), withNextMonster("Witchess Ox"))) {
+      try (var _ = new Cleanups(withFight(), withNextMonster("Witchess Ox"))) {
         var casts = SkillDatabase.getCasts(SkillPool.WRATH_ENTHUSIAST);
         FightRequest.registerRequest(true, CAST);
         FightRequest.processResults(
