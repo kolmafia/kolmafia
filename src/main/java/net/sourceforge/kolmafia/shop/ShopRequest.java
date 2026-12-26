@@ -14,7 +14,6 @@ import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.request.GenericRequest;
 import net.sourceforge.kolmafia.request.NPCPurchaseRequest;
 import net.sourceforge.kolmafia.request.coinmaster.CoinMasterRequest;
-import net.sourceforge.kolmafia.request.concoction.shop.StillRequest;
 import net.sourceforge.kolmafia.session.ResultProcessor;
 import net.sourceforge.kolmafia.shop.ShopDatabase.SHOP;
 import net.sourceforge.kolmafia.shop.ShopRowDatabase.ShopRowData;
@@ -191,15 +190,6 @@ public class ShopRequest extends GenericRequest {
 
     // At least one shop allows you to "multi-make" but always makes one.
     int quantity = ShopRequest.parseQuantity(urlString);
-
-    // Certain shops want to handle Preferences and Quests.  Give them a
-    // chance to do so and finish removing ingredients when they return.
-    switch (shopId) {
-      case "still" -> {
-        StillRequest.parseResponse(urlString, responseText);
-        break;
-      }
-    }
 
     if (shopRow == null) {
       // This was just a visit

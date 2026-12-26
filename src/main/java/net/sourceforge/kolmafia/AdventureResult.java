@@ -62,7 +62,6 @@ public class AdventureResult implements Comparable<AdventureResult>, Cloneable {
   public static final String PIRATE_INSULT = "pirate insult";
   public static final String PULL = "Pull";
   public static final String PVP = "PvP";
-  public static final String STILL = "Still";
   public static final String TOME = "Tome Summon";
 
   // Meat, HP, and MP need their "count" field to be a long, not an int
@@ -172,7 +171,6 @@ public class AdventureResult implements Comparable<AdventureResult>, Cloneable {
         || name.equals(AdventureResult.FACTOID)
         || name.equals(AdventureResult.LEPRECONDO)
         || name.equals(AdventureResult.PULL)
-        || name.equals(AdventureResult.STILL)
         || name.equals(AdventureResult.TOME)
         || name.equals(AdventureResult.EXTRUDE)
         || name.equals(AdventureResult.FREE_CRAFT)) {
@@ -744,10 +742,6 @@ public class AdventureResult implements Comparable<AdventureResult>, Cloneable {
 
     if (this.name.equals(AdventureResult.PULL)) {
       return " Budgeted Pulls: " + KoLConstants.COMMA_FORMAT.format(this.count);
-    }
-
-    if (this.name.equals(AdventureResult.STILL)) {
-      return " Still Usages: " + KoLConstants.COMMA_FORMAT.format(this.count);
     }
 
     if (this.name.equals(AdventureResult.TOME)) {
