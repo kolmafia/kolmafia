@@ -1804,7 +1804,7 @@ public class SkillDatabase {
 
   public static boolean summonsMonster(int skillId) {
     return switch (skillId) {
-      case SkillPool.RAIN_MAN, SkillPool.EVOKE_ELDRITCH_HORROR -> true;
+      case SkillPool.RAIN_MAN, SkillPool.EVOKE_ELDRITCH_HORROR, SkillPool.LUST_ENTHUSIAST -> true;
       default -> false;
     };
   }

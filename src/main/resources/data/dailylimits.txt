@@ -141,6 +141,7 @@ Cast	Lightning Rod	_lightningRodCast
 Cast	Lock Picking	lockPicked
 Cast	Long Con	_longConUsed	5
 Cast	Lunch Break	_lunchBreak
+Cast	Lust Enthusiast	_lustEnthusiastUsed
 Cast	Macrometeorite	_macrometeoriteUses	10
 Cast	Managerial Manipulation	_managerialManipulationUsed
 Cast	Map the Monsters	_monstersMapped	3

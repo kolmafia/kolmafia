@@ -2265,6 +2265,8 @@ public class FightRequest extends GenericRequest {
       if (EncounterManager.isBodyguardEncounter(responseText)) {
         EncounterManager.ignoreSpecialMonsters();
         Preferences.setString("bodyguardChatMonster", "");
+      } else if (EncounterManager.isLustEnthusiastEncounter(responseText)) {
+        EncounterManager.ignoreSpecialMonsters();
       } else if (EncounterManager.isDigitizedEncounter(responseText, true)) {
         EncounterManager.ignoreSpecialMonsters();
         Preferences.increment("_sourceTerminalDigitizeMonsterCount");
@@ -6929,6 +6931,9 @@ public class FightRequest extends GenericRequest {
 
         Matcher d = DURATION_PATTERN.matcher(str);
         int duration = d.find() ? StringUtilities.parseInt(d.group(1)) : 1;
+        if (acquisition.startsWith("You lose some of an effect")) {
+          duration = -duration;
+        }
         AdventureResult result = EffectPool.get(effectId, duration);
 
         ResultProcessor.processEffect(true, acquisition, result, null);
@@ -9957,6 +9962,10 @@ public class FightRequest extends GenericRequest {
     }
 
     int skillId = StringUtilities.parseInt(FightRequest.nextAction.substring(5));
+    if (skillId == SkillPool.WRATH_ENTHUSIAST && responseText.contains("too full of wrath")) {
+      return;
+    }
+
     long mpCost = SkillDatabase.getMPConsumptionById(skillId);
 
     if (mpCost > 0) {
