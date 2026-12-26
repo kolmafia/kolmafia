@@ -199,4 +199,23 @@ class JavascriptMapKeyTest {
         readMap(MIXED_KEYS, "[Object.keys({...h}), Object.keys(Object.assign({}, h))].join(\" \")"),
         is("9,10,02,a 9,10,02,a"));
   }
+
+  @Test
+  void deletingKeysWhileIteratingSkipsUnvisitedKeys() throws IOException {
+    assertThat(
+        readMap(
+            MIXED_KEYS,
+            """
+            const seen = [];
+            for (let entry of h) {
+              seen.push(entry[0]);
+              if (entry[0] === "02") {
+                delete h["02"];
+                delete h["9"];
+              }
+            }
+            seen.join(",")
+            """),
+        is("02,10,a"));
+  }
 }

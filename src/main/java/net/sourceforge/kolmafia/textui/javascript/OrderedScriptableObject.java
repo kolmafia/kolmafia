@@ -2,6 +2,7 @@ package net.sourceforge.kolmafia.textui.javascript;
 
 import java.util.Iterator;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import org.mozilla.javascript.BaseFunction;
 import org.mozilla.javascript.Context;
@@ -81,7 +82,7 @@ class OrderedScriptableObject extends NativeObject {
 
     EntryIterator(Context cx, Scriptable scope, OrderedScriptableObject owner) {
       this.owner = owner;
-      this.keys = owner.orderedKeys.iterator();
+      this.keys = List.copyOf(owner.orderedKeys).iterator();
       this.setParentScope(scope);
       this.setPrototype(ScriptableObject.getClassPrototype(scope, "Object"));
       this.defineProperty(
@@ -89,10 +90,10 @@ class OrderedScriptableObject extends NativeObject {
           new BaseFunction(scope, ScriptableObject.getClassPrototype(scope, "Function")) {
             @Override
             public Object call(Context cx, Scriptable scope, Scriptable thisObj, Object[] args) {
-              if (!EntryIterator.this.keys.hasNext()) {
+              String key = EntryIterator.this.nextKey();
+              if (key == null) {
                 return result(cx, scope, Undefined.instance, Boolean.TRUE);
               }
-              String key = EntryIterator.this.keys.next();
               Object value = ScriptRuntime.getObjectElem(EntryIterator.this.owner, key, cx);
               Object pair = cx.newArray(scope, new Object[] {key, value});
               return result(cx, scope, pair, Boolean.FALSE);
@@ -108,6 +109,16 @@ class OrderedScriptableObject extends NativeObject {
             }
           },
           DONTENUM | READONLY);
+    }
+
+    private String nextKey() {
+      while (this.keys.hasNext()) {
+        var key = this.keys.next();
+        if (this.owner.orderedKeys.contains(key)) {
+          return key;
+        }
+      }
+      return null;
     }
 
     private static Scriptable result(Context cx, Scriptable scope, Object value, boolean done) {
