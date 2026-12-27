@@ -883,6 +883,7 @@ public class UneffectRequest extends GenericRequest {
       for (var it : REMEDIES) {
         if (InventoryManager.getCount(it) > 0) {
           ResultProcessor.processResult(ItemPool.get(it, -1));
+          break;
         }
       }
     }
