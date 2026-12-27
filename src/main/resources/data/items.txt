@@ -12548,7 +12548,7 @@
 12519	Lilith's pudding	947080107	lilithpudding.gif	food, perishable	t	0
 12520	encoded tattoo	762701853	qrtat.gif	usable	t	0
 12521	infernal jigsaw puzzle piece	607258812	hotpuzz.gif	multiple	t	0
-12522
+12522	infernal shaker	698279481	puzzshaker.gif	usable		0
 12523	scepter of Hell	593560724	hellscepter.gif	offhand	t	0	scepters of Hell
 12524	single pomegranate seed	540239745	pomseed.gif	food, perishable	t	0	pomegranate seeds
 12525	shot of pomegranate schnapps	536172598	pomshot.gif	drink, perishable	t	0	shots of pomegranate schnapps
