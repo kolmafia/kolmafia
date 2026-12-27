@@ -923,7 +923,7 @@ public abstract class UseLinkDecorator {
 
           // Soft green echo eyedrop antidote gets an uneffect link
 
-          case ItemPool.REMEDY, ItemPool.ANCIENT_CURE_ALL -> {
+          case ItemPool.REMEDY, ItemPool.ANCIENT_CURE_ALL, ItemPool.ICE_COLD_BATH_BOMB -> {
             return new UseLink(itemId, 1, "use", "uneffect.php");
           }
 
