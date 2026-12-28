@@ -6484,6 +6484,7 @@ Effect	Energized	Initiative: +100
 Effect	Engorged Weapon	Weapon Damage: +10
 Effect	Enhanced Archaeologist	Mysticality: +20, Muscle: -5, Moxie: -5
 # Enhanced Interrogation: Boosts psychological attack and defense in Bastille Battalion.
+Effect	Enigmaphobia	Spooky Damage: +50, Spooky Spell Damage: +50, Cold Resistance: +10, Sleaze Resistance: +10, Initiative: +50
 Effect	Ennerderated	Avatar: "Kleptobrainiac"
 Effect	Enraged	Muscle Percent: +10
 Effect	Entauntauned	Cold Resistance: [pref(entauntaunedColdRes)]
@@ -7040,6 +7041,7 @@ Effect	Industrially Lubricated	Initiative: +150
 Effect	Inebriate Pride	Experience: [min(4,ceil(D/5))]
 # Infected with Chronerism: Find Chroners more often after a fight
 Effect	Infernal Thirst	Booze Drop: +200
+Effect	Infernally Yours	Muscle: +66, Mysticality: +66, Moxie: +66, Maximum HP: +66, Maximum MP: +66, Muscle Percent: +66, Mysticality Percent: +66, Moxie Percent: +66, Maximum HP Percent: +66, Maximum MP Percent: +66
 # Infinite Loop
 Effect	Inflamed With Shadows	Cold Resistance: +3, Spooky Resistance: +3
 Effect	Influence of Sphere	Pool Skill: +5
@@ -13996,6 +13998,7 @@ Item	infernal chisel	Last Available: "2026-12"
 Item	infernal jigsaw puzzle piece	Last Available: "2026-12"
 # infernal lightning rod: Restore all of your MP (in the Endless Hell Labyrinth)
 Item	infernal lightning rod	Last Available: "2026-12"
+Item	infernal shaker	Last Available: "2026-12"
 Item	infernal xylophone mallet	Last Available: "2026-12"
 # infinite BACON machine: Generate 100 BACON per day
 Item	infinite BACON machine	Last Available: "2016-05"
