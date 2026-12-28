@@ -6212,6 +6212,7 @@ Effect	Contagious Bad Luck	Mysticality Percent: -20
 Effect	Contemptible Emanations	Monster Level: +20
 # Cookie backup: automatically removes beaten up?
 Effect	Cool as Hell	Hot Resistance: +9
+Effect	Cool Puzz	Cold Damage: +50, Cold Spell Damage: +50, Stench Resistance: +10, Sleaze Resistance: +10, Familiar Experience: +5
 Effect	Cool Spirit	Cold Damage: +20, Cold Spell Damage: +20
 Effect	Cool, Catlike	Cold Damage: +40, Moxie: +30
 Effect	Corona de la Salsa	Hot Damage: +5, Cold Damage: +5, Spooky Damage: +5, Stench Damage: +5, Sleaze Damage: +5
@@ -6955,6 +6956,7 @@ Effect	Hot in Herre	Hot Damage: +20, Hot Spell Damage: +20, Spooky Resistance: +
 Effect	Hot Jellied	Muscle Experience: +3, Hot Damage: +5, Muscle Percent: +30
 Effect	Hot Joints	Moxie Percent: +50
 Effect	Hot Soupy Garbage	Stench Damage: +10, Cold Resistance: +2
+Effect	Hot Stuff	Hot Damage: +50, Hot Spell Damage: +50, Cold Resistance: +10, Spooky Resistance: +10, Familiar Weight: +5
 Effect	Hot Sweat	Hot Resistance: +7
 Effect	Hot-Headed	Hot Resistance: +3, Hot Damage: +15, Hot Spell Damage: +15
 Effect	Hotcaked	Hot Resistance: +3

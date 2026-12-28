@@ -3178,7 +3178,7 @@
 3175	Envious Spirits	envyspirits.gif	35109e706a972cac8006e482faeec370	neutral	none	cast 1 Envy Enthusiast
 3176	Winners Don't Submit Wrong Answers	sad.gif	32c58a4109834786b330ca75a9489dcf	neutral	none
 3177	Material Puzzler	float_rock.gif	08ebf886b68b073b637f79219823e314	neutral	none
-3178
-3179
+3178	Hot Stuff	fire.gif	422c2f84beda4e0fb85af4a9c9c622c5	neutral	none
+3179	Cool Puzz	snowflake.gif	ac8705b63c816f3df5bf825c3c483f42	neutral	none
 3180
 3181	Enigmaphobia	scaredeyes.gif	68baa91feea5086381cab1c0a20d61ee	neutral	none
