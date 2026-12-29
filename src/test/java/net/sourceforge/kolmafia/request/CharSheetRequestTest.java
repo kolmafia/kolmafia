@@ -14,6 +14,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.ZodiacSign;
 import net.sourceforge.kolmafia.persistence.SkillDatabase;
@@ -404,6 +405,7 @@ public class CharSheetRequestTest {
     String html = html("request/test_charsheet_zootomist.html");
     CharSheetRequest.parseStatus(html);
 
+    assertThat(KoLCharacter.getAscensionClass(), equalTo(AscensionClass.ZOOTOMIST));
     assertThat(KoLCharacter.getAdjustedMuscle(), equalTo(82));
     assertThat(KoLCharacter.getAdjustedMysticality(), equalTo(67));
     assertThat(KoLCharacter.getAdjustedMoxie(), equalTo(70));
@@ -444,6 +446,14 @@ public class CharSheetRequestTest {
 
         assertThat("proclamationHot", isSetTo(true));
       }
+    }
+
+    @Test
+    public void readsClassWithProclamation() {
+      String html = html("request/test_charsheet_proclam_no_custom.html");
+      CharSheetRequest.parseStatus(html);
+
+      assertThat(KoLCharacter.getAscensionClass(), equalTo(AscensionClass.SEAL_CLUBBER));
     }
   }
 }
