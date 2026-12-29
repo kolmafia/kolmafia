@@ -59,6 +59,25 @@ A Star Chart	ROW139	star throwing star	star chart	star (4)	line (2)
 A Star Chart	ROW141	Richard's star key	star chart	star (8)	line (7)
 A Star Chart	ROW142	star shirt	star chart	star (15)	line (15)
 
+# Item upgrades accessible with Crosby Nash's Still: Moxie class
+# characters with the Superhuman Cocktailcrafting skill and Sneaky Pete
+
+Nash Crosby's Still	ROW267	bottle of Calcutta Emerald	bottle of gin
+Nash Crosby's Still	ROW270	bottle of Definit	bottle of vodka
+Nash Crosby's Still	ROW271	bottle of Domesticated Turkey	bottle of whiskey
+Nash Crosby's Still	ROW269	bottle of Jorge Sinsonte	bottle of tequila
+Nash Crosby's Still	ROW268	bottle of Lieutenant Freeman	bottle of rum
+Nash Crosby's Still	ROW273	bottle of Ooze-O	bottle of sewage schnapps
+Nash Crosby's Still	ROW274	bottle of Pete's Sake	bottle of sake
+Nash Crosby's Still	ROW272	boxed champagne	boxed wine
+
+Nash Crosby's Still	ROW277	cocktail onion	olive
+Nash Crosby's Still	ROW276	kiwi	lemon
+Nash Crosby's Still	ROW278	kumquat	orange
+Nash Crosby's Still	ROW280	raspberry	strawberry
+Nash Crosby's Still	ROW275	tangerine	grapefruit
+Nash Crosby's Still	ROW279	tonic water	soda water
+
 # Things you can sell to get dimes
 
 Dimemaster	sell	3	beer bong

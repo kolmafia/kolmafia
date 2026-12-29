@@ -747,10 +747,6 @@ public class Concoction implements Comparable<Concoction> {
       }
     }
 
-    if (this.mixingMethod == CraftingType.STILL) {
-      ConcoctionDatabase.queuedStillsUsed += overAmount;
-    }
-
     if (this.mixingMethod == CraftingType.CLIPART) {
       ConcoctionDatabase.queuedTomesUsed += overAmount;
     }
@@ -1260,19 +1256,6 @@ public class Concoction implements Comparable<Concoction> {
 
     if (minMake > 0) {
       switch (this.mixingMethod) {
-        case STILL -> {
-          // Still uses are also considered an ingredient.
-          Concoction c = ConcoctionDatabase.stillsLimit;
-          minMake = Math.min(minMake, c.canMake(needToMake, visited, turnFreeOnly));
-          if (Concoction.debug) {
-            RequestLogger.printLine(
-                "- "
-                    + this.name
-                    + (lastMinMake == minMake ? " not limited" : " limited to " + minMake)
-                    + " by stills");
-            lastMinMake = minMake;
-          }
-        }
         case CLIPART -> {
           // Tome summons are also considered an ingredient.
           if (KoLCharacter.inGLover()) return alreadyHave;

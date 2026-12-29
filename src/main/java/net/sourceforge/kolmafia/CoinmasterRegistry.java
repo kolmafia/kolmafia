@@ -136,6 +136,7 @@ public abstract class CoinmasterRegistry {
         SpantRequest.DATA,
         SpinMasterLatheRequest.YOUR_SPINMASTER_LATHE,
         StarChartRequest.DATA,
+        StillRequest.DATA,
         SugarSheetRequest.DATA,
         SwaggerShopRequest.SWAGGER_SHOP,
         TacoDanRequest.TACO_DAN,

@@ -812,7 +812,7 @@ public abstract class ItemManagePanel<E, S extends JComponent> extends Scrollabl
                 switch (ConcoctionDatabase.getMixingMethod(itemId)) {
                   case COOK, COOK_FANCY -> FilterItemField.this.food || FilterItemField.this.other;
                   case SUSHI -> FilterItemField.this.food;
-                  case MIX, MIX_FANCY, STILL -> FilterItemField.this.booze;
+                  case MIX, MIX_FANCY -> FilterItemField.this.booze;
                   default -> FilterItemField.this.other;
                 };
           } else {
