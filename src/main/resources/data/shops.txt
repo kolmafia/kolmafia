@@ -128,7 +128,7 @@ snowgarden	Winter Gardening	COIN
 spacegate	Spacegate Fabrication Facility	COIN
 spant	Spant Bit Assembly	COIN
 starchart	A Star Chart	COIN
-still	Nash Crosby's Still	CONC	STILL
+still	Nash Crosby's Still	COIN
 sugarsheets	Sugar Sheet Folding	COIN
 thankshop	A traveling Thanksgiving salesman	COIN
 topiary	Topiary Nuggletcrafting	COIN
