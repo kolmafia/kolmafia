@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import internal.helpers.Cleanups;
 import internal.helpers.RequestLoggerOutput;
 import internal.network.FakeHttpResponse;
+import net.sourceforge.kolmafia.AdventureResult;
 import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.AscensionPath;
 import net.sourceforge.kolmafia.KoLCharacter;
@@ -386,6 +387,8 @@ class EatItemRequestTest {
 
   @Nested
   class GluttonyEnthusiast {
+    private static final AdventureResult SIZE_SIX_FOOD = ItemPool.get("wet stew");
+
     @ParameterizedTest
     @CsvSource({"0,false", "1,false", "0,true", "1,true"})
     void tracksRefundAndFullness(int startingFullness, boolean showFullnessGain) {
@@ -399,15 +402,12 @@ class EatItemRequestTest {
       try (var _ =
           new Cleanups(
               withContinuationState(),
-              withHandlingChoice(false),
-              withFight(0),
-              withLevel(13),
               withFullness(startingFullness),
-              withItem(ItemPool.FISHYSOISSE),
+              withItem(SIZE_SIX_FOOD),
               withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
               withProperty("_gluttonyEnthusiastUsed", false),
               withNextResponse(200, response))) {
-        new EatItemRequest(ItemPool.get(ItemPool.FISHYSOISSE)).run();
+        new EatItemRequest(SIZE_SIX_FOOD).run();
         assertThat("_gluttonyEnthusiastUsed", isSetTo(true));
         assertThat(KoLCharacter.getFullness(), is(startingFullness + 5));
       }
@@ -418,10 +418,10 @@ class EatItemRequestTest {
       try (var _ =
           new Cleanups(
               withFullness(10),
+              withItem(SIZE_SIX_FOOD),
               withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
-              withProperty("showGluttonyEnthusiast", true),
               withProperty("_gluttonyEnthusiastUsed", false))) {
-        assertThat(EatItemRequest.maximumUses(ItemPool.FISHYSOISSE), is(0));
+        assertThat(EatItemRequest.maximumUses(SIZE_SIX_FOOD.getItemId()), is(0));
       }
     }
 

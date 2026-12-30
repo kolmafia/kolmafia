@@ -394,11 +394,6 @@ public class OptionsFrame extends GenericFrame {
         {"sharePriceData", "Share recent Mall price data with other users"},
         {"showIgnoringStorePrices", "Show prices in stores ignoring you"},
         {},
-        {
-          "showGluttonyEnthusiast",
-          "Include the Gluttony Enthusiast refund in adv/full when available"
-        },
-        {},
         {"dontStopForCounters", "Don't stop automation when counters expire"},
         {
           "stopForFixedWanderer",

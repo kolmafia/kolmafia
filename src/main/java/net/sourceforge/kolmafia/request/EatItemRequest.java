@@ -1130,8 +1130,7 @@ public class EatItemRequest extends UseItemRequest {
     boolean gluttonyRefund = responseText.contains("your tummy is adapted to huge meals");
     if (gluttonyRefund) {
       Preferences.setBoolean("_gluttonyEnthusiastUsed", true);
-      if (Preferences.getBoolean("showGluttonyEnthusiast")
-          && Preferences.getBoolean("showGainsPerUnit")) {
+      if (Preferences.getBoolean("showGainsPerUnit")) {
         ConcoctionDatabase.getUsables().sort();
       }
     }

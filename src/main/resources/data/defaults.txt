@@ -1594,7 +1594,6 @@ user	shortOrderCookFamiliars		roa
 user	shortOrderCookLastDrop		roa
 user	showForbiddenStores	false
 user	showGainsPerUnit	false
-user	showGluttonyEnthusiast	false
 user	showIgnoringStorePrices	false
 user	showNoSummonOnly	false
 user	showTurnFreeOnly	false

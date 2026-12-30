@@ -966,7 +966,6 @@ public class ConsumablesDatabase {
   public static boolean gluttonyRefundAvailable(Consumable consumable) {
     return consumable != null
         && consumable.getFullness() >= 6
-        && Preferences.getBoolean("showGluttonyEnthusiast")
         && !Preferences.getBoolean("_gluttonyEnthusiastUsed")
         && KoLCharacter.hasSkill(SkillPool.GLUTTONY_ENTHUSIAST);
   }

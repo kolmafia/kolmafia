@@ -355,7 +355,6 @@ class ConsumablesDatabaseTest {
       try (var _ =
           new Cleanups(
               withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
-              withProperty("showGluttonyEnthusiast", true),
               withProperty("_gluttonyEnthusiastUsed", false),
               withProperty("milkOfMagnesiumActive", true))) {
         var food = ConsumablesDatabase.getConsumableByName("bowl of fishysoisse");
@@ -367,18 +366,12 @@ class ConsumablesDatabaseTest {
         assertThat(ConsumablesDatabase.gluttonyRefundAvailable(smallerFood), is(false));
         Preferences.setBoolean("_gluttonyEnthusiastUsed", true);
         assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
-        Preferences.setBoolean("_gluttonyEnthusiastUsed", false);
-        Preferences.setBoolean("showGluttonyEnthusiast", false);
-        assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
       }
     }
 
     @Test
     void doesNotAssumeTheSkill() {
-      try (var _ =
-          new Cleanups(
-              withProperty("showGluttonyEnthusiast", true),
-              withProperty("_gluttonyEnthusiastUsed", false))) {
+      try (var _ = new Cleanups(withProperty("_gluttonyEnthusiastUsed", false))) {
         var food = ConsumablesDatabase.getConsumableByName("bowl of fishysoisse");
         assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
         assertThat(ConsumablesDatabase.getAverageAdventures(food, true), is(28.0 / 6));
