@@ -3,6 +3,7 @@ package net.sourceforge.kolmafia.maximizer;
 import static internal.helpers.Maximizer.getBoosts;
 import static internal.helpers.Maximizer.maximize;
 import static internal.helpers.Maximizer.maximizeAny;
+import static internal.helpers.Maximizer.maximizeCreatable;
 import static internal.helpers.Maximizer.modFor;
 import static internal.helpers.Networking.getPostRequestBody;
 import static internal.helpers.Player.withAdjustmentsRecalculated;
@@ -10,6 +11,7 @@ import static internal.helpers.Player.withAdventuresLeft;
 import static internal.helpers.Player.withCampgroundItem;
 import static internal.helpers.Player.withClan;
 import static internal.helpers.Player.withClass;
+import static internal.helpers.Player.withConcoctionRefresh;
 import static internal.helpers.Player.withContinuationState;
 import static internal.helpers.Player.withDay;
 import static internal.helpers.Player.withEffect;
@@ -53,6 +55,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.closeTo;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
@@ -92,6 +95,7 @@ import net.sourceforge.kolmafia.modifiers.DerivedModifier;
 import net.sourceforge.kolmafia.modifiers.DoubleModifier;
 import net.sourceforge.kolmafia.modifiers.StringModifier;
 import net.sourceforge.kolmafia.objectpool.FamiliarPool;
+import net.sourceforge.kolmafia.objectpool.ConcoctionPool;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.objectpool.OutfitPool;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
@@ -5360,6 +5364,67 @@ public class MaximizerTest {
           .filter(boost -> SlotSet.ACCESSORY_SLOTS.contains(boost.getSlot()))
           .filter(boost -> boost.getItem().getItemId() == itemId)
           .count();
+    }
+  }
+
+  @Nested
+  class FreeCrafts {
+    // Chelonian Morningstar: SMITH (1 adventure) from Mace of the Tortoise + turtle chain.
+    // Equipment suggestions don't show an adventure cost, but the maximizerNoAdventures
+    // setting uses it to decide whether a craftable item can be suggested at all.
+    private static final int MORNINGSTAR = ItemPool.get("Chelonian Morningstar").getItemId();
+
+    private Cleanups canSmithMorningstar() {
+      return new Cleanups(
+          // Knoll signs make SMITH free; make sure we are not in one
+          withSign(ZodiacSign.NONE),
+          // Make sure no other source of free crafts is active
+          withProperty("homebodylCharges", 0),
+          withProperty("craftingPlansCharges", 0),
+          withProperty("maximizerNoAdventures", true),
+          withItem(ItemPool.TENDER_HAMMER),
+          withItem("Mace of the Tortoise"),
+          withItem("turtle chain"),
+          withStats(1000, 1000, 1000),
+          withAdventuresLeft(5));
+    }
+
+    private static List<String> morningstarBoosts() {
+      return getBoosts().stream()
+          .map(Boost::toString)
+          .filter(text -> text.contains("Chelonian Morningstar"))
+          .toList();
+    }
+
+    @Test
+    void noAdventuresSettingHidesItemsThatCostAnAdventure() {
+      try (var _ = new Cleanups(canSmithMorningstar(), withConcoctionRefresh())) {
+        var concoction = ConcoctionPool.get(MORNINGSTAR);
+        assertThat(concoction.getAdventuresNeeded(1, true), is(1));
+
+        maximizeCreatable("+equip Chelonian Morningstar");
+
+        assertThat(morningstarBoosts(), empty());
+      }
+    }
+
+    @Test
+    void noAdventuresSettingKeepsItemsThatFreeCraftsCover() {
+      try (var _ =
+          new Cleanups(
+              canSmithMorningstar(),
+              withItem(ItemPool.THORS_PLIERS),
+              withProperty("_thorsPliersCrafting", 0),
+              withConcoctionRefresh())) {
+        // It costs an adventure, but free crafts cover it
+        var concoction = ConcoctionPool.get(MORNINGSTAR);
+        assertThat(concoction.getAdventuresNeeded(1), is(1));
+        assertThat(concoction.getAdventuresNeeded(1, true), is(0));
+
+        maximizeCreatable("+equip Chelonian Morningstar");
+
+        assertThat(morningstarBoosts(), not(empty()));
+      }
     }
   }
 }

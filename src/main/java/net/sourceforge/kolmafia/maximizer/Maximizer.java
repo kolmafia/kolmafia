@@ -1536,7 +1536,7 @@ public class Maximizer {
               text = "make & " + text;
               cmd = "make \u00B6" + itemId + ";" + cmd;
               price = ConcoctionPool.get(item).price;
-              advCost = ConcoctionPool.get(item).getAdventuresNeeded(1);
+              advCost = ConcoctionPool.get(item).getAdventuresNeeded(1, true);
             } else if (checkedItem.npcBuyable > 0) {
               text = "buy & " + text;
               cmd = "buy 1 \u00B6" + itemId + ";" + cmd;
