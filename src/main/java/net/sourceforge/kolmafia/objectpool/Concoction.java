@@ -1366,6 +1366,15 @@ public class Concoction implements Comparable<Concoction> {
       return runningTotal;
     }
 
+    return Math.max(runningTotal - this.getFreeCraftsAvailable(), 0);
+  }
+
+  /**
+   * Returns the number of free crafts that could be used to make this concoction: general free
+   * crafts plus any that only apply to its crafting method (smithing, fancy cooking, fancy
+   * cocktailcrafting).
+   */
+  public int getFreeCraftsAvailable() {
     int freeCrafts = ConcoctionDatabase.getFreeCraftingTurns();
 
     if (this.mixingMethod == CraftingType.SMITH || this.mixingMethod == CraftingType.SSMITH) {
@@ -1377,7 +1386,7 @@ public class Concoction implements Comparable<Concoction> {
     if (this.mixingMethod == CraftingType.MIX_FANCY) {
       freeCrafts += ConcoctionDatabase.getFreeCocktailcraftingTurns();
     }
-    return Math.max(runningTotal - freeCrafts, 0);
+    return freeCrafts;
   }
 
   /**

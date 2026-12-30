@@ -57,6 +57,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.equalTo;
+import static org.hamcrest.Matchers.everyItem;
 import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.hamcrest.Matchers.hasItem;
@@ -5370,8 +5371,6 @@ public class MaximizerTest {
   @Nested
   class FreeCrafts {
     // Chelonian Morningstar: SMITH (1 adventure) from Mace of the Tortoise + turtle chain.
-    // Equipment suggestions don't show an adventure cost, but the maximizerNoAdventures
-    // setting uses it to decide whether a craftable item can be suggested at all.
     private static final int MORNINGSTAR = ItemPool.get("Chelonian Morningstar").getItemId();
 
     private Cleanups canSmithMorningstar() {
@@ -5381,12 +5380,16 @@ public class MaximizerTest {
           // Make sure no other source of free crafts is active
           withProperty("homebodylCharges", 0),
           withProperty("craftingPlansCharges", 0),
-          withProperty("maximizerNoAdventures", true),
           withItem(ItemPool.TENDER_HAMMER),
           withItem("Mace of the Tortoise"),
           withItem("turtle chain"),
           withStats(1000, 1000, 1000),
           withAdventuresLeft(5));
+    }
+
+    private Cleanups withThorsPliers() {
+      // 10 free smiths
+      return new Cleanups(withItem(ItemPool.THORS_PLIERS), withProperty("_thorsPliersCrafting", 0));
     }
 
     private static List<String> morningstarBoosts() {
@@ -5397,11 +5400,49 @@ public class MaximizerTest {
     }
 
     @Test
-    void noAdventuresSettingHidesItemsThatCostAnAdventure() {
-      try (var _ = new Cleanups(canSmithMorningstar(), withConcoctionRefresh())) {
+    void showsAdventureCostToCraft() {
+      try (var _ =
+          new Cleanups(
+              canSmithMorningstar(),
+              withProperty("maximizerNoAdventures", false),
+              withConcoctionRefresh())) {
         var concoction = ConcoctionPool.get(MORNINGSTAR);
         assertThat(concoction.getAdventuresNeeded(1, true), is(1));
+        assertThat(concoction.getFreeCraftsAvailable(), is(0));
 
+        maximizeCreatable("+equip Chelonian Morningstar");
+
+        assertThat(morningstarBoosts(), hasItem(containsString("(1 adv, ")));
+        assertThat(morningstarBoosts(), everyItem(not(containsString("free craft"))));
+      }
+    }
+
+    @Test
+    void showsAdventureCostAndFreeCraftsLeft() {
+      try (var _ =
+          new Cleanups(
+              canSmithMorningstar(),
+              withThorsPliers(),
+              withProperty("maximizerNoAdventures", false),
+              withConcoctionRefresh())) {
+        var concoction = ConcoctionPool.get(MORNINGSTAR);
+        assertThat(concoction.getAdventuresNeeded(1), is(1));
+        assertThat(concoction.getAdventuresNeeded(1, true), is(0));
+        assertThat(concoction.getFreeCraftsAvailable(), is(10));
+
+        maximizeCreatable("+equip Chelonian Morningstar");
+
+        assertThat(morningstarBoosts(), hasItem(containsString("(1 adv, 10 free crafts left, ")));
+      }
+    }
+
+    @Test
+    void noAdventuresSettingHidesItemsThatCostAnAdventure() {
+      try (var _ =
+          new Cleanups(
+              canSmithMorningstar(),
+              withProperty("maximizerNoAdventures", true),
+              withConcoctionRefresh())) {
         maximizeCreatable("+equip Chelonian Morningstar");
 
         assertThat(morningstarBoosts(), empty());
@@ -5413,18 +5454,23 @@ public class MaximizerTest {
       try (var _ =
           new Cleanups(
               canSmithMorningstar(),
-              withItem(ItemPool.THORS_PLIERS),
-              withProperty("_thorsPliersCrafting", 0),
+              withThorsPliers(),
+              withProperty("maximizerNoAdventures", true),
               withConcoctionRefresh())) {
-        // It costs an adventure, but free crafts cover it
-        var concoction = ConcoctionPool.get(MORNINGSTAR);
-        assertThat(concoction.getAdventuresNeeded(1), is(1));
-        assertThat(concoction.getAdventuresNeeded(1, true), is(0));
-
         maximizeCreatable("+equip Chelonian Morningstar");
 
         assertThat(morningstarBoosts(), not(empty()));
       }
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+      "1, 0, '1 adv, '",
+      "1, 1, '1 adv, 1 free craft left, '",
+      "3, 5, '3 adv, 5 free crafts left, '",
+    })
+    void formatsCraftCost(int advCost, int freeCrafts, String expected) {
+      assertThat(Maximizer.craftCostText(advCost, freeCrafts), is(expected));
     }
   }
 }
