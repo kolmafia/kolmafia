@@ -633,6 +633,7 @@ public class AdventureRequest extends GenericRequest {
                 && !EncounterManager.isRomanticEncounter(responseText, false)
                 && !EncounterManager.isSaberForceMonster()
                 && !CrystalBallManager.isCrystalBallMonster()
+                && !EncounterManager.isLustEnthusiastEncounter(responseText)
                 && !EncounterManager.isRainManEncounter(responseText)
                 && !EncounterManager.isSpookyVHSTapeMonster(responseText, false)
                 && !EncounterManager.isMimeographEncounter(responseText)

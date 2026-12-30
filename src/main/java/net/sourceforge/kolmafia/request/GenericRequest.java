@@ -62,6 +62,7 @@ import net.sourceforge.kolmafia.persistence.EquipmentDatabase;
 import net.sourceforge.kolmafia.persistence.MonsterDatabase;
 import net.sourceforge.kolmafia.persistence.MonsterDrop.DropFlag;
 import net.sourceforge.kolmafia.persistence.MonsterDrop.SimpleMonsterDrop;
+import net.sourceforge.kolmafia.persistence.SkillDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.request.coinmaster.HermitRequest;
 import net.sourceforge.kolmafia.request.concoction.BurningLeavesRequest;
@@ -3029,6 +3030,12 @@ public class GenericRequest implements Runnable {
     switch (skillId) {
       case SkillPool.RAIN_MAN:
         skillName = "Rain Man";
+        break;
+
+      case SkillPool.LUST_ENTHUSIAST:
+        skillName = "Lust Enthusiast";
+        Preferences.setBoolean("_lustEnthusiastUsed", true);
+        SkillDatabase.registerCasts(skillId, 1);
         break;
 
       case SkillPool.EVOKE_ELDRITCH_HORROR:

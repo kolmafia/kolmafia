@@ -2088,6 +2088,10 @@ public class UseSkillRequest extends GenericRequest implements Comparable<UseSki
         return SkillStatus.ERROR;
       } else {
         UseSkillRequest.lastUpdate = "Summon limit exceeded.";
+        if (limit != null && responseText.contains("You can't use that skill again today")) {
+          limit.setToMax();
+          return SkillStatus.WARNING;
+        }
 
         // We're out of sync with the actual number of times
         // this skill has been cast.  Adjust the counter by 1

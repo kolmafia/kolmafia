@@ -378,6 +378,10 @@ public abstract class EncounterManager {
     return RequestEditorKit.parseCosmeticModifiers(responseText).contains("mimeo");
   }
 
+  public static boolean isLustEnthusiastEncounter(final String responseText) {
+    return responseText.contains("You play the last fight");
+  }
+
   public static boolean isRainManEncounter(final String responseText) {
     // Use of Rain Man skill fires two encounters, first is a non-combat, second a fight, which
     // could be a semi-rare
