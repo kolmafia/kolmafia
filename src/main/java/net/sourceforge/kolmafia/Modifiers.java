@@ -12,6 +12,7 @@ import java.util.Map.Entry;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
+import net.sourceforge.kolmafia.KoLConstants.ConsumptionType;
 import net.sourceforge.kolmafia.VYKEACompanionData.VYKEACompanionType;
 import net.sourceforge.kolmafia.listener.PreferenceListenerRegistry;
 import net.sourceforge.kolmafia.modifiers.BitmapModifier;
@@ -33,6 +34,7 @@ import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
 import net.sourceforge.kolmafia.persistence.AdventureDatabase;
 import net.sourceforge.kolmafia.persistence.AdventureDatabase.Environment;
+import net.sourceforge.kolmafia.persistence.EquipmentDatabase;
 import net.sourceforge.kolmafia.persistence.FamiliarDatabase;
 import net.sourceforge.kolmafia.persistence.FamiliarDatabase.FamiliarRaceData;
 import net.sourceforge.kolmafia.persistence.ItemDatabase;
@@ -1251,6 +1253,29 @@ public class Modifiers {
       this.add(ModifierDatabase.getModifiers(ModifierType.FAM_EQ, famItem.getName()));
     }
 
+    switch (familiarId) {
+      case FamiliarPool.HATRACK -> {
+        if (famItem == EquipmentRequest.UNEQUIP) {
+          this.addDouble(DoubleModifier.HATDROP, 50.0, ModifierType.FAMILIAR, "naked hatrack");
+          this.addDouble(
+              DoubleModifier.FAMILIAR_WEIGHT_CAP, 1, ModifierType.FAMILIAR, "naked hatrack");
+        } else if (famItem != null
+            && ItemDatabase.getConsumptionType(famItem.getItemId()) == ConsumptionType.HAT) {
+          setEquipmentWeightCap(famItem);
+        }
+      }
+      case FamiliarPool.SCARECROW -> {
+        if (famItem == EquipmentRequest.UNEQUIP) {
+          this.addDouble(DoubleModifier.PANTSDROP, 50.0, ModifierType.FAMILIAR, "naked scarecrow");
+          this.addDouble(
+              DoubleModifier.FAMILIAR_WEIGHT_CAP, 1, ModifierType.FAMILIAR, "naked scarecrow");
+        } else if (famItem != null
+            && ItemDatabase.getConsumptionType(famItem.getItemId()) == ConsumptionType.PANTS) {
+          setEquipmentWeightCap(famItem);
+        }
+      }
+    }
+
     int cap = (int) this.getDouble(DoubleModifier.FAMILIAR_WEIGHT_CAP);
     int cappedWeight = (cap == 0) ? weight : Math.min(weight, cap);
     FamiliarRaceData raceData = FamiliarDatabase.getFamiliarRaceData(familiarId);
@@ -1412,22 +1437,15 @@ public class Modifiers {
     if (raceData.isUnderwaterType()) {
       this.setBoolean(BooleanModifier.UNDERWATER_FAMILIAR, true);
     }
+  }
 
-    switch (familiarId) {
-      case FamiliarPool.HATRACK:
-        if (famItem == EquipmentRequest.UNEQUIP) {
-          this.addDouble(DoubleModifier.HATDROP, 50.0, ModifierType.FAMILIAR, "naked hatrack");
-          this.addDouble(
-              DoubleModifier.FAMILIAR_WEIGHT_CAP, 1, ModifierType.FAMILIAR, "naked hatrack");
-        }
-        break;
-      case FamiliarPool.SCARECROW:
-        if (famItem == EquipmentRequest.UNEQUIP) {
-          this.addDouble(DoubleModifier.PANTSDROP, 50.0, ModifierType.FAMILIAR, "naked scarecrow");
-          this.addDouble(
-              DoubleModifier.FAMILIAR_WEIGHT_CAP, 1, ModifierType.FAMILIAR, "naked scarecrow");
-        }
-        break;
+  private void setEquipmentWeightCap(final AdventureResult famItem) {
+    if (this.getDouble(DoubleModifier.FAMILIAR_WEIGHT_CAP) == 0.0) {
+      int power = EquipmentDatabase.getPower(famItem.getItemId());
+      if (power < 200) {
+        this.addDouble(
+            DoubleModifier.FAMILIAR_WEIGHT_CAP, power / 4, ModifierType.FAM_EQ, famItem.getName());
+      }
     }
   }
 

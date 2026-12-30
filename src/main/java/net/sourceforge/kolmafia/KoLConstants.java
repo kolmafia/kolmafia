@@ -469,7 +469,6 @@ public interface KoLConstants extends UtilityConstants {
     MIX, // Items created with a Shaker or Cocktailcrafting Kit
     SMITH, // Items anybody can create with a tenderizing hammer or via Innabox
     SSMITH, // Items that can only be created with a tenderizing hammer, not via Innabox
-    STILL, // Items requiring access to Nash Crosby's Still
     MALUS, // Items requiring access to the Malus of Forethought
     JEWELRY, // Items created with jewelry-making pliers
     ROLLING_PIN, // Items created with a rolling pin or and an unrolling pin

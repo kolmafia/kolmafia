@@ -1,6 +1,6 @@
 BSD 3-Clause License
 
-Copyright (c) 2005-2021, KoLmafia development team
+Copyright (c) 2005-2026, KoLmafia development team
 All rights reserved.
 
 Redistribution and use in source and binary forms, with or without

@@ -3171,4 +3171,10 @@ public class Player {
   public static Cleanups withSwingUserInterface() {
     return withUserInterface(new SwingUserInterface());
   }
+
+  public static Cleanups withStillsAvailable(int stillsAvailable) {
+    var old = KoLCharacter.getStillsAvailable();
+    KoLCharacter.setStillsAvailable(stillsAvailable);
+    return new Cleanups(() -> KoLCharacter.setStillsAvailable(old));
+  }
 }
