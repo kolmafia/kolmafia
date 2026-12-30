@@ -87,13 +87,16 @@ public class CharSheetRequest extends GenericRequest {
     KoLCharacter.setUserId(StringUtilities.parseInt(id.substring(3, id.length() - 1)));
     pos++;
 
-    String className = tokens[++pos].trim();
-
     // Hit point parsing begins with the first index of
     // the words indicating that the upcoming token will
     // show the HP values (Current, Maximum).
 
+    String className = "";
     while (!tokens[pos].startsWith("Current")) {
+      // if we see "Level", class is next. If a custom title, we may not.
+      if (tokens[pos].matches("Level \\d+")) {
+        className = tokens[++pos].trim();
+      }
       pos++;
     }
 
