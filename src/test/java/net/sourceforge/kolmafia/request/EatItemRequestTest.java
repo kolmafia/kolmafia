@@ -20,6 +20,7 @@ import net.sourceforge.kolmafia.AscensionPath;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.RequestThread;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
+import net.sourceforge.kolmafia.objectpool.SkillPool;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.session.InventoryManager;
 import org.junit.jupiter.api.AfterEach;
@@ -380,6 +381,69 @@ class EatItemRequestTest {
       var text = RequestLoggerOutput.stopStream();
       assertThat("dietingPillCharges", isSetTo(3 - count));
       assertThat(text, containsString("You used " + logPhrase + " with your food"));
+    }
+  }
+
+  @Nested
+  class GluttonyEnthusiast {
+    @ParameterizedTest
+    @CsvSource({"0,false", "1,false", "0,true", "1,true"})
+    void tracksRefundAndFullness(int startingFullness, boolean showFullnessGain) {
+      String gain = showFullnessGain ? "<center>You gain 6 Fullness.</center>" : "";
+      String response =
+          "<html><body>"
+              + gain
+              + "<p>You're so into gluttony that your tummy is adapted to huge meals.</p>"
+              + (showFullnessGain ? "<center>You lose 1 Fullness.</center>" : "")
+              + "</body></html>";
+      try (var _ =
+          new Cleanups(
+              withContinuationState(),
+              withHandlingChoice(false),
+              withFight(0),
+              withLevel(13),
+              withFullness(startingFullness),
+              withItem(ItemPool.FISHYSOISSE),
+              withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
+              withProperty("_gluttonyEnthusiastUsed", false),
+              withNextResponse(200, response))) {
+        new EatItemRequest(ItemPool.get(ItemPool.FISHYSOISSE)).run();
+        assertThat("_gluttonyEnthusiastUsed", isSetTo(true));
+        assertThat(KoLCharacter.getFullness(), is(startingFullness + 5));
+      }
+    }
+
+    @Test
+    void stillRequiresRoomForTheWholeFood() {
+      try (var _ =
+          new Cleanups(
+              withFullness(10),
+              withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
+              withProperty("showGluttonyEnthusiast", true),
+              withProperty("_gluttonyEnthusiastUsed", false))) {
+        assertThat(EatItemRequest.maximumUses(ItemPool.FISHYSOISSE), is(0));
+      }
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void tracksRestaurantConsumption(boolean showFullnessGain) {
+      String gain = showFullnessGain ? "<center>You gain 6 Fullness.</center>" : "";
+      String response =
+          "<html><body><center>You gain 28 Adventures.</center>"
+              + gain
+              + "<p>You're so into gluttony that your tummy is adapted to huge meals.</p>"
+              + (showFullnessGain ? "<center>You lose 1 Fullness.</center>" : "")
+              + "</body></html>";
+      try (var _ =
+          new Cleanups(
+              withFullness(0),
+              withProperty("_gluttonyEnthusiastUsed", false),
+              withNextResponse(200, response))) {
+        new GenericRequest("cafe.php?cafeid=1&action=CONSUME%21&whichitem=3400").run();
+        assertThat("_gluttonyEnthusiastUsed", isSetTo(true));
+        assertThat(KoLCharacter.getFullness(), is(5));
+      }
     }
   }
 }

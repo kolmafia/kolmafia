@@ -25,6 +25,7 @@ import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.ZodiacSign;
 import net.sourceforge.kolmafia.objectpool.EffectPool;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
+import net.sourceforge.kolmafia.objectpool.SkillPool;
 import net.sourceforge.kolmafia.persistence.ConsumablesDatabase.Attribute;
 import net.sourceforge.kolmafia.persistence.ConsumablesDatabase.ConsumableQuality;
 import net.sourceforge.kolmafia.preferences.Preferences;
@@ -344,6 +345,44 @@ class ConsumablesDatabaseTest {
       }
 
       ConsumablesDatabase.reset();
+    }
+  }
+
+  @Nested
+  class GluttonyEnthusiast {
+    @Test
+    void adjustsOnlyPerFullnessWhenRefundIsAvailable() {
+      try (var _ =
+          new Cleanups(
+              withSkill(SkillPool.GLUTTONY_ENTHUSIAST),
+              withProperty("showGluttonyEnthusiast", true),
+              withProperty("_gluttonyEnthusiastUsed", false),
+              withProperty("milkOfMagnesiumActive", true))) {
+        var food = ConsumablesDatabase.getConsumableByName("bowl of fishysoisse");
+        assertThat(ConsumablesDatabase.getFullness(food.name), is(6));
+        assertThat(ConsumablesDatabase.getAverageAdventures(food, false), is(33.0));
+        assertThat(ConsumablesDatabase.getAverageAdventures(food, true), is(6.6));
+
+        var smallerFood = ConsumablesDatabase.getConsumableByName("cold hi mein");
+        assertThat(ConsumablesDatabase.gluttonyRefundAvailable(smallerFood), is(false));
+        Preferences.setBoolean("_gluttonyEnthusiastUsed", true);
+        assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
+        Preferences.setBoolean("_gluttonyEnthusiastUsed", false);
+        Preferences.setBoolean("showGluttonyEnthusiast", false);
+        assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
+      }
+    }
+
+    @Test
+    void doesNotAssumeTheSkill() {
+      try (var _ =
+          new Cleanups(
+              withProperty("showGluttonyEnthusiast", true),
+              withProperty("_gluttonyEnthusiastUsed", false))) {
+        var food = ConsumablesDatabase.getConsumableByName("bowl of fishysoisse");
+        assertThat(ConsumablesDatabase.gluttonyRefundAvailable(food), is(false));
+        assertThat(ConsumablesDatabase.getAverageAdventures(food, true), is(28.0 / 6));
+      }
     }
   }
 

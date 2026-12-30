@@ -1594,6 +1594,7 @@ user	shortOrderCookFamiliars		roa
 user	shortOrderCookLastDrop		roa
 user	showForbiddenStores	false
 user	showGainsPerUnit	false
+user	showGluttonyEnthusiast	false
 user	showIgnoringStorePrices	false
 user	showNoSummonOnly	false
 user	showTurnFreeOnly	false
@@ -2354,6 +2355,7 @@ user	_glarkCableUses	0
 user	_glennGoldenDiceUsed	false
 user	_glitchItemImplemented	false
 user	_glitchMonsterFights	0
+user	_gluttonyEnthusiastUsed	false
 user	_gnollEyeUsed	false
 user	_gnomeAdv	0
 user	_gnomePart	false
