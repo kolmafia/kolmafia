@@ -12,6 +12,7 @@ import java.awt.Taskbar;
 import java.awt.Toolkit;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.InvocationTargetException;
 import java.net.URI;
 import java.util.Arrays;
 import java.util.Map;
@@ -462,6 +463,22 @@ public class SwingUserInterface implements UserInterface {
   @Override
   public void invokeLater(final Runnable runnable) {
     SwingUtilities.invokeLater(runnable);
+  }
+
+  @Override
+  public void invokeAndWait(final Runnable runnable) {
+    if (SwingUtilities.isEventDispatchThread()) {
+      runnable.run();
+      return;
+    }
+
+    try {
+      SwingUtilities.invokeAndWait(runnable);
+    } catch (InterruptedException _) {
+      Thread.currentThread().interrupt();
+    } catch (InvocationTargetException e) {
+      throw new RuntimeException(e.getCause());
+    }
   }
 
   @Override

@@ -1,7 +1,5 @@
 package net.sourceforge.kolmafia.maximizer;
 
-import java.awt.GraphicsEnvironment;
-import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumSet;
@@ -9,7 +7,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import javax.swing.SwingUtilities;
 import net.java.dev.spellcast.utilities.LockableListModel;
 import net.sourceforge.kolmafia.AdventureResult;
 import net.sourceforge.kolmafia.FamiliarData;
@@ -1754,7 +1751,7 @@ public class Maximizer {
 
   /**
    * Shows the suggestions from the maximization that just finished. The maximizer window displays
-   * boosts as a Swing list, so replace its contents in one step on the event dispatch thread,
+   * boosts as a Swing list, so replace its contents in one step on the user interface's thread,
    * rather than adding suggestions one at a time from the thread doing the maximizing. Swing misses
    * some of those updates, which can leave the window's list blank.
    */
@@ -1766,18 +1763,7 @@ public class Maximizer {
           Maximizer.boosts.addAll(finished);
         };
 
-    if (GraphicsEnvironment.isHeadless() || SwingUtilities.isEventDispatchThread()) {
-      publish.run();
-      return;
-    }
-
-    try {
-      SwingUtilities.invokeAndWait(publish);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
-    } catch (InvocationTargetException e) {
-      throw new RuntimeException(e.getCause());
-    }
+    UserInterfaceManager.get().invokeAndWait(publish);
   }
 
   private static EquipScope emitSlot(
