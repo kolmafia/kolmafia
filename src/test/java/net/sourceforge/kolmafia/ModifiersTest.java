@@ -2470,4 +2470,40 @@ public class ModifiersTest {
       assertThat(modifier.getTag() + value, matchesPattern(modifier.getTagPattern()));
     }
   }
+
+  @Nested
+  class EquipmentFamiliarWeightCap {
+    @ParameterizedTest
+    @CsvSource({
+      FamiliarPool.HATRACK + ", antique helmet, 37",
+      FamiliarPool.HATRACK + ", nine-gallon hat, 45",
+      FamiliarPool.HATRACK + ", asbestos helmet turtle, 20",
+      FamiliarPool.HATRACK + ", Brimstone Beret, 0",
+      FamiliarPool.SCARECROW + ", antique greaves, 37",
+      FamiliarPool.SCARECROW + ", alpha-mail pants, 35",
+      FamiliarPool.SCARECROW + ", big pants, 0",
+    })
+    void capsWeightByEquipmentPower(int familiarId, String itemName, int expectedCap) {
+      try (var _ = withFamiliar(familiarId, 400);
+          var _ = withEquipped(Slot.FAMILIAR, itemName);
+          var _ =
+              new Cleanups(
+                  withEffect("All Is Forgiven"), withEffect("Joy"), withEffect("In the Depths"))) {
+        var familiar = KoLCharacter.getFamiliar();
+        var item = ItemPool.get(itemName);
+        int uncappedWeight = 20 + 10 + 10 + 15;
+        int expectedWeight =
+            expectedCap == 0 ? uncappedWeight : Math.min(uncappedWeight, expectedCap);
+
+        assertThat(familiar.getModifiedWeight(), equalTo(expectedWeight));
+        assertThat(
+            KoLCharacter.getCurrentModifiers().getDouble(DoubleModifier.FAMILIAR_WEIGHT_CAP),
+            equalTo((double) expectedCap));
+        assertThat(
+            ModifierDatabase.getNumericModifier(
+                familiar, DoubleModifier.FAMILIAR_WEIGHT_CAP, uncappedWeight, item),
+            equalTo((double) expectedCap));
+      }
+    }
+  }
 }
