@@ -152,6 +152,13 @@ public class ModifierList implements Iterable<ModifierValue> {
         return;
       }
 
+      // String-valued modifiers (Effect, Skill, Conditional Skill, etc.) are names, not
+      // expressions. A bracketed number there, like "[599]A Little Bit Evil", is an ID that
+      // picks between same-named effects or skills; leave it alone.
+      if (StringModifier.byCaselessName(this.name) != null) {
+        return;
+      }
+
       int lb = this.value.indexOf("[");
       if (lb == -1) {
         return;

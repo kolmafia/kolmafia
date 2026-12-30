@@ -6,6 +6,7 @@ import static internal.helpers.Player.withOverrideModifiers;
 import static internal.helpers.Player.withProperty;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.is;
@@ -269,6 +270,41 @@ public class ModifierDatabaseTest {
         var mods = ModifierDatabase.getModifiers(ModifierType.BJORN, "Grimstone Golem");
         assertThat(mods.getDouble(DoubleModifier.ITEMDROP), is(50.0));
       }
+    }
+  }
+
+  @Nested
+  class EvaluatedModifiers {
+    private final Lookup lookup = new Lookup(ModifierType.ITEM, "test");
+
+    @Test
+    void keepsBracketedEffectIdsInStringModifiers() {
+      var list =
+          ModifierDatabase.evaluateModifiers(
+              lookup, "Effect: \"[599]A Little Bit Evil\", Effect Duration: 10");
+
+      assertThat(list.toString(), containsString("Effect: \"[599]A Little Bit Evil\""));
+      assertThat(list.toString(), not(containsString("Effect: +599")));
+    }
+
+    @Test
+    void keepsBracketedSkillIdsInStringModifiers() {
+      var list =
+          ModifierDatabase.evaluateModifiers(
+              lookup, "Conditional Skill (Equipped): \"[7156]Static Shock\"");
+
+      assertThat(
+          list.toString(), containsString("Conditional Skill (Equipped): \"[7156]Static Shock\""));
+    }
+
+    @Test
+    void stillEvaluatesNumericExpressions() {
+      var list =
+          ModifierDatabase.evaluateModifiers(
+              lookup, "Effect: \"[599]A Little Bit Evil\", Muscle: [2+3]");
+
+      assertThat(list.toString(), containsString("Muscle: +5"));
+      assertThat(list.toString(), containsString("Effect: \"[599]A Little Bit Evil\""));
     }
   }
 }
