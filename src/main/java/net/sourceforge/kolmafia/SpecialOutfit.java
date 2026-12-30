@@ -454,8 +454,7 @@ public class SpecialOutfit implements Comparable<SpecialOutfit> {
 
   public static class Checkpoint implements AutoCloseable {
     private final EnumMap<Slot, AdventureResult> slots = new EnumMap<>(Slot.class);
-    // The familiar that was active when this checkpoint was taken. The FAMILIAR
-    // slot is only meaningful for that familiar.
+    // The familiar that was active when this checkpoint was taken.
     private final int familiarId;
 
     private boolean checking;
