@@ -3056,14 +3056,16 @@ public class FightRequest extends GenericRequest {
       return;
     }
 
-    // If this was an item-generated monster, reset
-    KoLAdventure.setNextAdventure(KoLAdventure.lastVisitedLocation);
-
     if (stillInBattle) {
       // The fight is not over, we do not need to update the final round data
       MonsterStatusTracker.applyManuelStats();
       return;
     }
+
+    // If this was an item-generated monster, reset now that the fight is over.
+    // Doing this while the fight is still going would undo a location that was
+    // deliberately cleared (genie wishes, pocket wishes, locket, etc.)
+    KoLAdventure.setNextAdventure(KoLAdventure.lastVisitedLocation);
 
     updateFinalRoundData(responseText, won, lost);
   }
