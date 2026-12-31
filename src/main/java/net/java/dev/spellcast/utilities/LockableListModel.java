@@ -218,12 +218,19 @@ public class LockableListModel<E>
 		}
 
 		this.actionListenerFired = true;
-		ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
-		for ( int i = listeners.length - 1; i >= 0; --i )
+		try
 		{
-			listeners[ i ].contentsChanged( source, index0, index1 );
+			ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
+			for ( int i = listeners.length - 1; i >= 0; --i )
+			{
+				listeners[ i ].contentsChanged( source, index0, index1 );
+			}
 		}
-		this.actionListenerFired = false;
+		finally
+		{
+			// A listener that throws must not stop every later event from being delivered
+			this.actionListenerFired = false;
+		}
 	}
 
 	public void fireIntervalAdded( final Object source, final int index0, final int index1 )
@@ -234,12 +241,19 @@ public class LockableListModel<E>
 		}
 
 		this.actionListenerFired = true;
-		ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
-		for ( int i = listeners.length - 1; i >= 0; --i )
+		try
 		{
-			listeners[ i ].intervalAdded( source, index0, index1 );
+			ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
+			for ( int i = listeners.length - 1; i >= 0; --i )
+			{
+				listeners[ i ].intervalAdded( source, index0, index1 );
+			}
 		}
-		this.actionListenerFired = false;
+		finally
+		{
+			// A listener that throws must not stop every later event from being delivered
+			this.actionListenerFired = false;
+		}
 	}
 
 	public void fireIntervalRemoved( final Object source, final int index0, final int index1 )
@@ -250,12 +264,19 @@ public class LockableListModel<E>
 		}
 
 		this.actionListenerFired = true;
-		ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
-		for ( int i = listeners.length - 1; i >= 0; --i )
+		try
 		{
-			listeners[ i ].intervalRemoved( source, index0, index1 );
+			ListListener[] listeners = this.listListeners.toArray( new ListListener[ 0 ] );
+			for ( int i = listeners.length - 1; i >= 0; --i )
+			{
+				listeners[ i ].intervalRemoved( source, index0, index1 );
+			}
 		}
-		this.actionListenerFired = false;
+		finally
+		{
+			// A listener that throws must not stop every later event from being delivered
+			this.actionListenerFired = false;
+		}
 	}
 
 	/**
