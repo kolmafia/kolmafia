@@ -5179,7 +5179,7 @@ Throne	Crimbo Elf	Weapon Damage: +10, Drops Items
 Throne	Crimbo P. R. E. S. S. I. E.	All Attributes: +10
 Throne	Crimbo Shrub	All Attributes: +10
 Throne	Cuddlefish	Initiative: +20
-Throne	Cute Skeletal Dinosaur	
+Throne	Cute Skeletal Dinosaur	none
 Throne	Cute Meteor	Hot Damage: +15
 Throne	Cymbal-Playing Monkey	Moxie Experience: +2
 Throne	Dancing Frog	Meat Drop: +20
@@ -5230,7 +5230,7 @@ Throne	Grey Goose	Weapon Damage: +10
 Throne	Grim Brother	Combat Rate: +5, Drops Items, Variable
 Throne	Grimstone Golem	Combat Rate: -5, Drops Items, Variable
 Throne	Grinning Turtle	Muscle Experience: +2
-Throne	Gross Prophet	
+Throne	Gross Prophet	Weapon Damage: +10
 Throne	Grouper Groupie	Meat Drop: +20
 Throne	Grue	Mysticality Percent: +15
 Throne	Hand Turkey	Meat Drop: +20, Drops Meat
@@ -5243,7 +5243,7 @@ Throne	Hippo Ballerina	Meat Drop: +20
 Throne	Hobo in Sheep's Clothing	Experience: +3, Drops Items
 Throne	Hobo Monkey	Meat Drop: +25
 Throne	Holiday Log	All Resistance: +2
-Throne	Homemade Robot	none
+Throne	Homemade Robot	HP: +1
 Throne	Hovering Skull	Moxie Experience: +2
 Throne	Hovering Sombrero	Mysticality Experience: +2
 Throne	Howling Balloon Monkey	Spell Damage Percent: +10
@@ -5389,7 +5389,7 @@ Throne	Untamed Turtle	Initiative: +20, Drops Items
 Throne	Urchin Urchin	Weapon Damage: +10
 Throne	Vampire Vintner	Maximum HP: +10
 Throne	Warbear Drone	Maximum HP / MP: +15, Drops Items
-Throne	Weeping Cherub Statue	
+Throne	Weeping Cherub Statue	Spooky Damage: +10
 Throne	Wereturtle	Muscle Percent: +15, Drops Meat
 Throne	Wet Paper Tiger	Weapon Damage: +10
 Throne	Whirling Maple Leaf	Spell Damage Percent: +10
