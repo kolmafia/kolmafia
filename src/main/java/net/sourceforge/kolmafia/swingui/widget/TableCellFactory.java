@@ -153,6 +153,10 @@ public class TableCellFactory {
                 + ConsumablesDatabase.getInebriety(advresult.getName())
                 + ConsumablesDatabase.getSpleenHit(advresult.getName());
         if (!Preferences.getBoolean("showGainsPerUnit")) {
+          if (ConsumablesDatabase.gluttonyRefundAvailable(
+              ConsumablesDatabase.getConsumableByName(advresult.getName()))) {
+            fill--;
+          }
           advRange = advRange / fill;
         }
         return advRange > 0 ? KoLConstants.ROUNDED_MODIFIER_FORMAT.format(advRange) : null;
@@ -200,6 +204,10 @@ public class TableCellFactory {
                 + ConsumablesDatabase.getSpleenHit(advresult.getName());
 
         if (!Preferences.getBoolean("showGainsPerUnit")) {
+          if (ConsumablesDatabase.gluttonyRefundAvailable(
+              ConsumablesDatabase.getConsumableByName(advresult.getName()))) {
+            fill--;
+          }
           advRange = advRange / fill;
         }
         return advRange > 0 ? KoLConstants.ROUNDED_MODIFIER_FORMAT.format(advRange) : null;
@@ -240,6 +248,10 @@ public class TableCellFactory {
                 + ConsumablesDatabase.getInebriety(CIRresult.getName())
                 + ConsumablesDatabase.getSpleenHit(CIRresult.getName());
         if (!Preferences.getBoolean("showGainsPerUnit")) {
+          if (ConsumablesDatabase.gluttonyRefundAvailable(
+              ConsumablesDatabase.getConsumableByName(CIRresult.getName()))) {
+            fill--;
+          }
           advRange = advRange / fill;
         }
         return advRange > 0 ? KoLConstants.ROUNDED_MODIFIER_FORMAT.format(advRange) : null;
