@@ -1749,9 +1749,7 @@ public class Maximizer {
     Maximizer.publishResults();
   }
 
-  /**
-   * Shows the suggestions from the maximization that just finished.
-   */
+  // Shows the suggestions from the maximization that just finished.
   private static void publishResults() {
     List<Boost> finished = Maximizer.results;
     Runnable publish =
