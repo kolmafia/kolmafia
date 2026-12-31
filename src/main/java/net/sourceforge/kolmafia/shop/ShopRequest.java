@@ -14,6 +14,7 @@ import net.sourceforge.kolmafia.RequestLogger;
 import net.sourceforge.kolmafia.request.GenericRequest;
 import net.sourceforge.kolmafia.request.NPCPurchaseRequest;
 import net.sourceforge.kolmafia.request.coinmaster.CoinMasterRequest;
+import net.sourceforge.kolmafia.request.coinmaster.shop.StillRequest;
 import net.sourceforge.kolmafia.session.ResultProcessor;
 import net.sourceforge.kolmafia.shop.ShopDatabase.SHOP;
 import net.sourceforge.kolmafia.shop.ShopRowDatabase.ShopRowData;
@@ -132,6 +133,10 @@ public class ShopRequest extends GenericRequest {
     // Visiting a shop you currently can't access fails.
     // <b style="color: white">Uh Oh!</b>
     if (responseText.contains(">Uh Oh!</b>")) {
+      // The Still responds "Uh Oh!" when empty
+      if (shopId.equals(StillRequest.SHOPID)) {
+        StillRequest.visitShop(responseText);
+      }
       return;
     }
 
