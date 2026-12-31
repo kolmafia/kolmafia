@@ -368,6 +368,15 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
       assertContinueState();
       assertThat(output, containsString("Returned: 0.0"));
     }
+
+    @Test
+    void handlesItemNamesWithHtmlEntities() {
+      // black garden ros&eacute;: 2 drunkenness, 8-10 adventures.
+      String output = execute("expected_adventures($item[black garden rosé])");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: 9.0"));
+    }
   }
 
   @Nested
