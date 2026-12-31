@@ -9,6 +9,7 @@ import java.net.URL;
 import java.util.Arrays;
 import java.util.Iterator;
 import java.util.StringTokenizer;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.jar.Attributes;
 import java.util.jar.Manifest;
 import java.util.regex.Matcher;
@@ -51,8 +52,9 @@ public abstract class StaticEntity {
   private static String cachedBuildInfo = null;
   private static Attributes cachedAttributes = null;
 
-  public static boolean userAborted = false;
-  private static MafiaState globalContinuationState = MafiaState.CONTINUE;
+  public static volatile boolean userAborted = false;
+  private static final AtomicReference<MafiaState> globalContinuationState =
+      new AtomicReference<>(MafiaState.CONTINUE);
   private static final ThreadLocal<MafiaState> threadLocalContinuationState =
       new ThreadLocal<>() {
         @Override
@@ -695,15 +697,29 @@ public abstract class StaticEntity {
   public static final MafiaState getContinuationState() {
     return isRelayThread()
         ? StaticEntity.threadLocalContinuationState.get()
-        : StaticEntity.globalContinuationState;
+        : StaticEntity.globalContinuationState.get();
   }
 
   public static void setContinuationState(MafiaState state) {
     if (isRelayThread()) {
       StaticEntity.threadLocalContinuationState.set(state);
     } else {
-      StaticEntity.globalContinuationState = state;
+      StaticEntity.globalContinuationState.set(state);
     }
+  }
+
+  /** Return the observed script state, clearing a soft error only if no new stop replaced it. */
+  public static MafiaState consumeSoftStop() {
+    while (!userAborted) {
+      var state = getContinuationState();
+      if (state == MafiaState.CONTINUE || state == MafiaState.ABORT) return state;
+      if (isRelayThread()) {
+        threadLocalContinuationState.set(MafiaState.CONTINUE);
+        return state;
+      }
+      if (globalContinuationState.compareAndSet(state, MafiaState.CONTINUE)) return state;
+    }
+    return MafiaState.ABORT;
   }
 
   static final boolean isRelayThread() {

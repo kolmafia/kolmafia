@@ -605,26 +605,36 @@ public class FightRequestTest {
     @Test
     public void rememberNewMonsterForLocket() {
       var SLOPPY_SECONDS_SUNDAE = 1568;
-      var cleanups = new Cleanups(withNextMonster("Sloppy Seconds Sundae"), withFight(0));
+      var cleanups =
+          new Cleanups(
+              withNextMonster("Sloppy Seconds Sundae"),
+              withFight(0),
+              withProperty("locketMonstersKnown", ""));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
 
         parseCombatData("request/test_fight_monster_added_to_locket.html");
 
         assertTrue(LocketManager.remembersMonster(SLOPPY_SECONDS_SUNDAE));
+        assertThat(LocketManager.getSavedMonsters(), equalTo(Set.of(SLOPPY_SECONDS_SUNDAE)));
       }
     }
 
     @Test
     public void updatesListIfMonsterWasAlreadyInLocket() {
       var KNOB_GOBLIN_BBQ_TEAM = 155;
-      var cleanups = new Cleanups(withNextMonster("Knob Goblin Barbecue Team"), withFight(0));
+      var cleanups =
+          new Cleanups(
+              withNextMonster("Knob Goblin Barbecue Team"),
+              withFight(0),
+              withProperty("locketMonstersKnown", ""));
       try (cleanups) {
         assertFalse(LocketManager.remembersMonster(KNOB_GOBLIN_BBQ_TEAM));
 
         parseCombatData("request/test_fight_monster_already_in_locket.html");
 
         assertTrue(LocketManager.remembersMonster(KNOB_GOBLIN_BBQ_TEAM));
+        assertThat(LocketManager.getSavedMonsters(), equalTo(Set.of(KNOB_GOBLIN_BBQ_TEAM)));
       }
     }
 
@@ -4954,6 +4964,38 @@ public class FightRequestTest {
             text,
             containsString(
                 "Legendary acorn planted: Monsters will be much less attracted to you in this zone"));
+      }
+    }
+  }
+
+  @Nested
+  class ClearedLocation {
+    // Genie wishes, pocket wishes, the combat locket, etc. clear the location
+    // before the fight starts, so my_location() should stay "none" until it ends.
+
+    @Test
+    public void keepsLocationClearedWhileFightContinues() {
+      var cleanups =
+          new Cleanups(withLastLocation("Noob Cave"), withNextAdventure("None"), withFight(1));
+
+      try (cleanups) {
+        // A round that does not end the fight
+        parseCombatData("request/test_fight_small_grass.html");
+
+        assertThat("nextAdventure", isSetTo("None"));
+      }
+    }
+
+    @Test
+    public void restoresLocationWhenFightIsOver() {
+      var cleanups =
+          new Cleanups(withLastLocation("Noob Cave"), withNextAdventure("None"), withFight(1));
+
+      try (cleanups) {
+        // A round that wins the fight
+        parseCombatData("request/test_fight_oil_slick.html");
+
+        assertThat("nextAdventure", isSetTo("Noob Cave"));
       }
     }
   }

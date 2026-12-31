@@ -2,6 +2,8 @@ package net.sourceforge.kolmafia.session;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
+import java.util.BitSet;
 import java.util.Collections;
 import java.util.Set;
 import java.util.TreeSet;
@@ -40,6 +42,29 @@ public class LocketManager {
         foughtMonsters.stream().map(Object::toString).distinct().collect(Collectors.joining(",")));
   }
 
+  private static void setSavedMonsters(final Set<Integer> monsters) {
+    var bits = new BitSet();
+    monsters.stream().filter(id -> id > 0).forEach(bits::set);
+    Preferences.setString(
+        "locketMonstersKnown",
+        Base64.getUrlEncoder().withoutPadding().encodeToString(bits.toByteArray()));
+  }
+
+  public static Set<Integer> getSavedMonsters() {
+    try {
+      var bytes = Base64.getUrlDecoder().decode(Preferences.getString("locketMonstersKnown"));
+      return BitSet.valueOf(bytes).stream().boxed().collect(Collectors.toUnmodifiableSet());
+    } catch (IllegalArgumentException _) {
+      return Set.of();
+    }
+  }
+
+  private static void addKnownMonster(final int monsterId) {
+    Set<Integer> savedMonsters = new TreeSet<>(getSavedMonsters());
+    savedMonsters.add(monsterId);
+    setSavedMonsters(savedMonsters);
+  }
+
   private LocketManager() {}
 
   public static Set<Integer> getMonsters() {
@@ -48,6 +73,7 @@ public class LocketManager {
 
   public static void rememberMonster(int monsterId) {
     knownMonsters.add(monsterId);
+    addKnownMonster(monsterId);
   }
 
   public static boolean remembersMonster(int monsterId) {
@@ -85,6 +111,8 @@ public class LocketManager {
 
     // Add all the monsters you've fought today, which will not otherwise show on said page
     knownMonsters.addAll(getFoughtMonsters());
+
+    setSavedMonsters(knownMonsters);
   }
 
   public static boolean isLocketFight(final String text) {
@@ -167,11 +195,13 @@ public class LocketManager {
   }
 
   public static void reset() {
+    clear();
+
     if (!own()) {
-      clear();
       return;
     }
 
+    knownMonsters.addAll(getSavedMonsters());
     RequestThread.postRequest(new LocketRequest());
   }
 

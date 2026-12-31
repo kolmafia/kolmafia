@@ -91,7 +91,7 @@ public class RequestEditorKit {
 
   private static final Pattern ROUND_SEP_PATTERN =
       Pattern.compile("<(?:b style=\"color: [^\"]+\">Combat!</b>|hr.*?>)");
-  private static final Pattern RCM_JS_PATTERN = Pattern.compile("rcm\\.(\\d+\\.)?js");
+  private static final Pattern RCM_JS_PATTERN = Pattern.compile("rcm\\.(\\d+[a-z]?\\.)?js");
 
   public static final String getFeatureRichHTML(final String location, final String text) {
     return RequestEditorKit.getFeatureRichHTML(location, text, true);
@@ -1190,7 +1190,7 @@ public class RequestEditorKit {
         "<script language=\"Javascript\"> var notchat = true; var "
             + ChatPoller.getRightClickMenu()
             + " </script>"
-            + "<script language=\"Javascript\" src=\"/images/scripts/rcm.20101215.js\"></script>");
+            + "<script language=\"Javascript\" src=\"/images/scripts/rcm.20261216a.js\"></script>");
 
     StringUtilities.insertBefore(buffer, "</body>", "<div id='menu' class='rcm'></div>");
   }

@@ -1,16 +1,20 @@
 package net.sourceforge.kolmafia.request;
 
 import static internal.helpers.Networking.html;
+import static internal.helpers.Player.withProperty;
+import static internal.matchers.Preference.isSetTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
 import static org.junit.jupiter.api.Assertions.*;
 
+import internal.helpers.Cleanups;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.KoLCharacter;
 import net.sourceforge.kolmafia.ZodiacSign;
 import net.sourceforge.kolmafia.persistence.SkillDatabase;
@@ -401,6 +405,7 @@ public class CharSheetRequestTest {
     String html = html("request/test_charsheet_zootomist.html");
     CharSheetRequest.parseStatus(html);
 
+    assertThat(KoLCharacter.getAscensionClass(), equalTo(AscensionClass.ZOOTOMIST));
     assertThat(KoLCharacter.getAdjustedMuscle(), equalTo(82));
     assertThat(KoLCharacter.getAdjustedMysticality(), equalTo(67));
     assertThat(KoLCharacter.getAdjustedMoxie(), equalTo(70));
@@ -413,5 +418,42 @@ public class CharSheetRequestTest {
     CharSheetRequest.parseStatus(html);
 
     assertThat(KoLCharacter.getRestricted(), is(true));
+  }
+
+  @Nested
+  class NameEffects {
+    @Test
+    public void setsProclamationsFromNameEffectPicker() {
+      var cleanups = new Cleanups(withProperty("proclamationSleaze", true));
+
+      try (cleanups) {
+        CharSheetRequest.parseStatus(html("request/test_charsheet_name_effects.html"));
+
+        assertThat("proclamationHot", isSetTo(true));
+        assertThat("proclamationCold", isSetTo(true));
+        assertThat("proclamationStench", isSetTo(true));
+        assertThat("proclamationSpooky", isSetTo(true));
+        assertThat("proclamationSleaze", isSetTo(false));
+      }
+    }
+
+    @Test
+    public void leavesProclamationsAloneWithoutNameEffectPicker() {
+      var cleanups = new Cleanups(withProperty("proclamationHot", true));
+
+      try (cleanups) {
+        CharSheetRequest.parseStatus(html("request/test_charsheet_normal.html"));
+
+        assertThat("proclamationHot", isSetTo(true));
+      }
+    }
+
+    @Test
+    public void readsClassWithProclamation() {
+      String html = html("request/test_charsheet_proclam_no_custom.html");
+      CharSheetRequest.parseStatus(html);
+
+      assertThat(KoLCharacter.getAscensionClass(), equalTo(AscensionClass.SEAL_CLUBBER));
+    }
   }
 }

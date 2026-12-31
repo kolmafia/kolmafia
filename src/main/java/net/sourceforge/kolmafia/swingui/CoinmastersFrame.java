@@ -87,6 +87,7 @@ public class CoinmastersFrame extends GenericFrame implements ChangeListener {
 
     addPanel(new PixelPanel());
     addPanel(new StarChartPanel());
+    addPanel(new StillPanel());
     addPanel(new BountyHunterHunterPanel());
     addPanel(new MrStorePanel());
     addPanel(new ArmoryAndLeggeryPanel());
@@ -287,6 +288,12 @@ public class CoinmastersFrame extends GenericFrame implements ChangeListener {
   private class StarChartPanel extends CoinmasterPanel {
     public StarChartPanel() {
       super(StarChartRequest.DATA);
+    }
+  }
+
+  private class StillPanel extends CoinmasterPanel {
+    public StillPanel() {
+      super(StillRequest.DATA);
     }
   }
 

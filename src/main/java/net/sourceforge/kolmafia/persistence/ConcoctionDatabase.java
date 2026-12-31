@@ -84,7 +84,6 @@ public class ConcoctionDatabase {
 
   public static int queuedAdventuresUsed = 0;
   public static int queuedFreeCraftingTurns = 0;
-  public static int queuedStillsUsed = 0;
   public static int queuedTomesUsed = 0;
   public static int queuedExtrudesUsed = 0;
   public static int queuedPullsUsed = 0;
@@ -118,7 +117,6 @@ public class ConcoctionDatabase {
   private static final SortedListModel<AdventureResult> queuedPotionIngredients =
       new SortedListModel<>();
 
-  public static final Concoction stillsLimit = new Concoction(null, CraftingType.NOCREATE);
   public static final Concoction clipArtLimit = new Concoction(null, CraftingType.NOCREATE);
   public static final Concoction extrudeLimit = new Concoction(null, CraftingType.NOCREATE);
   public static final Concoction adventureLimit = new Concoction(null, CraftingType.NOCREATE);
@@ -521,7 +519,6 @@ public class ConcoctionDatabase {
     int meat = ConcoctionDatabase.queuedMeatSpent;
     int pulls = ConcoctionDatabase.queuedPullsUsed;
     int tome = ConcoctionDatabase.queuedTomesUsed;
-    int stills = ConcoctionDatabase.queuedStillsUsed;
     int extrudes = ConcoctionDatabase.queuedExtrudesUsed;
     int free = ConcoctionDatabase.queuedFreeCraftingTurns;
     int advs = ConcoctionDatabase.queuedAdventuresUsed;
@@ -553,12 +550,6 @@ public class ConcoctionDatabase {
     if (extrudes != 0) {
       AdventureResult.addOrRemoveResultToList(
           queuedIngredients, new AdventureResult(AdventureResult.EXTRUDE, extrudes));
-    }
-
-    stills = ConcoctionDatabase.queuedStillsUsed - stills;
-    if (stills != 0) {
-      AdventureResult.addOrRemoveResultToList(
-          queuedIngredients, new AdventureResult(AdventureResult.STILL, stills));
     }
 
     advs = ConcoctionDatabase.queuedAdventuresUsed - advs;
@@ -596,8 +587,7 @@ public class ConcoctionDatabase {
     }
 
     queue.add(
-        new QueuedConcoction(
-            c, quantity, ingredients, meat, pulls, tome, stills, extrudes, advs, free));
+        new QueuedConcoction(c, quantity, ingredients, meat, pulls, tome, extrudes, advs, free));
 
     if (c.getItemId() == ItemPool.SMORE) {
       ConcoctionDatabase.queuedSmores++;
@@ -684,13 +674,6 @@ public class ConcoctionDatabase {
       ConcoctionDatabase.queuedTomesUsed -= tome;
       AdventureResult.addOrRemoveResultToList(
           queuedIngredients, new AdventureResult(AdventureResult.TOME, -tome));
-    }
-
-    int stills = qc.getStills();
-    if (stills != 0) {
-      ConcoctionDatabase.queuedStillsUsed -= stills;
-      AdventureResult.addOrRemoveResultToList(
-          queuedIngredients, new AdventureResult(AdventureResult.STILL, -stills));
     }
 
     int extrudes = qc.getExtrudes();
@@ -1534,15 +1517,6 @@ public class ConcoctionDatabase {
     ConcoctionDatabase.turnFreeCocktailcraftingLimit.visibleTotal =
         ConcoctionDatabase.turnFreeCocktailcraftingLimit.total;
 
-    // Stills are also considered Item #0 in the event that the
-    // concoction will use stills.
-
-    ConcoctionDatabase.stillsLimit.total = KoLCharacter.getStillsAvailable();
-    ConcoctionDatabase.stillsLimit.initial =
-        ConcoctionDatabase.stillsLimit.total - ConcoctionDatabase.queuedStillsUsed;
-    ConcoctionDatabase.stillsLimit.creatable = 0;
-    ConcoctionDatabase.stillsLimit.visibleTotal = ConcoctionDatabase.stillsLimit.total;
-
     // Tomes are also also also considered Item #0 in the event that the
     // concoction requires a tome summon.
 
@@ -1863,20 +1837,6 @@ public class ConcoctionDatabase {
     if (KoLCharacter.hasSkill(SkillPool.TIKI_MIXOLOGY)) {
       ConcoctionDatabase.REQUIREMENT_MET.add(CraftingRequirements.TIKI);
     }
-
-    // Using Crosby Nash's Still is possible if the person has
-    // Superhuman Cocktailcrafting and is a Moxie class character.
-
-    if (ConcoctionDatabase.stillsLimit.total > 0) {
-      ConcoctionDatabase.PERMIT_METHOD.add(CraftingType.STILL);
-      ConcoctionDatabase.ADVENTURE_USAGE.put(CraftingType.STILL, 0);
-      ConcoctionDatabase.CREATION_COST.put(CraftingType.STILL, 0L);
-    }
-    ConcoctionDatabase.EXCUSE.put(
-        CraftingType.STILL,
-        KoLCharacter.isMoxieClass()
-            ? "You have no Still uses remaining."
-            : "Only moxie classes can use the Still.");
 
     // Summoning Clip Art is possible if the person has that tome,
     // and isn't in Bad Moon
@@ -2290,7 +2250,6 @@ public class ConcoctionDatabase {
       case MIX -> result.append("Mixing");
       case SMITH -> result.append("Meatsmithing");
       case SSMITH -> result.append("Meatsmithing (not Innabox)");
-      case STILL -> result.append("Nash Crosby's Still");
       case MALUS -> result.append("Malus of Forethought");
       case JEWELRY -> result.append("Jewelry-making pliers");
       case ROLLING_PIN -> result.append("rolling pin/unrolling pin");
@@ -2517,8 +2476,6 @@ public class ConcoctionDatabase {
       case "SMITH" -> ConcoctionDatabase.mixingMethod = CraftingType.SMITH;
       // Items that can only be created with a tenderizing hammer, not via Innabox
       case "SSMITH" -> ConcoctionDatabase.mixingMethod = CraftingType.SSMITH;
-      // Items requiring access to Nash Crosby's Still
-      case "STILL" -> ConcoctionDatabase.mixingMethod = CraftingType.STILL;
       // Items requiring access to the Malus of Forethought
       case "MALUS" -> ConcoctionDatabase.mixingMethod = CraftingType.MALUS;
       // Items anybody can create with jewelry-making pliers
@@ -2771,7 +2728,6 @@ public class ConcoctionDatabase {
     private final int meat;
     private final int pulls;
     private final int tomes;
-    private final int stills;
     private final int extrudes;
     private final int adventures;
     private final int freeCrafts;
@@ -2783,7 +2739,6 @@ public class ConcoctionDatabase {
         final int meat,
         final int pulls,
         final int tomes,
-        final int stills,
         final int extrudes,
         final int adventures,
         final int freeCrafts) {
@@ -2793,7 +2748,6 @@ public class ConcoctionDatabase {
       this.meat = meat;
       this.pulls = pulls;
       this.tomes = tomes;
-      this.stills = stills;
       this.extrudes = extrudes;
       this.adventures = adventures;
       this.freeCrafts = freeCrafts;
@@ -2821,10 +2775,6 @@ public class ConcoctionDatabase {
 
     public int getTomes() {
       return this.tomes;
-    }
-
-    public int getStills() {
-      return this.stills;
     }
 
     public int getExtrudes() {

@@ -77,6 +77,8 @@ public class Maximizer {
   private static boolean firstTime = true;
 
   public static final LockableListModel<Boost> boosts = new LockableListModel<>();
+  // Suggestions for the maximization in progress; copied to boosts when it is done
+  private static List<Boost> results = new ArrayList<>();
   public static Evaluator eval;
 
   public static String[] maximizationCategories = {
@@ -195,7 +197,7 @@ public class Maximizer {
         Maximizer.firstTime ? "Maximizing (1st time may take a while)..." : "Maximizing...");
     Maximizer.firstTime = false;
 
-    Maximizer.boosts.clear();
+    Maximizer.results = new ArrayList<>();
     if (filter.contains(KoLConstants.filterType.EQUIP)) {
       Maximizer.best.getScore();
       MaximizerSpeculation currentEquipment = Maximizer.best.clone();
@@ -208,11 +210,11 @@ public class Maximizer {
       try {
         Maximizer.eval.enumerateEquipment(equipScope, maxPrice, priceLevel);
       } catch (MaximizerExceededException _) {
-        Maximizer.boosts.add(
+        Maximizer.results.add(
             new Boost(
                 "", "(maximum achieved, no further combinations checked)", Slot.NONE, null, 0.0));
       } catch (MaximizerLimitException _) {
-        Maximizer.boosts.add(
+        Maximizer.results.add(
             new Boost(
                 "",
                 "<font color=red>(hit combination limit, optimality not guaranteed)</font>",
@@ -221,7 +223,7 @@ public class Maximizer {
                 0.0));
       } catch (MaximizerInterruptedException _) {
         KoLmafia.forceContinue();
-        Maximizer.boosts.add(
+        Maximizer.results.add(
             new Boost(
                 "",
                 "<font color=red>(interrupted, optimality not guaranteed)</font>",
@@ -259,6 +261,7 @@ public class Maximizer {
 
     // Show only equipment
     if (filter.contains(filterType.EQUIP) && filterCount == 1) {
+      Maximizer.publishResults();
       return;
     }
 
@@ -301,7 +304,7 @@ public class Maximizer {
           if (count > 0) {
             text = "  or " + text;
           }
-          Maximizer.boosts.add(new Boost(cmd, text, ItemPool.get(itemId), delta));
+          Maximizer.results.add(new Boost(cmd, text, ItemPool.get(itemId), delta));
           count++;
         }
       }
@@ -374,7 +377,7 @@ public class Maximizer {
           text = text + ", " + checkedItem.pullable + " pullable";
         }
         text = text + "]";
-        Maximizer.boosts.add(new Boost(cmd, text, ItemPool.get(itemId), delta));
+        Maximizer.results.add(new Boost(cmd, text, ItemPool.get(itemId), delta));
       }
     }
 
@@ -413,7 +416,7 @@ public class Maximizer {
         if (Preferences.getBoolean("verboseMaximizer")) {
           text += " [" + price + " meat]";
         }
-        Maximizer.boosts.add(new Boost(cmd, text, name, delta));
+        Maximizer.results.add(new Boost(cmd, text, name, delta));
       }
 
       for (Map.Entry<IntOrString, String> entry :
@@ -447,7 +450,7 @@ public class Maximizer {
         if (usesRemaining < 1) {
           cmd = "";
         }
-        Maximizer.boosts.add(new Boost(cmd, text, (AdventureResult) null, delta));
+        Maximizer.results.add(new Boost(cmd, text, (AdventureResult) null, delta));
       }
 
       if (KoLCharacter.mcdAvailable() || includeAll) {
@@ -467,7 +470,7 @@ public class Maximizer {
             text = "(ascend into a non-Bad Moon sign and mcd " + i + ")";
           }
           text += " (" + KoLConstants.MODIFIER_FORMAT.format(delta) + ")";
-          Maximizer.boosts.add(new Boost(cmd, text, (AdventureResult) null, delta));
+          Maximizer.results.add(new Boost(cmd, text, (AdventureResult) null, delta));
         }
       }
     }
@@ -548,6 +551,7 @@ public class Maximizer {
       boolean orFlag = false;
       for (var source : sources) {
         if (!KoLmafia.permitsContinue()) {
+          Maximizer.publishResults();
           return;
         }
 
@@ -1732,16 +1736,29 @@ public class Maximizer {
         if (orFlag) {
           text = "...or " + text;
         }
-        Maximizer.boosts.add(new Boost(cmd, text, effect, hasEffect, item, delta, isSpecial));
+        Maximizer.results.add(new Boost(cmd, text, effect, hasEffect, item, delta, isSpecial));
         orFlag = true;
       }
     }
 
-    if (Maximizer.boosts.size() == 0) {
-      Maximizer.boosts.add(new Boost("", "(nothing useful found)", Slot.HAT, null, 0.0));
+    if (Maximizer.results.isEmpty()) {
+      Maximizer.results.add(new Boost("", "(nothing useful found)", Slot.HAT, null, 0.0));
     }
 
-    Maximizer.boosts.sort();
+    Collections.sort(Maximizer.results);
+    Maximizer.publishResults();
+  }
+
+  // Shows the suggestions from the maximization that just finished.
+  private static void publishResults() {
+    List<Boost> finished = Maximizer.results;
+    Runnable publish =
+        () -> {
+          Maximizer.boosts.clear();
+          Maximizer.boosts.addAll(finished);
+        };
+
+    UserInterfaceManager.get().invokeAndWait(publish);
   }
 
   private static EquipScope emitSlot(
@@ -1764,7 +1781,7 @@ public class Maximizer {
           boost.execute(true);
           if (!KoLmafia.permitsContinue()) equipScope = EquipScope.SPECULATE_INVENTORY;
         } else {
-          Maximizer.boosts.add(boost);
+          Maximizer.results.add(boost);
         }
       }
     }
@@ -1807,7 +1824,7 @@ public class Maximizer {
           || equipScope == EquipScope.EQUIP_NOW) {
         return equipScope;
       }
-      Maximizer.boosts.add(
+      Maximizer.results.add(
           new Boost("", "keep " + slotname + ": " + item.getName(), Slot.NONE, item, 0.0));
       return equipScope;
     }
@@ -1865,7 +1882,7 @@ public class Maximizer {
         }
       } else {
         // Otherwise we iterate through the maximization set so far
-        for (Boost boost : Maximizer.boosts) {
+        for (Boost boost : Maximizer.results) {
           if (item.equals(boost.getItem())) {
             count++;
           }
@@ -1983,10 +2000,10 @@ public class Maximizer {
       boost.execute(true);
       if (!KoLmafia.permitsContinue()) {
         equipScope = EquipScope.SPECULATE_INVENTORY;
-        Maximizer.boosts.add(boost);
+        Maximizer.results.add(boost);
       }
     } else {
-      Maximizer.boosts.add(boost);
+      Maximizer.results.add(boost);
     }
     return equipScope;
   }

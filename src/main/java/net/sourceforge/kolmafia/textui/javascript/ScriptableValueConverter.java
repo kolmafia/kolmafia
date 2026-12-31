@@ -35,28 +35,25 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
     this.scope = scope;
   }
 
+  // Rhino decides which string keys need indexed storage. Define own properties directly so
+  // inherited setters (including __proto__) cannot intercept ASH data.
+  private void defineData(ScriptableObject result, String name, Object value) {
+    result.defineOwnProperty(
+        cx, name, new ScriptableObject.DescriptorInfo(true, true, true, value));
+  }
+
   @Override
   protected Scriptable asJavaObject(MapValue mapValue) {
-    Scriptable result = cx.newObject(scope);
+    var result = (ScriptableObject) cx.newObject(scope);
     for (Value key : mapValue.keys()) {
-      Value value = mapValue.aref(key);
-      if (key.getType().equals(DataTypes.STRING_TYPE)
-          || DataTypes.enumeratedTypes.contains(key.getType()) && key.contentString.length() > 0) {
-        ScriptableObject.putProperty(result, key.contentString, asJava(value));
-      } else if (key.getType().equals(DataTypes.INT_TYPE)
-          || DataTypes.enumeratedTypes.contains(key.getType()) && key.contentLong > 0) {
-        ScriptableObject.putProperty(result, (int) key.contentLong, asJava(value));
-      } else {
-        throw new ValueConverterException(
-            "Maps may only have keys of type string, int or an enumerated type.");
-      }
+      defineData(result, propertyName(key), asJava(mapValue.aref(key)));
     }
     return result;
   }
 
   @Override
   protected Scriptable asJavaObject(RecordValue recordValue) {
-    Scriptable result = cx.newObject(scope);
+    var result = (ScriptableObject) cx.newObject(scope);
     for (Value key : recordValue.keys()) {
       Value value = recordValue.aref(key);
       String keyString = key.contentString;
@@ -65,7 +62,7 @@ public class ScriptableValueConverter extends ValueConverter<Scriptable> {
       } else if (!key.getType().equals(DataTypes.STRING_TYPE)) {
         throw new ValueConverterException("Records may only have string keys.");
       }
-      ScriptableObject.putProperty(result, keyString, asJava(value));
+      defineData(result, keyString, asJava(value));
     }
     return result;
   }

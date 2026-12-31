@@ -368,6 +368,15 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
       assertContinueState();
       assertThat(output, containsString("Returned: 0.0"));
     }
+
+    @Test
+    void handlesItemNamesWithHtmlEntities() {
+      // black garden ros&eacute;: 2 drunkenness, 8-10 adventures.
+      String output = execute("expected_adventures($item[black garden rosé])");
+
+      assertContinueState();
+      assertThat(output, containsString("Returned: 9.0"));
+    }
   }
 
   @Nested
@@ -453,6 +462,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
         client.addResponse(302, Map.of("location", List.of("choice.php?forceoption=0")), "");
         client.addResponse(200, "huh?");
         String output = execute("expected_cold_medicine_cabinet()");
+        assertErrorState();
         assertThat(
             output,
             equalTo(
@@ -2032,7 +2042,12 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
         default:
           break;
       }
-      assertContinueState();
+      // The fake response leaves the two-handed weapon equipped and the off-hand equip fails.
+      if (whichCase.equals("2h")) {
+        assertErrorState();
+      } else {
+        assertContinueState();
+      }
       var requests = getRequests();
       assertFalse(requests.isEmpty());
       int passed = 0;
@@ -2510,6 +2525,7 @@ public class RuntimeLibraryTest extends AbstractCommandTestBase {
           execute("get_items_hash(\"xxxxxx\")").trim(),
           is(
               "get_items_hash: Invalid items source. Valid are inventory, closet, storage, display, shop.\nReturned: -3750763034362895579"));
+      assertErrorState();
     }
   }
 

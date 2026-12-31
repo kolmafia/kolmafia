@@ -16,9 +16,14 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import net.sourceforge.kolmafia.KoLConstants.MafiaState;
 import net.sourceforge.kolmafia.StaticEntity;
+import org.eclipse.jgit.api.Git;
+import org.eclipse.jgit.api.ResetCommand.ResetType;
+import org.eclipse.jgit.api.errors.GitAPIException;
+import org.eclipse.jgit.lib.Constants;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -78,6 +83,14 @@ public class GitManagerTest {
     }
 
     @Test
+    public void shouldFetch() {
+      // there is nothing it can do, but check this doesn't error
+      CliCaller.callCli("git", "fetch");
+      CliCaller.callCli("git", "fetch " + id);
+      assertEquals(MafiaState.CONTINUE, StaticEntity.getContinuationState());
+    }
+
+    @Test
     public void shouldList() {
       String output = CliCaller.callCli("git", "list");
       assertThat(
@@ -103,6 +116,13 @@ public class GitManagerTest {
     public void shouldListAsh() {
       String output = CliCaller.callCli("ash", "git_list()");
       assertThat(output, containsString("0 => " + id));
+    }
+
+    @Test
+    public void shouldFetchAsh() {
+      String output = CliCaller.callCli("ash", "git_fetch(\"" + id + "\")");
+      assertThat(output, containsString("Returned: true"));
+      assertEquals(MafiaState.CONTINUE, StaticEntity.getContinuationState());
     }
 
     @Test
@@ -329,6 +349,52 @@ public class GitManagerTest {
       assertThat(output, containsString("Project " + remove + " removed"));
 
       assertFalse(Files.exists(Paths.get("scripts", "shared")));
+    }
+  }
+
+  @Nested
+  public class OutdatedTests {
+    private static final String branch = "third-branch";
+    private static final String id = "midgleyc-mafia-script-install-test-" + branch;
+
+    @BeforeAll
+    public static void cloneRepo() {
+      installGit(id, "https://github.com/midgleyc/mafia-script-install-test.git " + branch, false);
+    }
+
+    @AfterAll
+    public static void removeRepo() {
+      removeGitIfExists(id);
+    }
+
+    @BeforeEach
+    public void rewindOneCommit() throws IOException, GitAPIException {
+      // simulate a remote that gained a commit since the last fetch
+      var trackingRef = Constants.R_REMOTES + "origin/" + branch;
+      try (var git = Git.open(Paths.get("git", id).toFile())) {
+        git.fetch().setDepth(2).call();
+        var repo = git.getRepository();
+        var parent = repo.resolve(trackingRef + "~1");
+        git.reset().setMode(ResetType.SOFT).setRef(parent.name()).call();
+        var trackingUpdate = repo.updateRef(trackingRef);
+        trackingUpdate.setNewObjectId(parent);
+        trackingUpdate.forceUpdate();
+      }
+    }
+
+    @Test
+    public void shouldCheckUpdatedBeforeFetch() {
+      String output = CliCaller.callCli("ash", "git_at_head(\"" + id + "\")");
+      assertThat(output, containsString("Returned: true"));
+      assertEquals(MafiaState.CONTINUE, StaticEntity.getContinuationState());
+    }
+
+    @Test
+    public void shouldCheckNotUpdatedAfterFetch() {
+      CliCaller.callCli("ash", "git_fetch(\"" + id + "\")");
+      String output = CliCaller.callCli("ash", "git_at_head(\"" + id + "\")");
+      assertThat(output, containsString("Returned: false"));
+      assertEquals(MafiaState.CONTINUE, StaticEntity.getContinuationState());
     }
   }
 

@@ -1,9 +1,7 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
-import java.util.Arrays;
 import java.util.List;
 import net.sourceforge.kolmafia.KoLmafia;
-import net.sourceforge.kolmafia.textui.DataTypes;
 import net.sourceforge.kolmafia.textui.Parser;
 import net.sourceforge.kolmafia.textui.Rng;
 import net.sourceforge.kolmafia.textui.ScriptRuntime;
@@ -45,27 +43,13 @@ public abstract class AshStub extends BaseFunction {
     ScriptableValueConverter coercer = new ScriptableValueConverter(cx, scope);
     Value ashReturnValue;
     try {
-      var functionWithArgs =
-          coercer.findMatchingFunctionConvertArgs(getAllFunctions(), ashFunctionName, args);
-      if (functionWithArgs == null || functionWithArgs.function() == null) {
-        // Convert arguments as best we can, and return undefined.
-        var ashArgsGuess =
-            Arrays.stream(args)
-                .map(
-                    (arg) -> {
-                      try {
-                        Value value = coercer.fromJava(arg);
-                        return value == null ? new Value(DataTypes.ANY_TYPE) : value;
-                      } catch (ValueConverter.ValueConverterException _) {
-                        return new Value(DataTypes.ANY_TYPE);
-                      }
-                    })
-                .toList();
+      var call = coercer.convertArguments(getAllFunctions(), ashFunctionName, args);
+      if (call.function() == null) {
         throw controller.runtimeException(
-            Parser.undefinedFunctionMessage(ashFunctionName, ashArgsGuess));
+            Parser.undefinedFunctionMessage(ashFunctionName, call.ashArgs()));
       }
 
-      ashReturnValue = execute(functionWithArgs.function(), functionWithArgs.ashArgs());
+      ashReturnValue = execute(call.function(), call.ashArgs());
     } catch (ValueConverter.ValueConverterException e) {
       throw controller.runtimeException(e.getMessage());
     }

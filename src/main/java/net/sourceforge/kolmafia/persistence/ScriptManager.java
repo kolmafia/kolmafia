@@ -9,7 +9,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.stream.Stream;
 import net.java.dev.spellcast.utilities.DataUtilities;
 import net.java.dev.spellcast.utilities.LockableListModel;
@@ -25,10 +27,32 @@ import org.tmatesoft.svn.core.SVNException;
 import org.tmatesoft.svn.core.SVNURL;
 
 public class ScriptManager {
+  private static volatile boolean scriptsCompiled = false;
+
   private ScriptManager() {}
 
   public static final void compileScripts() {
-    KoLConstants.scripts.clear();
+    List<File> scripts = findScripts();
+
+    synchronized (KoLConstants.scripts) {
+      KoLConstants.scripts.clear();
+      KoLConstants.scripts.addAll(scripts);
+      scriptsCompiled = true;
+    }
+  }
+
+  public static final List<File> getScripts() {
+    if (!scriptsCompiled) {
+      compileScripts();
+    }
+
+    synchronized (KoLConstants.scripts) {
+      return List.copyOf(KoLConstants.scripts);
+    }
+  }
+
+  private static List<File> findScripts() {
+    List<File> scripts = new ArrayList<>();
 
     // Get the list of files in the current directory or build from MRU
 
@@ -42,12 +66,17 @@ public class ScriptManager {
 
     for (File file : scriptList) {
       if (!ScriptManager.shouldAddScript(file)) {
-      } else if (file.isDirectory()) {
-        KoLConstants.scripts.add(directoryIndex++, file);
+        continue;
+      }
+
+      if (file.isDirectory()) {
+        scripts.add(directoryIndex++, file);
       } else {
-        KoLConstants.scripts.add(file);
+        scripts.add(file);
       }
     }
+
+    return scripts;
   }
 
   public static final boolean shouldAddScript(final File script) {

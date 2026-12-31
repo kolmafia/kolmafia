@@ -148,11 +148,12 @@ public abstract class Function extends Symbol {
   }
 
   private boolean paramsMatchNoVararg(final List<? extends TypedNode> params, MatchType match) {
-    Iterator<VariableReference> refIterator = this.getVariableReferences().iterator();
-    Iterator<? extends TypedNode> valIterator = params.iterator();
+    var references = this.getVariableReferences();
+    int count = references.size();
+    if (count != params.size()) return false;
 
-    while (refIterator.hasNext() && valIterator.hasNext()) {
-      VariableReference currentParam = refIterator.next();
+    for (int i = 0; i < count; ++i) {
+      VariableReference currentParam = references.get(i);
       Type paramType = currentParam.getType();
 
       if (paramType == null) {
@@ -163,7 +164,7 @@ public abstract class Function extends Symbol {
             "VarArgType should not be present in non-vararg function. This is a bug.");
       }
 
-      TypedNode currentValue = valIterator.next();
+      TypedNode currentValue = params.get(i);
       Type valueType = currentValue.getType();
 
       switch (match) {
@@ -185,10 +186,6 @@ public abstract class Function extends Symbol {
           }
           break;
       }
-    }
-
-    if (refIterator.hasNext() || valIterator.hasNext()) {
-      return false;
     }
 
     return true;

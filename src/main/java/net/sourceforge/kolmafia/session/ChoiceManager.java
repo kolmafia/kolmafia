@@ -266,6 +266,7 @@ public abstract class ChoiceManager {
       }
 
       if (ChoiceManager.invokeChoiceAdventureScript(choice, responseText)) {
+        if (!KoLmafia.permitsContinue()) return;
         if (FightRequest.choiceFollowsFight) {
           // The choice redirected to a fight, which was immediately lost,
           // but which leads to another choice.
@@ -330,15 +331,13 @@ public abstract class ChoiceManager {
     parameters[0] = choice;
     parameters[1] = responseText;
 
-    boolean executeTopLevel = functionName.equals("main");
-
     KoLmafiaASH.logScriptExecution(
         "Starting choice adventure script: ", scriptFile.getName(), interpreter);
 
     // Since we are automating, let the script execute without interruption
     KoLmafia.forceContinue();
 
-    interpreter.execute(functionName, parameters, executeTopLevel);
+    interpreter.executeHook(functionName, parameters);
     KoLmafiaASH.logScriptExecution(
         "Finished choice adventure script: ", scriptFile.getName(), interpreter);
 

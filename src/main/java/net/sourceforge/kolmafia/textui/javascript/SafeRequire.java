@@ -27,6 +27,24 @@ public class SafeRequire extends Require {
   private static final long serialVersionUID = 1L;
 
   private final Scriptable stdLib;
+  private boolean mainDeclared;
+
+  boolean declaresMain() {
+    return mainDeclared;
+  }
+
+  private static Object recordMain(Context cx, Scriptable scope, Scriptable receiver) {
+    // Main is declared if this module's own scope has a main
+    if (scope.has("main", scope)
+        // and its require is a SafeRequire loader
+        && ScriptableObject.getProperty(scope, "require") instanceof SafeRequire loader
+        // and this module is the entry script, not a dependency
+        && loader.get("main", loader) instanceof Scriptable entry
+        && entry == ScriptableObject.getProperty(scope, "module")) {
+      loader.mainDeclared = true;
+    }
+    return null;
+  }
 
   public SafeRequire(Context cx, Scriptable nativeScope, Scriptable stdLib) {
     super(
@@ -34,7 +52,7 @@ public class SafeRequire extends Require {
         nativeScope,
         new SoftCachingModuleScriptProvider(new KoLmafiaUrlModuleSourceProvider()),
         new ScopeIsolationScript(nativeScope),
-        new MainWarningScript(),
+        SafeRequire::recordMain,
         true);
     this.stdLib = stdLib;
   }

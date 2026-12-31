@@ -9,7 +9,7 @@ import net.sourceforge.kolmafia.scripts.git.GitManager;
 public class GitCommand extends AbstractCommand {
   public GitCommand() {
     this.usage =
-        " checkout <giturl> [<branch>] | update [<project>] | list [<project>] | delete <project> | sync <project> - install/update/manage git projects.";
+        " checkout <giturl> [<branch>] | update [<project>] | fetch [<project>] | list [<project>] | delete <project> | sync <project> - install/update/manage git projects.";
   }
 
   @Override
@@ -23,6 +23,7 @@ public class GitCommand extends AbstractCommand {
     switch (params[0]) {
       case "checkout" -> checkout(params);
       case "update" -> update(params);
+      case "fetch" -> fetch(params);
       case "list" -> list(params);
       case "delete" -> delete(params);
       case "sync" -> sync(params);
@@ -56,6 +57,14 @@ public class GitCommand extends AbstractCommand {
       return;
     }
     GitManager.update(params[1]);
+  }
+
+  private void fetch(String[] params) {
+    if (params.length == 1) {
+      GitManager.fetchAll();
+      return;
+    }
+    GitManager.fetch(params[1]);
   }
 
   private void list(String[] params) {

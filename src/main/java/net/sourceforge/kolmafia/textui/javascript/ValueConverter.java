@@ -1,6 +1,8 @@
 package net.sourceforge.kolmafia.textui.javascript;
 
+import java.math.BigInteger;
 import java.util.ArrayList;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -34,6 +36,18 @@ public abstract class ValueConverter<ObjectType> {
     public ValueConverterException(String message) {
       super(message);
     }
+  }
+
+  protected static String propertyName(Value key) {
+    var type = key.getType();
+    if (type.equals(DataTypes.STRING_TYPE)) return key.contentString;
+    if (type.equals(DataTypes.INT_TYPE)) return Long.toString(key.contentLong);
+    if (DataTypes.enumeratedTypes.contains(type)) {
+      if (key.contentString != null && !key.contentString.isEmpty()) return key.contentString;
+      if (key.contentLong > 0) return Long.toString(key.contentLong);
+    }
+    throw new ValueConverterException(
+        "Maps may only have keys of type string, int or an enumerated type.");
   }
 
   protected abstract ObjectType asJavaObject(MapValue mapValue);
@@ -95,6 +109,22 @@ public abstract class ValueConverter<ObjectType> {
     }
   }
 
+  private IdentityHashMap<Object, Boolean> conversionPath;
+
+  private Value convertAggregate(Object object, Type typeHint) {
+    if (conversionPath == null) conversionPath = new IdentityHashMap<>();
+    if (conversionPath.put(object, true) != null) {
+      throw new ValueConverterException("Circular reference in JavaScript object or array.");
+    }
+    try {
+      return object instanceof Map<?, ?> map
+          ? convertJavaMap(map, typeHint)
+          : convertJavaArray((List<?>) object, typeHint);
+    } finally {
+      conversionPath.remove(object);
+    }
+  }
+
   private MapValue convertJavaMap(Map<?, ?> javaMap, Type typeHint) {
     if (javaMap.size() == 0) {
       if (typeHint instanceof AggregateType aggregateTypeHint && aggregateTypeHint.getSize() < 0) {
@@ -105,26 +135,9 @@ public abstract class ValueConverter<ObjectType> {
       }
     }
 
-    Type dataType = null;
-    Type indexType = null;
-    for (Entry<?, ?> entry : javaMap.entrySet()) {
-      Value key = fromJava(entry.getKey());
-      Value value = fromJava(entry.getValue());
-
-      dataType = value != null ? value.getType() : null;
-      indexType = key != null ? key.getType() : null;
-      if (indexType != null && indexType.equals(DataTypes.FLOAT_TYPE)) {
-        // Convert float index to int, since it doesn't make sense in JS anyway.
-        indexType = DataTypes.INT_TYPE;
-      }
-      break;
-    }
-    if (dataType == null) {
-      dataType = DataTypes.ANY_TYPE;
-    }
-    if (indexType == null) {
-      indexType = DataTypes.ANY_TYPE;
-    }
+    Type dataType = DataTypes.ANY_TYPE;
+    Type indexType = DataTypes.ANY_TYPE;
+    boolean hasStringKey = javaMap.keySet().stream().anyMatch(CharSequence.class::isInstance);
 
     Map<Value, Value> underlyingMap = new TreeMap<>();
     for (Entry<?, ?> entry : javaMap.entrySet()) {
@@ -140,9 +153,13 @@ public abstract class ValueConverter<ObjectType> {
         throw new ValueConverterException(
             "Null / undefined values in JS objects cannot be converted to ASH.");
       }
-      Value keyCoerced = coerce(key, indexType);
-
-      underlyingMap.put(keyCoerced, value);
+      if (underlyingMap.isEmpty()) {
+        dataType = value.getType();
+        indexType = hasStringKey ? DataTypes.STRING_TYPE : key.getType();
+        // Convert float index to int, since it doesn't make sense in JS anyway.
+        if (indexType.equals(DataTypes.FLOAT_TYPE)) indexType = DataTypes.INT_TYPE;
+      }
+      underlyingMap.put(coerce(key, indexType), value);
     }
 
     return new MapValue(new AggregateType(dataType, indexType), underlyingMap);
@@ -157,18 +174,18 @@ public abstract class ValueConverter<ObjectType> {
       }
     }
 
-    Value firstElement = fromJava(javaArray.getFirst());
-    Type elementType = firstElement == null ? DataTypes.ANY_TYPE : firstElement.getType();
-    List<Value> result = new ArrayList<>();
+    List<Value> result = new ArrayList<>(javaArray.size());
     for (Object element : javaArray) {
-      if (element == null) {
+      var value = fromJava(element);
+      if (value == null) {
         throw new ValueConverterException(
             "Null / undefined values in JS arrays cannot be converted to ASH.");
       }
 
-      result.add(fromJava(element));
+      result.add(value);
     }
-    return new ArrayValue(new AggregateType(elementType, javaArray.size()), result);
+    Type elementType = result.getFirst().getType();
+    return new ArrayValue(new AggregateType(elementType, result.size()), result);
   }
 
   public Value fromJava(Object object, Type typeHint) {
@@ -181,6 +198,8 @@ public abstract class ValueConverter<ObjectType> {
         || object instanceof Long
         || object instanceof Double d && JavascriptNumbers.isDoubleSafeInteger(d)) {
       return DataTypes.makeIntValue(((Number) object).longValue());
+    } else if (object instanceof BigInteger number && number.bitLength() < 64) {
+      return DataTypes.makeIntValue(number.longValue());
     } else if (object instanceof Number) {
       return DataTypes.makeFloatValue(((Number) object).doubleValue());
     } else if (object instanceof CharSequence && Objects.equals(typeHint, DataTypes.BUFFER_TYPE)) {
@@ -192,10 +211,8 @@ public abstract class ValueConverter<ObjectType> {
       return DataTypes.makeStringValue(object.toString());
     } else if (object instanceof MonsterData) {
       return DataTypes.makeMonsterValue((MonsterData) object);
-    } else if (object instanceof Map) {
-      return convertJavaMap((Map<?, ?>) object, typeHint);
-    } else if (object instanceof List) {
-      return convertJavaArray((List<?>) object, typeHint);
+    } else if (object instanceof Map<?, ?> || object instanceof List<?>) {
+      return convertAggregate(object, typeHint);
     } else if (object instanceof Value value) {
       return value;
     } else if (object instanceof Rng rng) {
@@ -212,6 +229,11 @@ public abstract class ValueConverter<ObjectType> {
 
   public FunctionWithArgs findMatchingFunctionConvertArgs(
       FunctionList functions, String functionName, Object[] args) {
+    var call = convertArguments(functions, functionName, args);
+    return call.function() == null ? null : call;
+  }
+
+  FunctionWithArgs convertArguments(FunctionList functions, String functionName, Object[] args) {
     if (bufferFunctions.contains(functionName)) {
       // Manually convert string to buffer, since findMatchingFunction cannot match a string
       // argument to a
@@ -253,7 +275,7 @@ public abstract class ValueConverter<ObjectType> {
     }
 
     Function function = functions.findMatchingFunction(functionName, ashArgs, true);
-    if (function == null) return null;
+    if (function == null) return new FunctionWithArgs(null, ashArgs);
 
     // Second, infer the type for any ANY_TYPE arguments from the closest function match.
     boolean argsChanged = false;

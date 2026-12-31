@@ -125,6 +125,15 @@ public class JSONValueConverterTest {
     }
 
     @Test
+    void preservesFullWidthIntegerKeys() {
+      var map =
+          Map.of(new Value(2), new Value("small"), new Value(4294967298L), new Value("large"));
+      var value = new MapValue(DataTypes.INT_TO_STRING_TYPE, map);
+      var converted = (JSONObject) JSONValueConverter.asJSON(value);
+      assertThat(converted, allOf(hasEntry("2", "small"), hasEntry("4294967298", "large")));
+    }
+
+    @Test
     public void testMapTypeWithItemKeys() {
       Map<Value, Value> map =
           Map.of(

@@ -252,6 +252,7 @@ public class ProxyRecordValue extends RecordValue {
             .add("maxmp", DataTypes.INT_TYPE)
             .add("dailyusesleft", DataTypes.INT_TYPE)
             .add("notes", DataTypes.STRING_TYPE)
+            .add("attributes", new AggregateType(DataTypes.STRING_TYPE, 0))
             .add("quest", DataTypes.BOOLEAN_TYPE)
             .add("gift", DataTypes.BOOLEAN_TYPE)
             .add("tradeable", DataTypes.BOOLEAN_TYPE)
@@ -497,6 +498,26 @@ public class ProxyRecordValue extends RecordValue {
      */
     public String get_notes() {
       return ConsumablesDatabase.getNotes(this.contentString);
+    }
+
+    /**
+     * Returns the item's attributes as a list of strings.
+     *
+     * @return The attributes
+     */
+    public Value get_attributes() {
+      var attrs = ItemDatabase.getAttributes((int) this.contentLong);
+      var list = new ArrayList<String>();
+      for (var attr : attrs) {
+        if (attr == Attribute.TRADEABLE
+            || attr == Attribute.DISCARDABLE
+            || attr == Attribute.QUEST
+            || attr == Attribute.GIFT) {
+          continue;
+        }
+        list.add(attr.description);
+      }
+      return DataTypes.makeStringArrayValue(list);
     }
 
     /**

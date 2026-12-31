@@ -15,7 +15,6 @@ import net.sourceforge.kolmafia.listener.Listener;
 import net.sourceforge.kolmafia.listener.PreferenceListenerRegistry;
 import net.sourceforge.kolmafia.persistence.ScriptManager;
 import net.sourceforge.kolmafia.preferences.Preferences;
-import net.sourceforge.kolmafia.swingui.GenericFrame;
 
 /** A special class which renders the list of available scripts. */
 public class ScriptMenu extends JMenu implements Listener {
@@ -33,12 +32,11 @@ public class ScriptMenu extends JMenu implements Listener {
 
   @Override
   public void update() {
-    GenericFrame.compileScripts();
     SwingUtilities.invokeLater(this::init);
   }
 
   public void refresh() {
-    GenericFrame.compileScripts();
+    ScriptManager.compileScripts();
     if (this.getParent() instanceof GlobalMenuBar) {
       SwingUtilities.invokeLater(this::finishRefresh);
     } else {
@@ -73,8 +71,7 @@ public class ScriptMenu extends JMenu implements Listener {
     if (useMRUList) {
       files = List.copyOf(KoLConstants.scriptMRUList.listAsFiles());
     } else {
-      GenericFrame.compileScripts();
-      files = List.copyOf(KoLConstants.scripts);
+      files = ScriptManager.getScripts();
     }
 
     if (files.size() == 0) {
