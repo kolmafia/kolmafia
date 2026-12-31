@@ -1127,6 +1127,14 @@ public class EatItemRequest extends UseItemRequest {
     // If you had mayo in your mouth, you do no longer
     Preferences.setString("mayoInMouth", "");
 
+    boolean gluttonyRefund = responseText.contains("your tummy is adapted to huge meals");
+    if (gluttonyRefund) {
+      Preferences.setBoolean("_gluttonyEnthusiastUsed", true);
+      if (Preferences.getBoolean("showGainsPerUnit")) {
+        ConcoctionDatabase.getUsables().sort();
+      }
+    }
+
     // If the user has fullness display turned on ( "You gain x
     // Fullness" ) DON'T touch fullness here.  It is handled in
     // ResultProcessor.
@@ -1136,6 +1144,10 @@ public class EatItemRequest extends UseItemRequest {
 
       // The Mayodiol kicks in and converts some of what you just ate into pure ethanol.
       if (responseText.contains("Mayodiol kicks in")) {
+        fullnessUsed -= 1;
+      }
+
+      if (gluttonyRefund) {
         fullnessUsed -= 1;
       }
 
