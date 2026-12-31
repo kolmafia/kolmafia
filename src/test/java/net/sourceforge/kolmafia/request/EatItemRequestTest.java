@@ -19,6 +19,7 @@ import net.sourceforge.kolmafia.AdventureResult;
 import net.sourceforge.kolmafia.AscensionClass;
 import net.sourceforge.kolmafia.AscensionPath;
 import net.sourceforge.kolmafia.KoLCharacter;
+import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.RequestThread;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
@@ -382,6 +383,132 @@ class EatItemRequestTest {
       var text = RequestLoggerOutput.stopStream();
       assertThat("dietingPillCharges", isSetTo(3 - count));
       assertThat(text, containsString("You used " + logPhrase + " with your food"));
+    }
+  }
+
+  @Nested
+  class PartialConsumption {
+    private static final int FOOD = ItemPool.get("wet stew").getItemId();
+    private static final String EAT_FOOD = "inv_eat.php?whichitem=" + FOOD + "&quantity=";
+    private static final String SEPARATOR = "<center><b>and then...</b></center>";
+    private Cleanups cleanups;
+
+    enum Refund {
+      GLUTTONY,
+      MAYODIOL
+    }
+
+    @BeforeEach
+    void setUp() {
+      cleanups = new Cleanups(withContinuationState(), withFullness(4), withItem(FOOD, 20));
+    }
+
+    @AfterEach
+    void tearDown() {
+      cleanups.close();
+    }
+
+    private String response(String first, String second, boolean partial) {
+      return "<blockquote>"
+          + first
+          + "</blockquote>"
+          + SEPARATOR
+          + "<blockquote>"
+          + second
+          + "</blockquote>"
+          + (partial ? SEPARATOR + "<blockquote>You're too full to eat that.</blockquote>" : "");
+    }
+
+    @ParameterizedTest
+    @CsvSource({"GLUTTONY,false", "MAYODIOL,false", "GLUTTONY,true"})
+    void tracksPartialConsumptionWithRefund(Refund refund, boolean showFullness) {
+      var food = ItemPool.get(FOOD);
+      String fullness = showFullness ? "<center>You gain 6 Fullness.</center>" : "";
+      String refundMessage =
+          refund == Refund.GLUTTONY
+              ? "You're so into gluttony that your tummy is adapted to huge meals."
+              : "The Mayodiol kicks in and converts some of what you just ate into pure ethanol.";
+      String first =
+          "You eat the wet stew."
+              + fullness
+              + "<p>"
+              + refundMessage
+              + "</p>"
+              + (showFullness ? "<center>You lose 1 Fullness.</center>" : "");
+      String second = "You eat the wet stew." + fullness;
+
+      cleanups.add(
+          new Cleanups(
+              withProperty("allowNegativeTally", true),
+              withProperty("mayoInMouth", refund == Refund.MAYODIOL ? "Mayodiol" : ""),
+              withProperty("_gluttonyEnthusiastUsed", false),
+              withProperty("universalSeasoningActive", true),
+              withNextResponse(200, response(first, second, true))));
+      if (refund == Refund.GLUTTONY) {
+        cleanups.add(withSkill(SkillPool.GLUTTONY_ENTHUSIAST));
+      }
+      int initialTally = food.getCount(KoLConstants.tally);
+      new GenericRequest(EAT_FOOD + 3).run();
+
+      assertThat(KoLCharacter.getFullness(), is(15));
+      assertThat(InventoryManager.getCount(food.getItemId()), is(18));
+      assertThat(food.getCount(KoLConstants.tally), is(initialTally - 2));
+      assertThat("_gluttonyEnthusiastUsed", isSetTo(refund == Refund.GLUTTONY));
+      assertThat("mayoInMouth", isSetTo(""));
+      assertThat("universalSeasoningActive", isSetTo(false));
+    }
+
+    @ParameterizedTest
+    @CsvSource({"false,false", "false,true", "true,false", "true,true"})
+    void tracksMultipleMayodiolRefunds(boolean partial, boolean showFullness) {
+      String fullness =
+          showFullness
+              ? "<center>You gain 6 Fullness.</center><center>You lose 1 Fullness.</center>"
+              : "";
+      String serving =
+          "You eat the wet stew."
+              + "Your Mayo Minder beeps, reminding you to squirt some mayonnaise."
+              + "The Mayodiol kicks in and converts some of what you just ate into pure ethanol."
+              + fullness;
+      cleanups.add(
+          new Cleanups(
+              withItem(ItemPool.MAYODIOL, 2),
+              withProperty("mayoLevel", 0),
+              withNextResponse(200, response(serving, serving, partial))));
+      int quantity = partial ? 3 : 2;
+      new GenericRequest(EAT_FOOD + quantity).run();
+      assertThat(KoLCharacter.getFullness(), is(14));
+      assertThat(InventoryManager.getCount(FOOD), is(18));
+      assertThat(InventoryManager.getCount(ItemPool.MAYODIOL), is(0));
+    }
+
+    @Test
+    void doesNotConsumeFoodOrHelpersWhenRejected() {
+      cleanups.add(
+          new Cleanups(
+              withProperty("mayoInMouth", "Mayodiol"),
+              withProperty("universalSeasoningActive", true),
+              withNextResponse(200, "You're too full to eat that.")));
+      new GenericRequest(EAT_FOOD + 3).run();
+      assertThat(KoLCharacter.getFullness(), is(10));
+      assertThat(InventoryManager.getCount(FOOD), is(20));
+      assertThat("mayoInMouth", isSetTo("Mayodiol"));
+      assertThat("universalSeasoningActive", isSetTo(true));
+      assertThat(UseItemRequest.lastUpdate, is("Consumption limit reached."));
+    }
+
+    @Test
+    void tracksItemSpecificEffectsAfterPartialConsumption() {
+      KoLCharacter.setFullness(11);
+      String serving = "You eat some soybean futures.";
+      cleanups.add(
+          new Cleanups(
+              withItem(ItemPool.SOYBEAN_FUTURES, 3),
+              withProperty("soybeanFuturesEaten", 0),
+              withNextResponse(200, response(serving, serving, true))));
+      new GenericRequest("inv_eat.php?whichitem=" + ItemPool.SOYBEAN_FUTURES + "&quantity=3").run();
+      assertThat(InventoryManager.getCount(ItemPool.SOYBEAN_FUTURES), is(1));
+      assertThat("soybeanFuturesEaten", isSetTo(2));
     }
   }
 
