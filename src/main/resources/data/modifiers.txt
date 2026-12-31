@@ -5146,17 +5146,17 @@ Throne	Baby Sandworm	Maximum HP / MP: +10
 Throne	Baby Skeleton	Damage vs. Skeletons: 50
 Throne	Baby Yeti	Spell Damage Percent: +10
 Throne	Baby Z-Rex	Muscle Experience: +2
-Throne	Bad Vibe	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Bad Vibe	All Resistance: +2
 Throne	Bark Scorpion	Monster Level: +10
 Throne	Barrrnacle	Familiar Weight: +5
-Throne	Bile-Drowned Soul
+Throne	Bile-Drowned Soul	Stench Spell Damage: +30
 Throne	Black Cat	All Attributes: -10, Drops Meat
 Throne	Blavious Kloop	Maximum HP / MP: +10
 Throne	Blood-Faced Volleyball	Moxie Experience: +2
 Throne	Bloovian Groose	Maximum HP / MP: +10
 Throne	Bowlet	none
 Throne	BRICKO chick	All Attributes Percent: +10, Drops Items
-Throne	Bulky Buddy Box	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Bulky Buddy Box	All Resistance: +2
 Throne	Burly Bodyguard	none
 Throne	Casagnova Gnome	Meat Drop: +20
 Throne	Cat Burglar	Item Drop: +10
@@ -5179,7 +5179,7 @@ Throne	Crimbo Elf	Weapon Damage: +10, Drops Items
 Throne	Crimbo P. R. E. S. S. I. E.	All Attributes: +10
 Throne	Crimbo Shrub	All Attributes: +10
 Throne	Cuddlefish	Initiative: +20
-Throne	Cute Skeletal Dinosaur	
+Throne	Cute Skeletal Dinosaur	none
 Throne	Cute Meteor	Hot Damage: +15
 Throne	Cymbal-Playing Monkey	Moxie Experience: +2
 Throne	Dancing Frog	Meat Drop: +20
@@ -5198,16 +5198,16 @@ Throne	Emberiza Aureola	Cold Resistance: +2
 Throne	Emo Squid	Initiative: +20
 Throne	Evil Teddy Bear	Initiative: +20
 Throne	Evolving Organism	none
-Throne	Exotic Parrot	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Exotic Parrot	All Resistance: +2
 Throne	Fancypants Scarecrow	none
 Throne	Feather Boa Constrictor	Initiative: +20
 Throne	Feral Kobold	Item Drop: +15, Drops Meat
 Throne	Fist Turkey	Weapon Damage: +20
-Throne	Flame-Broiled Soul
+Throne	Flame-Broiled Soul	Hot Spell Damage: +30
 Throne	Flaming Face	Cold Resistance: +3
 Throne	Flaming Gravy Fairy	Hot Damage: +20, Drops Items
 Throne	Flaming Leafcutter Ant	Hot Damage: +5
-Throne	Flash-Frozen Soul
+Throne	Flash-Frozen Soul	Cold Spell Damage: +30
 Throne	Foul Ball	Stench Damage: +33
 Throne	Frozen Gravy Fairy	Cold Damage: +20, Drops Items
 Throne	Frumious Bandersnatch	Experience: +2
@@ -5230,7 +5230,7 @@ Throne	Grey Goose	Weapon Damage: +10
 Throne	Grim Brother	Combat Rate: +5, Drops Items, Variable
 Throne	Grimstone Golem	Combat Rate: -5, Drops Items, Variable
 Throne	Grinning Turtle	Muscle Experience: +2
-Throne	Gross Prophet	
+Throne	Gross Prophet	Weapon Damage: +10
 Throne	Grouper Groupie	Meat Drop: +20
 Throne	Grue	Mysticality Percent: +15
 Throne	Hand Turkey	Meat Drop: +20, Drops Meat
@@ -5242,8 +5242,8 @@ Throne	Helix Fossil	none
 Throne	Hippo Ballerina	Meat Drop: +20
 Throne	Hobo in Sheep's Clothing	Experience: +3, Drops Items
 Throne	Hobo Monkey	Meat Drop: +25
-Throne	Holiday Log	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
-Throne	Homemade Robot	none
+Throne	Holiday Log	All Resistance: +2
+Throne	Homemade Robot	Maximum HP: +1
 Throne	Hovering Skull	Moxie Experience: +2
 Throne	Hovering Sombrero	Mysticality Experience: +2
 Throne	Howling Balloon Monkey	Spell Damage Percent: +10
@@ -5258,7 +5258,7 @@ Throne	Jitterbug	Meat Drop: +20
 Throne	Jumpsuited Hound Dog	Weapon Damage: +20
 Throne	Killer Bee	Muscle Experience: +2
 Throne	Knob Goblin Organ Grinder	Meat Drop: +25, Drops Meat
-Throne	Lard-Bound Soul
+Throne	Lard-Bound Soul	Sleaze Spell Damage: +30
 Throne	Left-Hand Man	All Attributes Percent: 10
 Throne	Leprechaun	Meat Drop: +20, Drops Meat
 Throne	Levitating Potato	Initiative: +20
@@ -5295,7 +5295,7 @@ Throne	Ninja Pirate Zombie Robot	All Attributes: +10
 Throne	Ninja Snowflake	Moxie Percent: +15
 Throne	Nosy Nose	Moxie Percent: 15
 Throne	O.A.F.	All Attributes: -10
-Throne	Oblivion-Haunted Soul
+Throne	Oblivion-Haunted Soul	Spooky Spell Damage: +30
 Throne	Observer	Item Drop: 10
 Throne	Obtuse Angel	Meat Drop: +20
 Throne	Oily Woim	Item Drop: +10, Drops Meat
@@ -5311,8 +5311,8 @@ Throne	Peppermint Rhino	Weapon Damage Percent: +10
 Throne	Personal Raincloud	All Attributes: +10
 Throne	Pet Anchor	Damage Reduction: 10
 Throne	Pet Cheezling	Spell Damage Percent: +15
-Throne	Pet Coral	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
-Throne	Pet Rock	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Pet Coral	All Resistance: +2
+Throne	Pet Rock	All Resistance: +2
 Throne	Phantom Limb	Spooky Damage: +33
 Throne	Piano Cat	Meat Drop: +20, Drops Items
 Throne	Piranha Plant	MP Regen Min: 2, MP Regen Max: 3, Drops Items
@@ -5371,16 +5371,16 @@ Throne	Sugar Fruit Fairy	Mysticality Experience: +2
 Throne	Sweet Nutcracker	HP / MP Regen Min: 2, HP / MP Regen Max: 8, Drops Items
 Throne	Sword of S Words	Weapon Damage: +25
 Throne	Syncopated Turtle	Initiative: +20
-Throne	Synthetic Rock	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Synthetic Rock	All Resistance: +2
 Throne	Teddy Bear	Initiative: +20
 Throne	Teddy Borg	Initiative: +20
 Throne	Temporal Riftlet	Initiative: +20, Drops Meat
 Throne	Tickle-Me Emilio	All Attributes: +10
 Throne	Tiny Plastic Santa Claus Skeleton	Cold Resistance: +2, Lantern: 1, Lantern Element: "Hot"
-Throne	Toothsome Rock	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2
+Throne	Toothsome Rock	All Resistance: +2
 Throne	Topiary Skunk	Stench Damage: +15
 Throne	Trick-or-Treating Tot	All Attributes: +10, Drops Items, Variable
-Throne	Twitching Space Critter	Hot Resistance: +2, Cold Resistance: +2, Stench Resistance: +2, Spooky Resistance: +2, Sleaze Resistance: +2, Drops Items, Variable
+Throne	Twitching Space Critter	All Resistance: +2, Drops Items, Variable
 Throne	Unconscious Collective	Maximum HP / MP: 10
 Throne	Underworld Bonsai	Spell Damage Percent: +10
 Throne	Uniclops	Mysticality Experience: +2
@@ -5389,7 +5389,7 @@ Throne	Untamed Turtle	Initiative: +20, Drops Items
 Throne	Urchin Urchin	Weapon Damage: +10
 Throne	Vampire Vintner	Maximum HP: +10
 Throne	Warbear Drone	Maximum HP / MP: +15, Drops Items
-Throne	Weeping Cherub Statue	
+Throne	Weeping Cherub Statue	Spooky Damage: +10
 Throne	Wereturtle	Muscle Percent: +15, Drops Meat
 Throne	Wet Paper Tiger	Weapon Damage: +10
 Throne	Whirling Maple Leaf	Spell Damage Percent: +10
