@@ -10465,7 +10465,8 @@ public abstract class RuntimeLibrary {
   }
 
   private static Consumable consumable(final Value item) {
-    return ConsumablesDatabase.getConsumableByName(ItemDatabase.getItemName((int) item.intValue()));
+    return ConsumablesDatabase.getConsumableByName(
+        ItemDatabase.getItemDataName((int) item.intValue()));
   }
 
   public static Value expected_damage(ScriptRuntime controller) {

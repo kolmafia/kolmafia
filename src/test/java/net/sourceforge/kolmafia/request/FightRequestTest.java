@@ -4967,4 +4967,36 @@ public class FightRequestTest {
       }
     }
   }
+
+  @Nested
+  class ClearedLocation {
+    // Genie wishes, pocket wishes, the combat locket, etc. clear the location
+    // before the fight starts, so my_location() should stay "none" until it ends.
+
+    @Test
+    public void keepsLocationClearedWhileFightContinues() {
+      var cleanups =
+          new Cleanups(withLastLocation("Noob Cave"), withNextAdventure("None"), withFight(1));
+
+      try (cleanups) {
+        // A round that does not end the fight
+        parseCombatData("request/test_fight_small_grass.html");
+
+        assertThat("nextAdventure", isSetTo("None"));
+      }
+    }
+
+    @Test
+    public void restoresLocationWhenFightIsOver() {
+      var cleanups =
+          new Cleanups(withLastLocation("Noob Cave"), withNextAdventure("None"), withFight(1));
+
+      try (cleanups) {
+        // A round that wins the fight
+        parseCombatData("request/test_fight_oil_slick.html");
+
+        assertThat("nextAdventure", isSetTo("Noob Cave"));
+      }
+    }
+  }
 }
