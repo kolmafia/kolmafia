@@ -5243,7 +5243,7 @@ Throne	Hippo Ballerina	Meat Drop: +20
 Throne	Hobo in Sheep's Clothing	Experience: +3, Drops Items
 Throne	Hobo Monkey	Meat Drop: +25
 Throne	Holiday Log	All Resistance: +2
-Throne	Homemade Robot	HP: +1
+Throne	Homemade Robot	Maximum HP: +1
 Throne	Hovering Skull	Moxie Experience: +2
 Throne	Hovering Sombrero	Mysticality Experience: +2
 Throne	Howling Balloon Monkey	Spell Damage Percent: +10
