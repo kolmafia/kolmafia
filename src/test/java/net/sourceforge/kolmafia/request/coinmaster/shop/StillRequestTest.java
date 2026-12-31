@@ -127,4 +127,21 @@ public class StillRequestTest {
       assertThat(KoLCharacter.getStillsAvailable(), is(8));
     }
   }
+
+  @Test
+  void visitingTappedOutStillSetsStillsToZero() {
+    var cleanups =
+        new Cleanups(
+            withClass(AscensionClass.DISCO_BANDIT),
+            withSkill("Superhuman Cocktailcrafting"),
+            withAscensions(10),
+            withProperty("lastGuildStoreOpen", 10),
+            withStillsAvailable(10));
+
+    try (cleanups) {
+      ShopRequest.parseResponse("shop.php?whichshop=still", html("request/test_shop_still_0.html"));
+
+      assertThat(KoLCharacter.getStillsAvailable(), is(0));
+    }
+  }
 }

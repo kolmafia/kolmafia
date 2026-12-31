@@ -142,6 +142,14 @@ public interface UserInterface {
     UserInterfaceThread.execute(runnable);
   }
 
+  /**
+   * Runs work on the user interface's thread and waits for it to finish. Without a user interface
+   * thread, runs it right away on the calling thread.
+   */
+  default void invokeAndWait(final Runnable runnable) {
+    runnable.run();
+  }
+
   default boolean confirmWarning(final String title, final String message) {
     return InputFieldUtilities.confirm(message);
   }
