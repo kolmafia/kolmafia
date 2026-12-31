@@ -736,6 +736,12 @@ public class EatItemRequest extends UseItemRequest {
       UseItemRequest.lastUpdate = "Consumption limit reached.";
       KoLmafia.updateDisplay(MafiaState.ERROR, UseItemRequest.lastUpdate);
 
+      // If we have no fullness data for this item, we can't tell what,
+      // if anything, consumption did to our fullness.
+      if (fullness == 0) {
+        return;
+      }
+
       // Each separator before the failure represents a successful eating attempt.
       String separator = "<center><b>and then...</b></center>";
       int couldEat =
