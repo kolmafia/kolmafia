@@ -428,6 +428,12 @@ public class SpecialOutfit implements Comparable<SpecialOutfit> {
   public static void replaceEquipmentInSlot(AdventureResult item, Slot slot) {
     synchronized (SpecialOutfit.class) {
       for (Checkpoint checkpoint : SpecialOutfit.allCheckpoints) {
+        // A familiar item belongs to the current familiar; don't record it in
+        // checkpoints that were taken while a different familiar was active.
+        if (slot == Slot.FAMILIAR
+            && checkpoint.getFamiliarId() != KoLCharacter.getFamiliar().getId()) {
+          continue;
+        }
         if (SlotSet.SLOTS.contains(slot)) {
           checkpoint.set(slot, item);
         }
@@ -448,12 +454,15 @@ public class SpecialOutfit implements Comparable<SpecialOutfit> {
 
   public static class Checkpoint implements AutoCloseable {
     private final EnumMap<Slot, AdventureResult> slots = new EnumMap<>(Slot.class);
+    // The familiar that was active when this checkpoint was taken.
+    private final int familiarId;
 
     private boolean checking;
     private Supplier<Boolean> checkingCallback = null;
 
     public Checkpoint(boolean checking) {
       this.checking = checking;
+      this.familiarId = KoLCharacter.getFamiliar().getId();
       boolean notEmpty = false;
       for (var slot : SlotSet.SLOTS) {
         AdventureResult item = EquipmentManager.getEquipment(slot);
@@ -487,6 +496,10 @@ public class SpecialOutfit implements Comparable<SpecialOutfit> {
       return checking;
     }
 
+    public int getFamiliarId() {
+      return this.familiarId;
+    }
+
     public AdventureResult get(final Slot slot) {
       return this.slots.getOrDefault(slot, null);
     }
@@ -515,6 +528,11 @@ public class SpecialOutfit implements Comparable<SpecialOutfit> {
 
         if (slot == Slot.FAMILIAR) {
           FamiliarData familiar = KoLCharacter.getFamiliar();
+          // The recorded item was worn by a different familiar. That familiar
+          // keeps its own equipment, so don't move it onto the current one.
+          if (familiar.getId() != this.familiarId) {
+            continue;
+          }
           if (familiar == FamiliarData.NO_FAMILIAR) {
             KoLmafia.updateDisplay(MafiaState.ERROR, "You have no familiar with you.");
             continue;
