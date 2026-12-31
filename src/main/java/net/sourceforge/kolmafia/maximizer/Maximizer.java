@@ -1750,10 +1750,7 @@ public class Maximizer {
   }
 
   /**
-   * Shows the suggestions from the maximization that just finished. The maximizer window displays
-   * boosts as a Swing list, so replace its contents in one step on the user interface's thread,
-   * rather than adding suggestions one at a time from the thread doing the maximizing. Swing misses
-   * some of those updates, which can leave the window's list blank.
+   * Shows the suggestions from the maximization that just finished.
    */
   private static void publishResults() {
     List<Boost> finished = Maximizer.results;
