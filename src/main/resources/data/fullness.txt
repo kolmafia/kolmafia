@@ -92,7 +92,7 @@ blood roll-up	1	1	super ultra mega turbo EPIC	20	20-25	20-25	20-25	Vampyre
 blood sausage	2	22	super ultra EPIC	16-18	10-20	10-20	10-20
 blood snowcone	1	1	super ultra mega turbo EPIC	17	15-20	15-20	15-20	Vampyre
 blood-soaked sponge cake	1	1	super ultra mega turbo EPIC	23	25-30	25-30	25-30	Vampyre
-bloodsicle	1	1	awesome	6-8	0	0	0	50 Ice In Your Blood In Your Veins (+100% HP)
+bloodsicle	1	1	awesome	0	0	0	0	50 Ice In Your Blood In Your Veins (+100% HP), Unspaded
 bloodstick	1	1	super ultra mega turbo EPIC	11	5-10	5-10	5-10	Vampyre
 blue velvet cake	3	1	crappy	3	0	0	0
 blueberry muffin	1	1	awesome	4-5	150	150	150	25 All Blued Up (+60% Meat Drop, 2-3 MP Regen, 5-10 HP Regen)
@@ -291,7 +291,7 @@ devil dog	3	1	awesome	11-13	0	0	0	+5 PvP fights, 30 Devil Inside (+30 Hot Damage
 devil hair pasta	4	6	awesome	11-14	13	13	13	SAUCY
 devil's-food cake	3	1	crappy	3	0	0	0
 deviled egg	1	5	EPIC	5-6	2-4	2-4	2-4
-deviled ham	3	1	awesome	18-22	20-70	0	0
+deviled ham	3	1	awesome	7-9	20-70	0	0
 diabolic pizza	3	1	???	0	0	0	0	Variable, PIZZA
 digital key lime pie	4	6	awesome	14-16	10-22	10-22	10-22	8-10 white pixels
 dinner roll	1	4	awesome	4-5	0	0	0
