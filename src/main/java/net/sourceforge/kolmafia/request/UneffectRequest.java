@@ -1,5 +1,6 @@
 package net.sourceforge.kolmafia.request;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -39,8 +40,9 @@ public class UneffectRequest extends GenericRequest {
 
   private static final Set<AdventureResult> currentEffectRemovals = new HashSet<>();
 
-  private static final AdventureResult USED_REMEDY = ItemPool.get(ItemPool.REMEDY, -1);
-  private static final AdventureResult USED_CURE_ALL = ItemPool.get(ItemPool.ANCIENT_CURE_ALL, -1);
+  // in the order of use if you go to uneffect.php with all in inventory
+  private static final int[] REMEDIES =
+      new int[] {ItemPool.ANCIENT_CURE_ALL, ItemPool.REMEDY, ItemPool.ICE_COLD_BATH_BOMB};
 
   private static final Pattern ID1_PATTERN = Pattern.compile("whicheffect=(\\d+)");
   private static final Pattern ID2_PATTERN = Pattern.compile("whichbuff=(\\d+)");
@@ -743,9 +745,7 @@ public class UneffectRequest extends GenericRequest {
 
     // See if it can be removed by an item.
 
-    boolean hasRemedy =
-        InventoryManager.hasItem(ItemPool.REMEDY)
-            || InventoryManager.hasItem(ItemPool.ANCIENT_CURE_ALL);
+    boolean hasRemedy = Arrays.stream(REMEDIES).anyMatch(it -> InventoryManager.hasItem(it));
 
     for (Entry<Integer, Set<Integer>> removable : UneffectRequest.REMOVABLE_BY_ITEM) {
       Set<Integer> removables = removable.getValue();
@@ -831,6 +831,8 @@ public class UneffectRequest extends GenericRequest {
       KoLmafia.updateDisplay("Using ancient cure-all...");
     } else if (InventoryManager.retrieveItem(ItemPool.REMEDY)) {
       KoLmafia.updateDisplay("Using soft green whatever...");
+    } else if (InventoryManager.retrieveItem(ItemPool.ICE_COLD_BATH_BOMB)) {
+      KoLmafia.updateDisplay("Using ice-cold bath bomb...");
     } else {
       return;
     }
@@ -878,10 +880,11 @@ public class UneffectRequest extends GenericRequest {
     String name = EffectDatabase.getEffectName(id);
 
     if (UneffectRequest.isRemovable(id) && location.startsWith("uneffect")) {
-      if (InventoryManager.getCount(ItemPool.ANCIENT_CURE_ALL) > 0) {
-        ResultProcessor.processResult(UneffectRequest.USED_CURE_ALL);
-      } else {
-        ResultProcessor.processResult(UneffectRequest.USED_REMEDY);
+      for (var it : REMEDIES) {
+        if (InventoryManager.getCount(it) > 0) {
+          ResultProcessor.processResult(ItemPool.get(it, -1));
+          break;
+        }
       }
     }
 
