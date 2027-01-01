@@ -307,6 +307,21 @@ public class ConsumablesDatabase {
       }
     }
 
+    // Tastes much better in December
+    if (HolidayDatabase.isDecember()) {
+      switch (name) {
+        case "bloodsicle" -> {
+          adventures = "6-8";
+        }
+        case "deviled ham" -> {
+          adventures = "18-22";
+        }
+        case "bottle of Lacryma Diaboli" -> {
+          adventures = "13-16";
+        }
+      }
+    }
+
     Consumable consumable =
         setConsumptionData(
             name,
