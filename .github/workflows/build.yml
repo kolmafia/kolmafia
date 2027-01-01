@@ -191,6 +191,10 @@ jobs:
       }}
     name: Publish Artifacts
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -206,6 +210,15 @@ jobs:
 
       - name: Download binaries
         uses: actions/download-artifact@v8
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/*.jar
+            releases-linux-*/*.deb
+            releases-macos-*/*.dmg
+            releases-windows-*/*.exe
 
       - name: Release
         uses: softprops/action-gh-release@v3
