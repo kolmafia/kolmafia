@@ -599,6 +599,24 @@ class StringUtilitiesTest {
     assertEquals(expected, StringUtilities.fuzzyMatches(source, match));
   }
 
+  @ParameterizedTest
+  @CsvSource({
+    "'', 'a', 0",
+    "'abc', 'x', 0",
+    "'abcabc', 'abc', 2",
+    "'aaa', 'aa', 1",
+    "'a.b.a.b', '.b', 2"
+  })
+  void countsNonOverlappingSubstrings(String source, String substring, int expected) {
+    assertEquals(expected, StringUtilities.substringCount(source, substring));
+  }
+
+  @Test
+  void returnsMinusOneForEmptySubstring() {
+    int count = StringUtilities.substringCount("abc", "");
+    assertEquals(-1, count);
+  }
+
   @Test
   public void itShouldNotSubstringMatchWithNoRealInput() {
     String input = null;

@@ -23,6 +23,7 @@ import net.sourceforge.kolmafia.KoLConstants;
 import net.sourceforge.kolmafia.RequestThread;
 import net.sourceforge.kolmafia.objectpool.ItemPool;
 import net.sourceforge.kolmafia.objectpool.SkillPool;
+import net.sourceforge.kolmafia.persistence.ItemDatabase;
 import net.sourceforge.kolmafia.preferences.Preferences;
 import net.sourceforge.kolmafia.session.InventoryManager;
 import org.junit.jupiter.api.AfterEach;
@@ -390,7 +391,7 @@ class EatItemRequestTest {
   class PartialConsumption {
     private static final int FOOD = ItemPool.get("wet stew").getItemId();
     private static final String EAT_FOOD = "inv_eat.php?whichitem=" + FOOD + "&quantity=";
-    private static final String SEPARATOR = "<center><b>and then...</b></center>";
+    private static final String SEPARATOR = "<p><center><b>and then...</b></center></p>";
     private Cleanups cleanups;
 
     enum Refund {
@@ -408,15 +409,25 @@ class EatItemRequestTest {
       cleanups.close();
     }
 
-    private String response(String first, String second, boolean partial) {
-      return "<blockquote>"
+    private String response(int food, String first, String second, boolean partial) {
+      String image =
+          "<center><img src=\"/images/itemimages/"
+              + ItemDatabase.getImage(food)
+              + "\" width=\"30\" height=\"30\"><br></center>";
+      return "<center><table><tr><td>"
+          + image
+          + "<blockquote>"
           + first
           + "</blockquote>"
           + SEPARATOR
+          + image
           + "<blockquote>"
           + second
           + "</blockquote>"
-          + (partial ? SEPARATOR + "<blockquote>You're too full to eat that.</blockquote>" : "");
+          + (partial
+              ? SEPARATOR + image + "<blockquote>You're too full to eat that.</blockquote>"
+              : "")
+          + "</td></tr></table></center>";
     }
 
     @ParameterizedTest
@@ -443,7 +454,7 @@ class EatItemRequestTest {
               withProperty("mayoInMouth", refund == Refund.MAYODIOL ? "Mayodiol" : ""),
               withProperty("_gluttonyEnthusiastUsed", false),
               withProperty("universalSeasoningActive", true),
-              withNextResponse(200, response(first, second, true))));
+              withNextResponse(200, response(FOOD, first, second, true))));
       if (refund == Refund.GLUTTONY) {
         cleanups.add(withSkill(SkillPool.GLUTTONY_ENTHUSIAST));
       }
@@ -474,7 +485,7 @@ class EatItemRequestTest {
           new Cleanups(
               withItem(ItemPool.MAYODIOL, 2),
               withProperty("mayoLevel", 0),
-              withNextResponse(200, response(serving, serving, partial))));
+              withNextResponse(200, response(FOOD, serving, serving, partial))));
       int quantity = partial ? 3 : 2;
       new GenericRequest(EAT_FOOD + quantity).run();
       assertThat(KoLCharacter.getFullness(), is(14));
@@ -505,7 +516,7 @@ class EatItemRequestTest {
           new Cleanups(
               withItem(ItemPool.SOYBEAN_FUTURES, 3),
               withProperty("soybeanFuturesEaten", 0),
-              withNextResponse(200, response(serving, serving, true))));
+              withNextResponse(200, response(ItemPool.SOYBEAN_FUTURES, serving, serving, true))));
       new GenericRequest("inv_eat.php?whichitem=" + ItemPool.SOYBEAN_FUTURES + "&quantity=3").run();
       assertThat(InventoryManager.getCount(ItemPool.SOYBEAN_FUTURES), is(1));
       assertThat("soybeanFuturesEaten", isSetTo(2));

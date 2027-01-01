@@ -322,6 +322,15 @@ public class StringUtilities {
     return hash;
   }
 
+  /** Counts non-overlapping occurrences, or returns -1 for an empty substring. */
+  public static int substringCount(final String source, final String substring) {
+    if (substring.isEmpty()) {
+      return -1;
+    }
+
+    return source.split(Pattern.quote(substring), -1).length - 1;
+  }
+
   public static boolean substringMatches(
       final String source, final String substring, final boolean checkBoundaries) {
     if (source == null) {

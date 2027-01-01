@@ -747,8 +747,7 @@ public class EatItemRequest extends UseItemRequest {
       int couldEat =
           Math.min(
               count - 1,
-              responseText.substring(0, failureIndex).split(Pattern.quote(separator), -1).length
-                  - 1);
+              StringUtilities.substringCount(responseText.substring(0, failureIndex), separator));
       if (couldEat > 0) {
         EatItemRequest.handleSuccessfulConsumption(
             item.getInstance(couldEat), helper, responseText, timeSpinnerUsed);
@@ -1152,7 +1151,7 @@ public class EatItemRequest extends UseItemRequest {
       int fullnessUsed = fullness * count;
 
       // The Mayodiol kicks in and converts some of what you just ate into pure ethanol.
-      fullnessUsed -= responseText.split("Mayodiol kicks in", -1).length - 1;
+      fullnessUsed -= StringUtilities.substringCount(responseText, "Mayodiol kicks in");
 
       if (gluttonyRefund) {
         fullnessUsed -= 1;
