@@ -26,6 +26,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JTabbedPane;
+import javax.swing.SwingUtilities;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
 import net.java.dev.spellcast.utilities.DataUtilities;
@@ -170,7 +171,7 @@ public class MaximizerFrame extends GenericFrame implements ListSelectionListene
         Preferences.getBoolean("maximizerIncludeAll"),
         this.activeFilters);
 
-    this.valueChanged(null);
+    SwingUtilities.invokeLater(() -> this.valueChanged(null));
   }
 
   private class MaximizerPanel extends GenericPanel implements ItemListener, ActionListener {

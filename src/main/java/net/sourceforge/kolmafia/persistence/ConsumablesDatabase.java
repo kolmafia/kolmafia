@@ -907,6 +907,10 @@ public class ConsumablesDatabase {
       return 0.0;
     }
 
+    if (perUnit && gluttonyRefundAvailable(consumable)) {
+      return getAverageAdventures(consumable, false) / (consumable.getFullness() - 1);
+    }
+
     String name = consumable.name;
 
     Double range = null;
@@ -957,6 +961,13 @@ public class ConsumablesDatabase {
     range += ConsumablesDatabase.conditionalExtraAdventures(consumable, perUnit);
 
     return range;
+  }
+
+  public static boolean gluttonyRefundAvailable(Consumable consumable) {
+    return consumable != null
+        && consumable.getFullness() >= 6
+        && !Preferences.getBoolean("_gluttonyEnthusiastUsed")
+        && KoLCharacter.hasSkill(SkillPool.GLUTTONY_ENTHUSIAST);
   }
 
   private static int getStatUnit(Consumable consumable, boolean perUnit) {
