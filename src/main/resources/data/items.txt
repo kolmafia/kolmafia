@@ -12556,8 +12556,8 @@
 12527	Helletite earrings	609426224	hellerings.gif	accessory	t	0
 12528	Helletite choker	291655513	hellechoker.gif	accessory	t	0
 12529	demonhorn cap	801871174	1hornhat.gif	hat	t	0
-12530
-12531
+12530	packaged pegasus petasus	818269876	petasusbox.gif	usable	t	0
+12531	pegasus petasus	632869545	petasus.gif	hat		0
 12532	demon cuticle	343577097	cuticle.gif	none		0
 12533	gift-wrapping scissors	363859568	giftscissors.gif	weapon	t	0	pairs of gift-wrapping scissors
 12534	double-ended trumpet	552164460	2horn.gif	weapon	t	0

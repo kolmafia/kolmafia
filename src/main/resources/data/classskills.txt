@@ -1191,7 +1191,7 @@
 7604	Juvenile Refrain	bawdyrefrain.gif	combat	11	0
 7605	Line of Zydeco	line.gif	combat	15	0
 7606	Gore Your Foe	1hornhat.gif	combat	30	0
-7607
+7607	Petasus Dash	petasus.gif	combat	0	0
 7608	Blow your Double-Ended Trumpet	2horn.gif	combat	0	0
 
 # Skills granted by books on your Mystical Bookshelf
