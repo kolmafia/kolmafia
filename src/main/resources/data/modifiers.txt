@@ -435,6 +435,9 @@ Item	parasitic headgnawer	Last Available: "2008-12", Familiar Effect: "atk", Tho
 # party hat: (On the Festival of Jarlsberg only)
 Item	party hat	MP Regen Min: [3*J], MP Regen Max: [5*J], Mysticality: +3, Familiar Effect: "4xLep"
 Item	passable elf mask	Last Available: "2009-12", Familiar Effect: "atk"
+# pegasus petasus: Win initiative (almost) all the time
+# pegasus petasus: Occasionally get +1 Adventure after combat
+Item	pegasus petasus	Moxie: +15, Moxie Experience: +4, Never Fumble, Hot Damage: +1, Avoid Attack: 1, Conditional Skill (Equipped): "Petasus Dash", Last Available: "2027-01"
 Item	pentacorn hat	Familiar Effect: "atk"
 Item	pentagram bandana	Mysticality: +15, Maximum MP: +15, Last Available: "2018-09"
 Item	petrified wood whoopie panama	Moxie Percent: +20, Critical Hit Percent: +10, Last Available: "2025-12", Thorns: 1
@@ -14619,6 +14622,7 @@ Item	packaged luxury garment	Last Available: "2024-12"
 Item	packaged miniature crystal ball	Free Pull, Last Available: "2021-01"
 Item	packaged model train set	Free Pull, Last Available: "2022-12"
 Item	packaged Monodent of the Sea	Free Pull
+Item	packaged pegasus petasus	Last Available: "2027-01"
 Item	packaged Pocket Professor	Free Pull, Last Available: "2019-09"
 Item	packaged Portable Laughing Stock	Free Pull, Last Available: "2026-07"
 Item	packaged prismatic beret	Free Pull
