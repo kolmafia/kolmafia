@@ -317,7 +317,7 @@ public class ConsumablesDatabase {
           adventures = "18-22";
         }
         case "bottle of Lacryma Diaboli" -> {
-          adventures = "13-16";
+          adventures = "12-16";
         }
       }
     }
