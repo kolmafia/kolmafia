@@ -728,8 +728,8 @@ public class EatItemRequest extends UseItemRequest {
       return;
     }
 
-    boolean shouldUpdateFullness = !responseText.contains(" Fullness");
-    if (responseText.contains("too full")) {
+    int failureIndex = responseText.indexOf("too full");
+    if (failureIndex != -1) {
       int fullness = ConsumablesDatabase.getFullness(item.getName());
       int count = item.getCount();
 
@@ -742,33 +742,41 @@ public class EatItemRequest extends UseItemRequest {
         return;
       }
 
-      int maxFullness = KoLCharacter.getStomachCapacity();
-
-      // Based on what we think our current fullness is,
-      // calculate how many of this item we have room for.
-      int maxEat = (maxFullness - KoLCharacter.getFullness()) / fullness;
+      // Each separator before the failure represents a successful eating attempt.
+      String separator = "<center><b>and then...</b></center>";
+      int couldEat =
+          Math.min(
+              count - 1,
+              StringUtilities.substringCount(responseText.substring(0, failureIndex), separator));
+      if (couldEat > 0) {
+        EatItemRequest.handleSuccessfulConsumption(
+            item.getInstance(couldEat), helper, responseText, timeSpinnerUsed);
+      }
 
       // We know that KoL did not let us eat as many as we
       // requested, so adjust for how many we could eat.
-      int couldEat = Math.max(0, Math.min(count - 1, maxEat));
-      if (couldEat > 0) {
-        if (shouldUpdateFullness) {
-          KoLCharacter.setFullness(KoLCharacter.getFullness() + couldEat * fullness);
+      if (fullness > 0) {
+        int estimatedFullness = KoLCharacter.getStomachCapacity() - fullness + 1;
+        if (estimatedFullness > KoLCharacter.getFullness()) {
+          KoLCharacter.setFullness(estimatedFullness);
         }
-        Preferences.decrement("munchiesPillsUsed", couldEat);
-        ResultProcessor.processResult(item.getInstance(-couldEat));
       }
-
-      int estimatedFullness = maxFullness - fullness + 1;
-
-      if (estimatedFullness > KoLCharacter.getFullness()) {
-        KoLCharacter.setFullness(estimatedFullness);
-      }
-
       KoLCharacter.updateStatus();
 
       return;
     }
+
+    EatItemRequest.handleSuccessfulConsumption(item, helper, responseText, timeSpinnerUsed);
+  }
+
+  private static void handleSuccessfulConsumption(
+      final AdventureResult item,
+      final AdventureResult helper,
+      final String responseText,
+      final boolean timeSpinnerUsed) {
+    int itemId = item.getItemId();
+    EnumSet<Attribute> attrs = ItemDatabase.getAttributes(itemId);
+    boolean shouldUpdateFullness = !responseText.contains(" Fullness");
 
     // Check for consumption helpers, which will need to be removed
     // from inventory if they were successfully used.
@@ -1143,9 +1151,7 @@ public class EatItemRequest extends UseItemRequest {
       int fullnessUsed = fullness * count;
 
       // The Mayodiol kicks in and converts some of what you just ate into pure ethanol.
-      if (responseText.contains("Mayodiol kicks in")) {
-        fullnessUsed -= 1;
-      }
+      fullnessUsed -= StringUtilities.substringCount(responseText, "Mayodiol kicks in");
 
       if (gluttonyRefund) {
         fullnessUsed -= 1;
