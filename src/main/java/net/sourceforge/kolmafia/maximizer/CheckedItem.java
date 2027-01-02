@@ -93,7 +93,7 @@ public class CheckedItem extends AdventureResult {
 
     this.creatable = c.creatable;
 
-    if (c.getAdventuresNeeded(1) > 0 && Preferences.getBoolean("maximizerNoAdventures")) {
+    if (c.getAdventuresNeeded(1, true) > 0 && Preferences.getBoolean("maximizerNoAdventures")) {
       this.creatable = 0;
     } else if (c.price > 0) {
       long theoreticBuyable = maxPrice / c.price;

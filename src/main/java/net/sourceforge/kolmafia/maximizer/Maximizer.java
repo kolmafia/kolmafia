@@ -28,6 +28,7 @@ import net.sourceforge.kolmafia.modifiers.BitmapModifier;
 import net.sourceforge.kolmafia.modifiers.DoubleModifier;
 import net.sourceforge.kolmafia.modifiers.StringModifier;
 import net.sourceforge.kolmafia.moods.MoodManager;
+import net.sourceforge.kolmafia.objectpool.Concoction;
 import net.sourceforge.kolmafia.objectpool.ConcoctionPool;
 import net.sourceforge.kolmafia.objectpool.EffectPool;
 import net.sourceforge.kolmafia.objectpool.FamiliarPool;
@@ -559,6 +560,9 @@ public class Maximizer {
 
         long price = 0L;
         int advCost = 0;
+        // For crafted items: adventures actually spent after free crafts, and free crafts left
+        int advCostAfterFreeCrafts = -1;
+        int freeCraftsLeft = 0;
         long mpCost = 0;
         int fullCost = 0;
         int drunkCost = 0;
@@ -1539,8 +1543,11 @@ public class Maximizer {
             } else if (checkedItem.creatable > 0) {
               text = "make & " + text;
               cmd = "make \u00B6" + itemId + ";" + cmd;
-              price = ConcoctionPool.get(item).price;
-              advCost = ConcoctionPool.get(item).getAdventuresNeeded(1);
+              Concoction concoction = ConcoctionPool.get(item);
+              price = concoction.price;
+              advCost = concoction.getAdventuresNeeded(1);
+              advCostAfterFreeCrafts = concoction.getAdventuresNeeded(1, true);
+              freeCraftsLeft = concoction.getFreeCraftsAvailable();
             } else if (checkedItem.npcBuyable > 0) {
               text = "buy & " + text;
               cmd = "buy 1 \u00B6" + itemId + ";" + cmd;
@@ -1610,11 +1617,12 @@ public class Maximizer {
 
         text = text + " (";
         if (advCost > 0) {
-          if (Preferences.getBoolean("maximizerNoAdventures")) {
+          int advsSpent = advCostAfterFreeCrafts >= 0 ? advCostAfterFreeCrafts : advCost;
+          if (advsSpent > 0 && Preferences.getBoolean("maximizerNoAdventures")) {
             continue;
           }
-          text += advCost + " adv, ";
-          if (advCost > KoLCharacter.getAdventuresLeft()) {
+          text += Maximizer.craftCostText(advCost, freeCraftsLeft);
+          if (advsSpent > KoLCharacter.getAdventuresLeft()) {
             cmd = "";
           }
         }
@@ -1943,7 +1951,15 @@ public class Maximizer {
       } else if (creatableTotal > count) {
         text = "make & " + text;
         cmd = "make \u00B6" + item.getItemId() + ";" + cmd;
-        price = ConcoctionPool.get(item).price;
+        Concoction concoction = ConcoctionPool.get(item);
+        price = concoction.price;
+        int advCost = concoction.getAdventuresNeeded(1);
+        if (advCost > 0) {
+          text += Maximizer.craftCostText(advCost, concoction.getFreeCraftsAvailable());
+          if (concoction.getAdventuresNeeded(1, true) > KoLCharacter.getAdventuresLeft()) {
+            cmd = "";
+          }
+        }
       } else if (npcBuyableTotal > count) {
         text = "buy & " + text;
         cmd = "buy 1 \u00B6" + item.getItemId() + ";" + cmd;
@@ -2006,6 +2022,18 @@ public class Maximizer {
       Maximizer.results.add(boost);
     }
     return equipScope;
+  }
+
+  // Show the adventures it takes to craft an item, and how many free crafts are left to cover
+  // them. Free crafts are shared by every suggestion, so a user who picks several crafted items
+  // can see when they would run out and start spending adventures.
+  static String craftCostText(int advCost, int freeCraftsLeft) {
+    String text = advCost + " adv";
+    if (freeCraftsLeft > 0) {
+      text +=
+          ", " + freeCraftsLeft + (freeCraftsLeft == 1 ? " free craft" : " free crafts") + " left";
+    }
+    return text + ", ";
   }
 
   private static boolean excludedTCRSItem(int itemId) {
